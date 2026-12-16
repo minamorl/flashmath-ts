@@ -11,6 +11,7 @@ const sizes:Record<string,number>={Tiny:.5,tiny:.6,scriptsize:.7,SMALL:.7,Small:
 const accents:Record<string,string>={"'":'´','’':'´','`':'`','‘':'`','^':'^','"':'¨','~':'~','=':'¯','.':'˙',u:'˘',v:'ˇ'};
 const symbols:Record<string,string>={dagger:'†',ddagger:'‡',S:'§',AA:'Å',ldots:'…',vdots:'⋮'};
 const spaces:Record<string,number>={',':1/6,':':2/9,'>':2/9,';':5/18,'!':-1/6,enspace:.5,quad:1,qquad:2,thinspace:1/6,negthinspace:-1/6};
+const textOnlyCommands = ['emph', 'eqref'];
 type TextSpan = TokenSpan & { incomplete?: true };
 interface TextFrame {stream:Stream; attrs:Record<string,string>; groups:Record<string,string>[];nodes:Node[];text:string;done:(n:Node)=>void;incomplete?:true;}
 /** Text has its own token grammar and scope stack; mathematical subexpressions
@@ -27,14 +28,32 @@ export function renderTextMacros(p:Parser,tokens:readonly Token[]|TextSpan,font=
   }
   function add(f:TextFrame,n:Node) {flush(f);if([K.mi,K.mn,K.mo,K.mtext,K.mspace].includes(n.kind))for(const [key,value]of Object.entries(f.attrs))n.attributes[key]??=value;f.nodes.push(n);}
   function flush(f:TextFrame) {if(!f.text)return;let text=f.text;f.text='';if(text[0]===' ')text='\u00a0'+text.slice(1);if(text.at(-1)===' ')text=text.slice(0,-1)+'\u00a0';f.nodes.push(p.node(K.mtext,[],text,{...f.attrs}));}
-  function argumentSpan(f: TextFrame): TextSpan {
+  function unfinishedTextControl(t: Token, name: string): boolean {
+    if (p.unfinishedControl(t, name)) return true;
+    return !!p.options.partial && t[0] === -1 && t[3] === p.source && t[2] === p.source.length
+      && textOnlyCommands.some(key => key.length > name.length && key.startsWith(name));
+  }
+  function argumentSpan(f: TextFrame, preview = true): TextSpan {
     f.stream.skip();
-    const first = f.stream.next();
-    if (!first) {
-      if (f.incomplete) return { tokens: [], start: 0, end: 0, incomplete: true };
+    if (!f.stream.peek()) {
+      if (f.incomplete) {
+        if (!preview) p.waitForInput(undefined);
+        return { tokens: [], start: 0, end: 0, incomplete: true };
+      }
       p.error('Missing text argument');
     }
-    if (first[0] !== 123) return { tokens: [first], start: 0, end: 1 };
+    const first = f.stream.next()!;
+    if (!preview && first[0] === 125) p.error('Extra close brace or missing open brace');
+    if (first[0] !== 123) {
+      if (f.incomplete && !f.stream.peek()) {
+        if (!preview) {
+          if (p.isUnfinishedControl(first)) p.waitForInput(undefined);
+        } else if (first[0] === -1 && spelling(first) !== '(') {
+          return { tokens: [first], start: 0, end: 1, incomplete: true };
+        }
+      }
+      return { tokens: [first], start: 0, end: 1 };
+    }
     const span = f.stream.takeGroup();
     if (span) return span;
     const tokens: Token[] = [];
@@ -42,7 +61,10 @@ export function renderTextMacros(p:Parser,tokens:readonly Token[]|TextSpan,font=
     while (depth) {
       const t = f.stream.next();
       if (!t) {
-        if (f.incomplete) return { tokens, start: 0, end: tokens.length, incomplete: true };
+        if (f.incomplete) {
+          if (!preview) p.waitForInput(undefined);
+          return { tokens, start: 0, end: tokens.length, incomplete: true };
+        }
         p.error('Missing close brace');
       }
       if (t[0] === 123) depth++;
@@ -51,12 +73,13 @@ export function renderTextMacros(p:Parser,tokens:readonly Token[]|TextSpan,font=
     }
     return { tokens, start: 0, end: tokens.length };
   }
-  function argument(f:TextFrame):Token[] {const s=argumentSpan(f);return s.tokens.slice(s.start,s.end);}
+  function tokensArgument(f:TextFrame):Token[] {const s=argumentSpan(f,false);return s.tokens.slice(s.start,s.end);}
   function math(f:TextFrame,input:Token[]|TokenSpan) {const ts=Array.isArray(input)?{tokens:input,start:0,end:input.length}:input;flush(f);p.parseSpan(ts,n=>{for(const key of ['mathcolor','mathsize'])if(f.attrs[key]) {if([K.mi,K.mo,K.mn,K.mtext,K.mstyle].includes(n.kind))n.attributes[key]??=f.attrs[key];else n=p.node(K.mstyle,n.kind===K.mrow&&!Object.keys(n.attributes).length?n.children:[n],'',{[key]:f.attrs[key]});}f.nodes.push(n.kind===K.mrow&&n.attributes['data-mjx-texclass']==='ORD'?n:p.atom([n]));step();});p.f.font='';p.f.display=false;}
   function step() {
     while(stack.length) {
       const f=stack.at(-1)!,t=f.stream.next();
       if(!t){flush(f);if(f.groups.length&&!f.incomplete)p.error('Missing close brace');stack.pop();f.done(p.row(f.nodes));continue;}
+      try {
       const c=t[0],name=spelling(t);
       if(c===123){f.groups.push({...f.attrs});continue;}
       if(c===125){flush(f);f.attrs=f.groups.pop()??p.error('Extra close brace or missing open brace');continue;}
@@ -90,22 +113,23 @@ export function renderTextMacros(p:Parser,tokens:readonly Token[]|TextSpan,font=
       if(accents[name]) {const glyph=accents[name];frame(argumentSpan(f),f.attrs,n=>{const accent=p.node(K.mo,[],glyph,{...f.attrs,...(['´','`'].includes(glyph)?{'data-mjx-pseudoscript':'true'}:{})});add(f,p.node(K.mover,[n,accent]));});continue;}
       if(spaces[name]!==undefined){add(f,p.node(K.mspace,[],'',{width:em(spaces[name])}));continue;}
       if(['color','textcolor','colorbox','fcolorbox'].includes(name)&&!p.configuration.extensions.has(name)&&!p.configuration.commands.some(x=>x?.definition.name===name))p.error(`\\${name} is only supported in math mode`);
-      if(name==='color'){flush(f);f.attrs.mathcolor=raw(argument(f));continue;}
-      if(name==='textcolor'){const color=raw(argument(f));frame(argumentSpan(f),f.attrs,n=>add(f,p.node(K.mstyle,n.kind===K.mrow&&!Object.keys(n.attributes).length?n.children:[n],'',{mathcolor:color})));continue;}
-      if(name==='colorbox'||name==='fcolorbox') {const first=raw(argument(f)),background=name==='colorbox'?first:raw(argument(f));frame(argumentSpan(f),f.attrs,n=>add(f,p.node(K.mpadded,n.kind===K.mrow&&!Object.keys(n.attributes).length?n.children:[n],'',{mathbackground:background,...(name==='fcolorbox'?{style:`border: 2px solid ${first}`} : {}),width:'+10px',height:'+5px',depth:'+5px',lspace:'5px'})));continue;}
-      if(name==='ref'||name==='eqref') {const label=raw(argument(f)),ref=p.session.labels.get(label)??p.localLabels.get(label)??{id:'',tag:'???'};add(f,p.node(K.mrow,[p.node(K.mtext,[],name==='eqref'?'('+ref.tag+')':ref.tag)],'',{href:(p.options.baseURL??'')+'#'+encodeURIComponent(ref.id),class:'MathJax_ref'}));continue;}
+      if(name==='color'){flush(f);f.attrs.mathcolor=raw(tokensArgument(f));continue;}
+      if(name==='textcolor'){const color=raw(tokensArgument(f));frame(argumentSpan(f),f.attrs,n=>add(f,p.node(K.mstyle,n.kind===K.mrow&&!Object.keys(n.attributes).length?n.children:[n],'',{mathcolor:color})));continue;}
+      if(name==='colorbox'||name==='fcolorbox') {const first=raw(tokensArgument(f)),background=name==='colorbox'?first:raw(tokensArgument(f));frame(argumentSpan(f),f.attrs,n=>add(f,p.node(K.mpadded,n.kind===K.mrow&&!Object.keys(n.attributes).length?n.children:[n],'',{mathbackground:background,...(name==='fcolorbox'?{style:`border: 2px solid ${first}`} : {}),width:'+10px',height:'+5px',depth:'+5px',lspace:'5px'})));continue;}
+      if(name==='ref'||name==='eqref') {const label=raw(tokensArgument(f)),ref=p.session.labels.get(label)??p.localLabels.get(label)??{id:'',tag:'???'};add(f,p.node(K.mrow,[p.node(K.mtext,[],name==='eqref'?'('+ref.tag+')':ref.tag)],'',{href:(p.options.baseURL??'')+'#'+encodeURIComponent(ref.id),class:'MathJax_ref'}));continue;}
       const macro=p.macros.get(name);
-      if(macro) {const shim=new Proxy(p,{get(target,key){if(key==='stream')return f.stream;if(key==='tokensArgument')return ()=>argument(f);if(key==='argumentSpan')return ()=>argumentSpan(f);return Reflect.get(target,key);}});shim.expand(macro);continue;}
+      if(macro) {const shim=new Proxy(p,{get(target,key){if(key==='stream')return f.stream;if(key==='atPartialEnd')return (tok:Token|undefined)=>!!f.incomplete&&(!tok||target.atPartialEnd(tok));if(key==='tokensArgument')return ()=>tokensArgument(f);if(key==='argumentSpan')return (_name?:string,preview?:'text'|'macro')=>argumentSpan(f,!!preview);return Reflect.get(target,key);}});shim.expand(macro);continue;}
       const registered=p.configuration.extensions.get(name)??p.configuration.commands.find(x=>x?.definition.name===name);
       const allowed=['hskip','hspace','kern','mskip','mspace','mkern','Rule','Space','rule','underline','llap','rlap','phantom','vphantom','hphantom','smash','mmlToken','href','class','style','data','cssId','unicode','U','char'];
       if(registered&&(allowed.includes(name)||registered.definition.type==='text-insert'||name==='textbb'||name==='textbfbb')) {
         let suspended=false;
         const shim=new Proxy(p,{get(target,key){
           if(key==='stream')return f.stream;
+          if(key==='atPartialEnd')return (tok:Token|undefined)=>!!f.incomplete&&(!tok||target.atPartialEnd(tok));
           if(key==='f')return {...p.f,font:f.attrs.mathvariant??''};
           if(key==='textMode')return true;
           if(key==='append')return (n:Node)=>{if(name==='kern'||name==='mkern')delete n.attributes.linebreak;add(f,n);};
-          if(key==='tokensArgument')return ()=>argument(f);if(key==='argumentSpan')return ()=>argumentSpan(f);
+          if(key==='tokensArgument')return ()=>tokensArgument(f);if(key==='argumentSpan')return (_name?:string,preview?:'text'|'macro')=>argumentSpan(f,!!preview);
           if(key==='argument')return (callback:(n:Node)=>void)=>{suspended=true;frame(argumentSpan(f),f.attrs,callback);};
           return Reflect.get(target,key);
         }});
@@ -116,9 +140,15 @@ export function renderTextMacros(p:Parser,tokens:readonly Token[]|TextSpan,font=
       }
       const fallback = registered ? undefined : [...p.configuration.packages].reverse().find(x=>x.undefinedCommand)?.undefinedCommand;
       if(fallback){fallback(new Proxy(p,{get(target,key){return key==='append'?(n:Node)=>add(f,n):Reflect.get(target,key);}}),name);continue;}
-      if (f.incomplete && p.unfinishedControl(t, name)) continue;
+      if (f.incomplete && unfinishedTextControl(t, name)) continue;
       if(registered)p.error(`\\${name} is only supported in math mode`);
       p.error(`Undefined control sequence \\${name}`);
+      } catch (error) {
+        if (!p.isWaitingForInput(error)) throw error;
+        flush(f);
+        stack.pop();
+        f.done(p.row(f.nodes));
+      }
     }
   }
   const attrs:Record<string,string>=font?{mathvariant:font}:{};

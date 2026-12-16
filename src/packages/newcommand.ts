@@ -21,6 +21,8 @@ function define(parser: Parser, id: number) {
     // this parse: later redefinition of the original cannot change a let.
     if (old) parser.macros.set(name, old);
     else {
+      if (parser.options.partial && parser.isUnfinishedControl(token))
+        parser.waitForInput(undefined);
       const frozen: Token =
         token[0] === 123 || token[0] === 125
           ? token

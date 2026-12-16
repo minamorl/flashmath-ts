@@ -7,7 +7,7 @@ import type {TexPackage} from './types.js';
 export function children(n:Node){return n.inferred?n.children:[n];}
 export function scopeStyle(p:Parser,attrs:Record<string,string>){
   const f=p.f,existing=f.nodes,done=f.done;f.nodes=[];
-  f.done=nodes=>done([...existing,p.node(K.mstyle,nodes,'',attrs)]);
+  f.done=(nodes,incomplete)=>done([...existing,p.node(K.mstyle,nodes,'',attrs)],incomplete);
 }
 const userColors=new WeakMap<object,Map<string,string>>();
 // Named color data adapted from MathJax 4.1.3 ColorConstants.ts (Apache-2.0).

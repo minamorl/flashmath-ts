@@ -43,7 +43,6 @@ type PreviewTokens = Token[] & { incomplete?: true };
 // inside a closed argument still rejects incomplete TeX within that argument.
 const partialSpanEnd: Token = [0, 0, 0, ""];
 const waitingForInput = Symbol("waiting for more TeX");
-const macroCloseBrace: Token = [125, 0, 1, "}"];
 
 interface Frame {
   argumentScope?: boolean;
@@ -158,6 +157,19 @@ export class Parser {
   waitForInput(t: Token | undefined) {
     if (this.atPartialEnd(t)) throw waitingForInput;
   }
+  isWaitingForInput(error: unknown): boolean {
+    return error === waitingForInput;
+  }
+  isDefinedControl(t: Token, name = spelling(t)): boolean {
+    if (t[0] !== -1) return false;
+    if (this.macros.size && this.macros.has(name)) return true;
+    const id = commandId(t);
+    return !!(
+      id < 0
+        ? this.configuration.extensions.get(name)
+        : this.configuration.commands[id] ?? this.configuration.extensions.get(name)
+    );
+  }
   unfinishedControl(t: Token, name = spelling(t)): boolean {
     if (!this.options.partial || t[0] !== -1
       || t[3] !== this.source || t[2] !== this.source.length) return false;
@@ -166,6 +178,11 @@ export class Parser {
     for (const key of this.macros.keys()) if (extendsName(key)) return true;
     for (const key of this.configuration.extensions.keys()) if (extendsName(key)) return true;
     return this.configuration.commands.some(entry => entry && extendsName(entry.definition.name));
+  }
+  isUnfinishedControl(t: Token, name = spelling(t)): boolean {
+    if (!this.unfinishedControl(t, name)) return false;
+    if (this.isDefinedControl(t, name)) return false;
+    return !this.configuration.packages.some(p => p.undefinedCommand);
   }
   node(
     kind: K,
@@ -354,20 +371,28 @@ export class Parser {
     const first = this.stream.next();
     if(!first||first[0]===0)this.error(`Missing argument for ${name}`);
     if(first[0]===125)this.error("Extra close brace or missing open brace");
-    if(first[0]!==123)return {tokens:[first],start:0,end:1};
+    if(first[0]!==123) {
+      if (this.options.partial && this.atPartialEnd(this.stream.peek())) {
+        if (!preview) {
+          if (this.isUnfinishedControl(first)) throw waitingForInput;
+        } else if (preview === "text"
+          ? first[0] === -1 && spelling(first) !== "("
+          : this.isUnfinishedControl(first)) {
+          return {tokens:[first],start:0,end:1,incomplete:true};
+        }
+      }
+      return {tokens:[first],start:0,end:1};
+    }
     const span=this.stream.takeGroup();if(span)return span;
     // Expanded groups may cross buffers. Materialize only that boundary case.
     const tokens:Token[]=[];let depth=1;
     while (depth) {
       if (this.options.partial && this.atPartialEnd(this.stream.peek())) {
         if (!preview) throw waitingForInput;
-        if (preview === "macro") {
-          for (let i = 1; i < depth; i++) tokens.push(macroCloseBrace);
-        }
         return {tokens, start: 0, end: tokens.length, incomplete: true};
       }
       const t = this.stream.next();
-      if (!t) this.error("Missing close brace");
+      if (!t || t[0] === 0) this.error("Missing close brace");
       if (t[0] === 123) depth++;
       if (t[0] === 125) depth--;
       if (depth) tokens.push(t);
@@ -383,14 +408,11 @@ export class Parser {
     for (;;) {
       if (this.options.partial && this.atPartialEnd(this.stream.peek())) {
         if (!preview) throw waitingForInput;
-        if (preview === "macro") {
-          for (let i = 0; i < depth; i++) out.push(macroCloseBrace);
-        }
         out.incomplete = true;
         return out;
       }
       const t = this.stream.next();
-      if (!t) this.error(`Could not find closing ']' for argument to ${this.currentCommand}`);
+      if (!t || t[0] === 0) this.error(`Could not find closing ']' for argument to ${this.currentCommand}`);
       if (t[0] === 93 && depth === 0) return out;
       if (t[0] === 123) depth++;
       if (t[0] === 125 && --depth < 0) this.error("Extra close brace while looking for ']'");
@@ -440,15 +462,24 @@ export class Parser {
       if (!same(this.stream.next(), t))
         this.error("Use of macro doesn't match its definition");
     }
-    const args: TokenSpan[] = [];
+    const args: PreviewSpan[] = [];
+    let truncated = false;
     if (m.optional) {
-      const tokens = this.optional("macro") ?? m.optional;
-      args.push({ tokens, start: 0, end: tokens.length });
+      const opt = this.optional("macro");
+      const tokens = opt ?? m.optional;
+      if (opt?.incomplete) truncated = true;
+      args.push({ tokens, start: 0, end: tokens.length, incomplete: opt?.incomplete });
     }
     for (let i = args.length; i < m.count; i++) {
+      if (truncated) {
+        args.push({ tokens: [], start: 0, end: 0, incomplete: true });
+        continue;
+      }
       const delim = m.delimiters[i] ?? [];
       if (!delim.length) {
-        args.push(this.argumentSpan(this.currentCommand, "macro"));
+        const arg = this.argumentSpan(this.currentCommand, "macro");
+        if (arg.incomplete) truncated = true;
+        args.push(arg);
         continue;
       }
       const value: Token[] = [];
@@ -456,7 +487,7 @@ export class Parser {
       for (;;) {
         if (this.options.partial) this.waitForInput(this.stream.peek());
         const t = this.stream.next();
-        if (!t) this.error("Missing macro argument delimiter");
+        if (!t || t[0] === 0) this.error("Missing macro argument delimiter");
         value.push(t);
         if (t[0] === 123) depth++;
         if (t[0] === 125) depth--;
@@ -485,14 +516,22 @@ export class Parser {
       args.push({tokens:value,start:0,end:value.length});
     }
     // Push template and argument spans in reverse execution order, never copy
-    // the enclosing argument for each nested macro invocation.
+    // the enclosing argument for each nested macro invocation. Stop the template
+    // right after an incomplete argument so following body delimiters do not
+    // prematurely close or invalidate partial TeX inside the argument.
     const parts:TokenSpan[]=[];let start=0;
     for(let i=0;i<m.body.length;i++){
       if(m.body[i][0]!==35)continue;
       if(start<i)parts.push({tokens:m.body,start,end:i});
       const n=m.body[++i];
       if(n?.[0]===35)parts.push({tokens:m.body,start:i,end:i+1});
-      else {const index=n?n[0]-49:-1;if(index<0||index>=args.length)this.error("Illegal macro parameter reference");parts.push(args[index]);}
+      else {
+        const index=n?n[0]-49:-1;
+        if(index<0||index>=args.length)this.error("Illegal macro parameter reference");
+        const arg=args[index];
+        parts.push(arg);
+        if(arg.incomplete){start=m.body.length;break;}
+      }
       start=i+1;
     }
     if(start<m.body.length)parts.push({tokens:m.body,start,end:m.body.length});
@@ -677,7 +716,7 @@ export class Parser {
         while (depth) {
           if (this.options.partial && this.atPartialEnd(this.stream.peek())) break;
           const token = this.stream.next();
-          if (!token) this.error("Missing close brace");
+          if (!token || token[0] === 0) this.error("Missing close brace");
           if (token[0] === 123) depth++;
           if (token[0] === 125) depth--;
           if (depth) group.push(token);
