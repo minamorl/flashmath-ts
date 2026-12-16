@@ -1,0 +1,16 @@
+@font-face {
+  font-family: 'STIX Two Math';
+  src: url('../native-layout/node_modules/@fontsource/stix-two-math/files/stix-two-math-latin-400-normal.woff2') format('woff2');
+  font-display: block;
+}
+
+body {
+  margin: 24px;
+  background: white;
+  color: #171717;
+  font: 32px sans-serif;
+}
+
+math {
+  font-family: 'STIX Two Math', math;
+}

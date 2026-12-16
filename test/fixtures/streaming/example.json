@@ -1,0 +1,5 @@
+{
+  "chunks": ["x+1", "+y", "+\\frac{a}{", "b}", "+c"],
+  "options": {"display": true, "packages": ["base"]},
+  "screenshotSteps": [2, 3, 4]
+}
