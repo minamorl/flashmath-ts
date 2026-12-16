@@ -30,8 +30,12 @@ export function renderTextMacros(p:Parser,tokens:readonly Token[]|TextSpan,font=
   function flush(f:TextFrame) {if(!f.text)return;let text=f.text;f.text='';if(text[0]===' ')text='\u00a0'+text.slice(1);if(text.at(-1)===' ')text=text.slice(0,-1)+'\u00a0';f.nodes.push(p.node(K.mtext,[],text,{...f.attrs}));}
   function unfinishedTextControl(t: Token, name: string): boolean {
     if (p.unfinishedControl(t, name)) return true;
-    return !!p.options.partial && t[0] === -1 && t[3] === p.source && t[2] === p.source.length
-      && textOnlyCommands.some(key => key.length > name.length && key.startsWith(name));
+    if (!!p.options.partial && t[0] === -1 && t[3] === p.source && t[2] === p.source.length
+      && textOnlyCommands.some(key => key.length > name.length && key.startsWith(name))) {
+      p.stream.markTouchedEOF();
+      return true;
+    }
+    return false;
   }
   function argumentSpan(f: TextFrame, preview = true): TextSpan {
     f.stream.skip();

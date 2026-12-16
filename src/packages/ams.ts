@@ -381,7 +381,6 @@ export function clone(p:Parser,n:Node,stripIds=false):Node {
   while(stack.length){const [source,target]=stack.pop()!;for(const child of source.children){const c=copy(child);target.children.push(c);stack.push([child,c]);}}
   return result;
 }
-const explicitTags=new WeakMap<Parser,boolean>();
 const equationTags=new WeakMap<object,{tag:string;starred:boolean}>();
 const unnumberedEquations=new WeakSet<object>();
 export function tagCell(p:Parser,tag:string,label='',starred=false):Node {
@@ -392,8 +391,8 @@ commands.tag={execute(p){const starred=star(p),tag=raw(p.tokensArgument()).trim(
   if(t){const row=t.rows.length;if(t.tagCells.has(row))p.error('Multiple \\tag');t.tagCells.set(row,tagCell(p,tag,t.labels[row],starred));(t.explicitTags??=new Map()).set(row,tag);t.noNumbers.delete(row);return;}
   const equation=[...p.frames].reverse().find(f=>f.env==='equation'||f.env==='equation*');
   if(equation){if(equationTags.has(equation))p.error('Multiple \\tag');equationTags.set(equation,{tag,starred});return;}
-  if(explicitTags.has(p))p.error('Multiple \\tag');explicitTags.set(p,true);p.hasTaggableEnvironment=true;
-  const f=p.frames[0],done=f.done;f.done=(nodes,incomplete)=>done([p.node(K.mtable,[p.node(K.mlabeledtr,[tagCell(p,tag,p.label,starred),p.node(K.mtd,nodes)])],'',{displaystyle:'true',...(p.options.tagSide&&p.options.tagSide!=='right'?{side:p.options.tagSide}:{}),...(p.options.tagIndent&&p.options.tagIndent!=='0.8em'?{minlabelspacing:p.options.tagIndent}:{})})],incomplete);
+  if(p.hasExplicitTag)p.error('Multiple \\tag');p.hasExplicitTag=true;p.hasTaggableEnvironment=true;
+  const f=p.frames[0],done=f.done;f.snapshottable=false;f.done=(nodes,incomplete)=>done([p.node(K.mtable,[p.node(K.mlabeledtr,[tagCell(p,tag,p.label,starred),p.node(K.mtd,nodes)])],'',{displaystyle:'true',...(p.options.tagSide&&p.options.tagSide!=='right'?{side:p.options.tagSide}:{}),...(p.options.tagIndent&&p.options.tagIndent!=='0.8em'?{minlabelspacing:p.options.tagIndent}:{})})],incomplete);
 }};
 commands.notag={execute(p){const t=p.tagTable();if(t){t.noNumbers.add(t.rows.length);t.tagCells.delete(t.rows.length);t.explicitTags?.delete(t.rows.length);}else{const equation=[...p.frames].reverse().find(f=>f.env==='equation'||f.env==='equation*');if(equation)unnumberedEquations.add(equation);else p.numbered=false;}}};
 commands.nonumber=commands.notag;

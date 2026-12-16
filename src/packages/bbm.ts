@@ -14,13 +14,12 @@ export function fontArgument(p:Parser,font:string) {
   });
   p.f.font=font;p.f.multi=true;
 }
-const versions=new WeakMap<object,boolean>();
 export default {
   name:'bbm',
   commands:{
-    mathversion:{execute(p){versions.set(p.session,raw(p.tokensArgument())==='bold');}},
-    mathbbm:{execute(p){fontArgument(p,(versions.get(p.session)??!!(p.options.texOptions?.bbm as {bold?:boolean})?.bold)?'-bbm-bold':'-bbm-normal');}},
-    mathbbmss:{execute(p){fontArgument(p,(versions.get(p.session)??!!(p.options.texOptions?.bbm as {bold?:boolean})?.bold)?'-bbm-sans-serif-bold':'-bbm-sans-serif');}},
+    mathversion:{execute(p){p.session.packageData.set('bbm',raw(p.tokensArgument())==='bold');}},
+    mathbbm:{execute(p){fontArgument(p,((p.session.packageData.get('bbm') as boolean|undefined)??!!(p.options.texOptions?.bbm as {bold?:boolean})?.bold)?'-bbm-bold':'-bbm-normal');}},
+    mathbbmss:{execute(p){fontArgument(p,((p.session.packageData.get('bbm') as boolean|undefined)??!!(p.options.texOptions?.bbm as {bold?:boolean})?.bold)?'-bbm-sans-serif-bold':'-bbm-sans-serif');}},
     mathbbmtt:{execute(p){fontArgument(p,'-bbm-monospace');}},
   },environments:{},options:['bbm'],configurationModules:['input/tex/bbm/BbmConfiguration.js'],
 } satisfies TexPackage;

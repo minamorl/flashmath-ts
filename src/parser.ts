@@ -1,5 +1,6 @@
 import {configuredMacro} from "./packages/configmacros.js";
 import { K, ParseError, expose } from "./ast.js";
+import { copyPackageMark } from "./package-mark.js";
 import type { Node, ParseOptions, MathMLNode } from "./ast.js";
 import {
   scan,
@@ -44,10 +45,11 @@ type PreviewTokens = Token[] & { incomplete?: true };
 const partialSpanEnd: Token = [0, 0, 0, ""];
 const waitingForInput = Symbol("waiting for more TeX");
 
-interface Frame {
+export interface Frame {
   argumentScope?: boolean;
   tokenTransform?: (node: Node) => void;
   missingMessage?: string;
+  snapshottable?: boolean;
   nodes: Node[];
   stop: number;
   single: boolean;
@@ -60,7 +62,7 @@ interface Frame {
   table: Table | null;
   fraction: { num: Node[]; attrs: Attrs; left: string; right: string } | null;
 }
-interface Table {
+export interface Table {
   rows: Node[][];
   cells: Node[];
   align: string;
@@ -100,7 +102,7 @@ export class Parser {
     return this.configuration.characterHandlers;
   }
   readonly stream: Stream;
-  readonly source: string;
+  source: string;
   readonly macros: Map<string, Macro>;
   readonly environments: Map<string, { begin: Macro; end: Macro }>;
   readonly localLabels = new Map<string, Reference>();
@@ -112,6 +114,8 @@ export class Parser {
   label = "";
   numbered = false;
   hasTaggableEnvironment = false;
+  hasExplicitTag = false;
+  parserData?: Map<string, unknown>;
   readonly envStack: string[] = [];
   hsize = "";
   inline = false;
@@ -146,6 +150,7 @@ export class Parser {
     this.frame(0, false, (n) => {
       this.result = n;
     });
+    this.f.snapshottable = true;
     for (const initialize of configuration.initializers) initialize(this);
   }
   error(message: string): never {
@@ -155,7 +160,10 @@ export class Parser {
     return !!this.options.partial && (!t || t === partialSpanEnd);
   }
   waitForInput(t: Token | undefined) {
-    if (this.atPartialEnd(t)) throw waitingForInput;
+    if (this.atPartialEnd(t)) {
+      this.stream.markTouchedEOF();
+      throw waitingForInput;
+    }
   }
   isWaitingForInput(error: unknown): boolean {
     return error === waitingForInput;
@@ -173,11 +181,15 @@ export class Parser {
   unfinishedControl(t: Token, name = spelling(t)): boolean {
     if (!this.options.partial || t[0] !== -1
       || t[3] !== this.source || t[2] !== this.source.length) return false;
-    if (!name) return true;
+    if (!name) { this.stream.markTouchedEOF(); return true; }
     const extendsName = (key: string) => key.length > name.length && key.startsWith(name);
-    for (const key of this.macros.keys()) if (extendsName(key)) return true;
-    for (const key of this.configuration.extensions.keys()) if (extendsName(key)) return true;
-    return this.configuration.commands.some(entry => entry && extendsName(entry.definition.name));
+    for (const key of this.macros.keys()) if (extendsName(key)) { this.stream.markTouchedEOF(); return true; }
+    for (const key of this.configuration.extensions.keys()) if (extendsName(key)) { this.stream.markTouchedEOF(); return true; }
+    if (this.configuration.commands.some(entry => entry && extendsName(entry.definition.name))) {
+      this.stream.markTouchedEOF();
+      return true;
+    }
+    return false;
   }
   isUnfinishedControl(t: Token, name = spelling(t)): boolean {
     if (!this.unfinishedControl(t, name)) return false;
@@ -252,6 +264,7 @@ export class Parser {
     const p = this.f;
     this.frames.push({
       tokenTransform: p?.tokenTransform,
+      snapshottable: false,
       nodes: [],
       stop,
       single,
@@ -269,9 +282,11 @@ export class Parser {
     if (this.pendingBreak) {
       const value = this.pendingBreak;
       this.pendingBreak = "";
-      if (n.kind === K.mo && operator(n.text)?.[3]?.linebreakstyle !== "after")
-        n.attributes.linebreak = value;
-      else
+      if (n.kind === K.mo && operator(n.text)?.[3]?.linebreakstyle !== "after") {
+        const cloned: Node = { ...n, attributes: { ...n.attributes, linebreak: value } };
+        copyPackageMark(n, cloned);
+        n = cloned;
+      } else
         this.f.nodes.push(
           this.node(
             K.mspace,
@@ -329,7 +344,7 @@ export class Parser {
     this.frames.pop();
     f.done(nodes, incomplete);
   }
-  argument(done: (n: Node) => void, keepGroup = false, name = "") {
+  argument(done: (n: Node) => void, keepGroup = false, name = "", snapshottable = false) {
     this.stream.skip();
     const t = this.stream.peek();
     if ((!t || t[0] === 0) && !this.atPartialEnd(t))
@@ -341,12 +356,25 @@ export class Parser {
         done(keepGroup ? this.atom(n) : this.row(n)),
       );
       this.f.env = "argument";
+      if (snapshottable) this.f.snapshottable = true;
     } else this.frame(0, true, (n) => done(this.row(n)));
     this.f.argumentScope = true;
   }
-  args(count: number, done: (nodes: Node[]) => void, name = "") {
-    const values: Node[] = [];
+  args(count: number, done: (nodes: Node[]) => void, name = "", snapshottable = false) {
     const command = this.currentCommand;
+    if (snapshottable && this.stream.isStreaming) {
+      const next = (values: Node[]) => {
+        this.currentCommand = command;
+        if (values.length === count) done(values);
+        else
+          this.argument((n) => {
+            next([...values, n]);
+          }, false, name, true);
+      };
+      next([]);
+      return;
+    }
+    const values: Node[] = [];
     const next = () => {
       this.currentCommand = command;
       if (values.length === count) done(values);
@@ -354,7 +382,7 @@ export class Parser {
         this.argument((n) => {
           values.push(n);
           next();
-        }, false, name);
+        }, false, name, false);
     };
     next();
   }
@@ -676,16 +704,18 @@ export class Parser {
   }
   number(t: Token): Node {
     if (this.options.numberPattern instanceof RegExp && !this.f.single) {
+      if (this.stream.isStreaming) this.stream.markTouchedEOF();
       const pattern = this.options.numberPattern;
+      const source = this.stream.resolveSource(t, this.source);
       pattern.lastIndex = t[1];
-      const match = pattern.exec(t[3]);
+      const match = pattern.exec(source);
       if (!match || !match[0].length) return this.character(t);
       if (match && match[0].length) {
         const end = t[1] + match[0].length;
         let cursor = t[2];
         while (cursor < end) {
           const next = this.stream.peek();
-          if (!next || next[3] !== t[3] || next[1] !== cursor) break;
+          if (!next || !this.stream.sameSource(next, source, this.source) || next[1] !== cursor) break;
           cursor = next[2];
           this.stream.next();
         }
@@ -782,8 +812,9 @@ export class Parser {
       if (sup) {
         if (top && !prime) {
           if (top.kind === K.mo && top.attributes["data-mjx-alternate"]) {
-            top.attributes["data-mjx-pseudoscript"] = "true";
-            arg = this.row([top, arg], true);
+            const topCopy: Node = { ...top, attributes: { ...top.attributes, "data-mjx-pseudoscript": "true" } };
+            copyPackageMark(top, topCopy);
+            arg = this.row([topCopy, arg], true);
           } else this.error("Double exponent: use braces to clarify");
           top = arg;
         } else top = top ? this.row([top, arg], true) : arg;
@@ -839,7 +870,7 @@ export class Parser {
       const level = this.f.level;
       this.argument((n) => {
         add(n);
-      }, true);
+      }, true, "", true);
       this.f.level = level + 1;
       this.f.display = false;
       this.f.missingMessage = "Extra open brace or missing close brace";
@@ -892,6 +923,7 @@ export class Parser {
   /** Tags use the same text/math grammar as text boxes, in a fresh math scope. */
   tagText(text: string): Node[] {
     if (!/[\\$]/.test(text)) return [this.node(K.mtext, [], text)];
+    if (this.options.partial) this.stream.markPartialOnlyEffect();
     const state = sessionState();
     state.macros = new Map(this.macros);
     state.labels = new Map([...this.session.labels, ...this.localLabels]);
@@ -1352,10 +1384,11 @@ export class Parser {
       );
     return result;
   }
-  private runTokens() {
+  private runTokens(onStep?: () => void) {
     while (this.frames.length) {
       while (this.f?.single && this.f.nodes.length) this.close();
       if (!this.frames.length) break;
+      if (onStep) onStep();
       if (this.options.partial && this.f.stop !== -2 && this.stream.peek() === partialSpanEnd) {
         this.close(true);
         continue;
@@ -1404,6 +1437,7 @@ export class Parser {
           continue;
         case 123:
           this.frame(125, false, (n) => this.append(this.atom(n)));
+          this.f.snapshottable = true;
           continue;
         case 125:
           this.error("Extra close brace or missing open brace");
@@ -1508,15 +1542,17 @@ export class Parser {
       let n = this.character(t);
       if (this.f.multi && n.kind === K.mi && letter(c)) {
         if (this.options.identifierPattern instanceof RegExp) {
+          if (this.stream.isStreaming) this.stream.markTouchedEOF();
           const pattern = this.options.identifierPattern;
+          const source = this.stream.resolveSource(t, this.source);
           pattern.lastIndex = t[1];
-          const match = pattern.exec(t[3]);
+          const match = pattern.exec(source);
           if (match && match[0].length) {
             const end = t[1] + match[0].length;
             let cursor = t[2];
             while (cursor < end) {
               const next = this.stream.peek();
-              if (!next || next[3] !== t[3] || next[1] !== cursor) break;
+              if (!next || !this.stream.sameSource(next, source, this.source) || next[1] !== cursor) break;
               cursor = next[2];
               n.text += spelling(this.stream.next()!);
             }
@@ -1529,6 +1565,45 @@ export class Parser {
       }
       this.append(n);
     }
+  }
+  runStreamTokens(onStep?: () => void) {
+    let step = onStep;
+    for (;;) {
+      try {
+        this.runTokens(step);
+        break;
+      } catch (error) {
+        if (error !== waitingForInput) throw error;
+        step = undefined;
+      }
+    }
+  }
+  finalizeStreamResult(): Node[] {
+    if (this.numbered && !this.hasTaggableEnvironment && this.options.display)
+      this.result = [
+        this.node(
+          K.mtable,
+          [
+            this.node(K.mlabeledtr, [
+              this.labelCell(this.label),
+              this.node(K.mtd, this.result),
+            ]),
+          ],
+          "",
+          {
+            displaystyle: "true",
+            ...(this.options.tagSide && this.options.tagSide !== "right"
+              ? { side: this.options.tagSide }
+              : {}),
+            ...(this.options.tagIndent && this.options.tagIndent !== "0.8em"
+              ? { minlabelspacing: this.options.tagIndent }
+              : {}),
+          },
+        ),
+      ];
+    if (this.envStack.length && !this.options.partial)
+      this.error(`Missing \\end{${this.envStack.at(-1)}}`);
+    return this.result;
   }
   run(): MathMLNode {
     // Raw arguments such as a macro definition are deferred until the reader
@@ -1609,18 +1684,20 @@ export class Parser {
   }
   decorationBase(n: Node): Node {
     if (n.kind === K.mo && n.limits > 0) {
-      n.attributes.movablelimits = "false";
-      n.limits = 0;
-      return n;
+      const cloned: Node = { ...n, attributes: { ...n.attributes, movablelimits: "false" }, limits: 0 };
+      copyPackageMark(n, cloned);
+      return cloned;
     }
     if (
       (n.limits !== 0 || n.children[0]?.attributes.movablelimits === "false") &&
       [K.munder, K.mover, K.munderover].includes(n.kind)
     ) {
       const b = n.children[0];
-      b.attributes.lspace = "0";
-      b.attributes.rspace = "0";
-      return this.row([this.node(K.mo, [], "", { rspace: "0" }), n], true);
+      const bCloned: Node = { ...b, attributes: { ...b.attributes, lspace: "0", rspace: "0" } };
+      copyPackageMark(b, bCloned);
+      const nCloned: Node = { ...n, children: [bCloned, ...n.children.slice(1)] };
+      copyPackageMark(n, nCloned);
+      return this.row([this.node(K.mo, [], "", { rspace: "0" }), nCloned], true);
     }
     return n;
   }
@@ -1762,6 +1839,48 @@ export class Parser {
     }
   }
 }
+export function formatParseError(
+  error: unknown,
+  tex: string,
+  options: ParseOptions,
+  configuration: ActivePackageConfiguration,
+): MathMLNode {
+  if (
+    !(error instanceof ParseError) &&
+    !(error instanceof Error && error.message === "Token limit exceeded")
+  )
+    throw error;
+  if (options.throwOnError) throw error;
+  const message = (error as Error).message;
+  if (typeof options.texOptions?.formatError === "function") (options.texOptions.formatError as Function)(null, error);
+  const formatter = [...configuration.packages].reverse().find(p => p.formatError)?.formatError;
+  return {
+    kind: "math",
+    attributes: {
+      xmlns: NS,
+      ...(options.display ? { display: "block" } : {}),
+    },
+    children: formatter ? [formatter(message, tex)] : [
+      {
+        kind: "merror",
+        attributes: { "data-mjx-error": message },
+        children: [
+          {
+            kind: "mtext",
+            attributes: {},
+            children: [],
+            text: message,
+            start: 0,
+          },
+        ],
+        text: "",
+        start: 0,
+      },
+    ],
+    text: "",
+    start: 0,
+  };
+}
 function parseOne(
   tex: string,
   options: ParseOptions,
@@ -1775,41 +1894,7 @@ function parseOne(
     parser = new Parser(tex, options, configuration, state);
     return parser.run();
   } catch (error) {
-    if (
-      !(error instanceof ParseError) &&
-      !(error instanceof Error && error.message === "Token limit exceeded")
-    )
-      throw error;
-    if (options.throwOnError) throw error;
-    const message = (error as Error).message;
-    if (typeof options.texOptions?.formatError === "function") (options.texOptions.formatError as Function)(null, error);
-    const formatter = [...(parser?.configuration??configuration).packages].reverse().find(p => p.formatError)?.formatError;
-    return {
-      kind: "math",
-      attributes: {
-        xmlns: NS,
-        ...(options.display ? { display: "block" } : {}),
-      },
-      children: formatter ? [formatter(message, tex)] : [
-        {
-          kind: "merror",
-          attributes: { "data-mjx-error": message },
-          children: [
-            {
-              kind: "mtext",
-              attributes: {},
-              children: [],
-              text: message,
-              start: 0,
-            },
-          ],
-          text: "",
-          start: 0,
-        },
-      ],
-      text: "",
-      start: 0,
-    };
+    return formatParseError(error, tex, options, parser?.configuration ?? configuration);
   }
 }
 type ParseOverrides = Pick<ParseOptions, 'display' | 'output' | 'partial'>;
