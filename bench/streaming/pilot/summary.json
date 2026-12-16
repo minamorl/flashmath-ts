@@ -1,0 +1,287 @@
+{
+  "schema": 2,
+  "ts": "2026-12-16T14:07:32.980Z",
+  "node": "v26.12.1",
+  "react": "19.2.4",
+  "reactMode": "production",
+  "cpuModel": "AMD Ryzen 5 3600 6-Core Processor",
+  "availableParallelism": 12,
+  "loadavg": [
+    93.25,
+    60.47,
+    47.71
+  ],
+  "clock": "process.threadCpuUsage",
+  "repeats": 3,
+  "warmups": 1,
+  "engines": [
+    "parseToReact"
+  ],
+  "loadavgEnd": [
+    91.01,
+    61.07,
+    48.04
+  ],
+  "groups": [
+    {
+      "family": "mixed",
+      "chunker": "term",
+      "engines": [
+        {
+          "id": "parseToReact",
+          "points": [
+            {
+              "caseId": "mixed-short",
+              "size": "short",
+              "inputLength": 74,
+              "finalOutputNodes": 62,
+              "updates": 4,
+              "totalCpuUs": 1622.3333333333333,
+              "cpuUsPerUpdate": 405.5833333333333,
+              "samples": [
+                {
+                  "updates": 4,
+                  "inputLength": 74,
+                  "finalOutputNodes": 62,
+                  "finalMerrors": 0,
+                  "updatesWithError": 0,
+                  "cpuUserUs": 1350,
+                  "cpuSystemUs": 371,
+                  "totalCpuUs": 1721,
+                  "totals": {
+                    "newElements": 91,
+                    "reusedElements": 0,
+                    "childArrays": 91,
+                    "newChildArrays": 91,
+                    "reusedChildArrays": 0,
+                    "elementNodes": 91,
+                    "outputNodes": 151,
+                    "merrors": 0,
+                    "newChildArraySlots": 147
+                  },
+                  "stageTotals": {}
+                },
+                {
+                  "updates": 4,
+                  "inputLength": 74,
+                  "finalOutputNodes": 62,
+                  "finalMerrors": 0,
+                  "updatesWithError": 0,
+                  "cpuUserUs": 603,
+                  "cpuSystemUs": 1193,
+                  "totalCpuUs": 1796,
+                  "totals": {
+                    "newElements": 91,
+                    "reusedElements": 0,
+                    "childArrays": 91,
+                    "newChildArrays": 91,
+                    "reusedChildArrays": 0,
+                    "elementNodes": 91,
+                    "outputNodes": 151,
+                    "merrors": 0,
+                    "newChildArraySlots": 147
+                  },
+                  "stageTotals": {}
+                },
+                {
+                  "updates": 4,
+                  "inputLength": 74,
+                  "finalOutputNodes": 62,
+                  "finalMerrors": 0,
+                  "updatesWithError": 0,
+                  "cpuUserUs": 477,
+                  "cpuSystemUs": 873,
+                  "totalCpuUs": 1350,
+                  "totals": {
+                    "newElements": 91,
+                    "reusedElements": 0,
+                    "childArrays": 91,
+                    "newChildArrays": 91,
+                    "reusedChildArrays": 0,
+                    "elementNodes": 91,
+                    "outputNodes": 151,
+                    "merrors": 0,
+                    "newChildArraySlots": 147
+                  },
+                  "stageTotals": {}
+                }
+              ]
+            },
+            {
+              "caseId": "mixed-medium",
+              "size": "medium",
+              "inputLength": 314,
+              "finalOutputNodes": 248,
+              "updates": 16,
+              "totalCpuUs": 7328,
+              "cpuUsPerUpdate": 458,
+              "samples": [
+                {
+                  "updates": 16,
+                  "inputLength": 314,
+                  "finalOutputNodes": 248,
+                  "finalMerrors": 0,
+                  "updatesWithError": 0,
+                  "cpuUserUs": 8549,
+                  "cpuSystemUs": 96,
+                  "totalCpuUs": 8645,
+                  "totals": {
+                    "newElements": 1239,
+                    "reusedElements": 0,
+                    "childArrays": 1239,
+                    "newChildArrays": 1239,
+                    "reusedChildArrays": 0,
+                    "elementNodes": 1239,
+                    "outputNodes": 2083,
+                    "merrors": 0,
+                    "newChildArraySlots": 2067
+                  },
+                  "stageTotals": {}
+                },
+                {
+                  "updates": 16,
+                  "inputLength": 314,
+                  "finalOutputNodes": 248,
+                  "finalMerrors": 0,
+                  "updatesWithError": 0,
+                  "cpuUserUs": 2968,
+                  "cpuSystemUs": 2755,
+                  "totalCpuUs": 5723,
+                  "totals": {
+                    "newElements": 1239,
+                    "reusedElements": 0,
+                    "childArrays": 1239,
+                    "newChildArrays": 1239,
+                    "reusedChildArrays": 0,
+                    "elementNodes": 1239,
+                    "outputNodes": 2083,
+                    "merrors": 0,
+                    "newChildArraySlots": 2067
+                  },
+                  "stageTotals": {}
+                },
+                {
+                  "updates": 16,
+                  "inputLength": 314,
+                  "finalOutputNodes": 248,
+                  "finalMerrors": 0,
+                  "updatesWithError": 0,
+                  "cpuUserUs": 6247,
+                  "cpuSystemUs": 1369,
+                  "totalCpuUs": 7616,
+                  "totals": {
+                    "newElements": 1239,
+                    "reusedElements": 0,
+                    "childArrays": 1239,
+                    "newChildArrays": 1239,
+                    "reusedChildArrays": 0,
+                    "elementNodes": 1239,
+                    "outputNodes": 2083,
+                    "merrors": 0,
+                    "newChildArraySlots": 2067
+                  },
+                  "stageTotals": {}
+                }
+              ]
+            },
+            {
+              "caseId": "mixed-long",
+              "size": "long",
+              "inputLength": 1274,
+              "finalOutputNodes": 992,
+              "updates": 64,
+              "totalCpuUs": 46690,
+              "cpuUsPerUpdate": 729.53125,
+              "samples": [
+                {
+                  "updates": 64,
+                  "inputLength": 1274,
+                  "finalOutputNodes": 992,
+                  "finalMerrors": 0,
+                  "updatesWithError": 0,
+                  "cpuUserUs": 49892,
+                  "cpuSystemUs": 4199,
+                  "totalCpuUs": 54091,
+                  "totals": {
+                    "newElements": 19031,
+                    "reusedElements": 0,
+                    "childArrays": 19031,
+                    "newChildArrays": 19031,
+                    "reusedChildArrays": 0,
+                    "elementNodes": 19031,
+                    "outputNodes": 32131,
+                    "merrors": 0,
+                    "newChildArraySlots": 32067
+                  },
+                  "stageTotals": {}
+                },
+                {
+                  "updates": 64,
+                  "inputLength": 1274,
+                  "finalOutputNodes": 992,
+                  "finalMerrors": 0,
+                  "updatesWithError": 0,
+                  "cpuUserUs": 39089,
+                  "cpuSystemUs": 6663,
+                  "totalCpuUs": 45752,
+                  "totals": {
+                    "newElements": 19031,
+                    "reusedElements": 0,
+                    "childArrays": 19031,
+                    "newChildArrays": 19031,
+                    "reusedChildArrays": 0,
+                    "elementNodes": 19031,
+                    "outputNodes": 32131,
+                    "merrors": 0,
+                    "newChildArraySlots": 32067
+                  },
+                  "stageTotals": {}
+                },
+                {
+                  "updates": 64,
+                  "inputLength": 1274,
+                  "finalOutputNodes": 992,
+                  "finalMerrors": 0,
+                  "updatesWithError": 0,
+                  "cpuUserUs": 36011,
+                  "cpuSystemUs": 4216,
+                  "totalCpuUs": 40227,
+                  "totals": {
+                    "newElements": 19031,
+                    "reusedElements": 0,
+                    "childArrays": 19031,
+                    "newChildArrays": 19031,
+                    "reusedChildArrays": 0,
+                    "elementNodes": 19031,
+                    "outputNodes": 32131,
+                    "merrors": 0,
+                    "newChildArraySlots": 32067
+                  },
+                  "stageTotals": {}
+                }
+              ]
+            }
+          ],
+          "slopes": {
+            "inputLength/cpuUsPerUpdate": {
+              "exponent": 0.20564046465832406,
+              "points": 3
+            },
+            "inputLength/totalCpuUs": {
+              "exponent": 1.1798161837461603,
+              "points": 3
+            },
+            "finalOutputNodes/cpuUsPerUpdate": {
+              "exponent": 0.21174285239305146,
+              "points": 3
+            },
+            "finalOutputNodes/totalCpuUs": {
+              "exponent": 1.2117428523930514,
+              "points": 3
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

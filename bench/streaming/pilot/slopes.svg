@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 331" width="1150" height="331" role="img" aria-labelledby="title desc">
+<title id="title">Streaming math CPU scaling</title>
+<desc id="desc">Log-log plots of CPU time per update and per stream against final input length and final output node count.</desc>
+<style>text{font:11px system-ui,sans-serif}.title{font-size:22px;font-weight:700}.group{font-size:16px;font-weight:700}.label{font-weight:600}.axis,.grid{fill:none;stroke:#a2acb4}.grid{stroke:#dbe1e6}</style>
+<path fill="#fff" d="M0 0h1150v331H0z"/>
+<text x="35" y="34" class="title">Streaming math CPU scaling</text>
+<text x="35" y="55">Log-log axes. Slopes use positive case means. One token-mode update is one simulated token arrival.</text>
+<g transform="translate(15,88)">
+<text class="group" x="20">mixed / term</text>
+<g transform="translate(0,24)">
+<text x="63" y="14" class="label">CPU µs / update</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Input length (UTF-16)</text>
+<text x="63.00" y="146" text-anchor="middle">74</text>
+<text x="160.50" y="146" text-anchor="middle">307</text>
+<text x="258.00" y="146" text-anchor="middle">1270</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">406</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">544</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">730</text>
+<text x="63" y="183" fill="#175592">parseToReact · slope 0.21 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,130.00 162.04,108.26 258.00,25.00"/>
+<circle cx="63.00" cy="130.00" r="3.5" fill="#175592"><title>parseToReact mixed-short · Input length (UTF-16) 74 · CPU µs / update 405.5833333333333</title></circle>
+<circle cx="162.04" cy="108.26" r="3.5" fill="#175592"><title>parseToReact mixed-medium · Input length (UTF-16) 314 · CPU µs / update 458</title></circle>
+<circle cx="258.00" cy="25.00" r="3.5" fill="#175592"><title>parseToReact mixed-long · Input length (UTF-16) 1274 · CPU µs / update 729.53125</title></circle>
+</g>
+<g transform="translate(280,24)">
+<text x="63" y="14" class="label">CPU µs / stream</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Input length (UTF-16)</text>
+<text x="63.00" y="146" text-anchor="middle">74</text>
+<text x="160.50" y="146" text-anchor="middle">307</text>
+<text x="258.00" y="146" text-anchor="middle">1270</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">1620</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">8700</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">46700</text>
+<text x="63" y="183" fill="#175592">parseToReact · slope 1.18 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,130.00 162.04,82.88 258.00,25.00"/>
+<circle cx="63.00" cy="130.00" r="3.5" fill="#175592"><title>parseToReact mixed-short · Input length (UTF-16) 74 · CPU µs / stream 1622.3333333333333</title></circle>
+<circle cx="162.04" cy="82.88" r="3.5" fill="#175592"><title>parseToReact mixed-medium · Input length (UTF-16) 314 · CPU µs / stream 7328</title></circle>
+<circle cx="258.00" cy="25.00" r="3.5" fill="#175592"><title>parseToReact mixed-long · Input length (UTF-16) 1274 · CPU µs / stream 46690</title></circle>
+</g>
+<g transform="translate(560,24)">
+<text x="63" y="14" class="label">CPU µs / update</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Final output nodes</text>
+<text x="63.00" y="146" text-anchor="middle">62</text>
+<text x="160.50" y="146" text-anchor="middle">248</text>
+<text x="258.00" y="146" text-anchor="middle">992</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">406</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">544</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">730</text>
+<text x="63" y="183" fill="#175592">parseToReact · slope 0.21 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,130.00 160.50,108.26 258.00,25.00"/>
+<circle cx="63.00" cy="130.00" r="3.5" fill="#175592"><title>parseToReact mixed-short · Final output nodes 62 · CPU µs / update 405.5833333333333</title></circle>
+<circle cx="160.50" cy="108.26" r="3.5" fill="#175592"><title>parseToReact mixed-medium · Final output nodes 248 · CPU µs / update 458</title></circle>
+<circle cx="258.00" cy="25.00" r="3.5" fill="#175592"><title>parseToReact mixed-long · Final output nodes 992 · CPU µs / update 729.53125</title></circle>
+</g>
+<g transform="translate(840,24)">
+<text x="63" y="14" class="label">CPU µs / stream</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Final output nodes</text>
+<text x="63.00" y="146" text-anchor="middle">62</text>
+<text x="160.50" y="146" text-anchor="middle">248</text>
+<text x="258.00" y="146" text-anchor="middle">992</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">1620</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">8700</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">46700</text>
+<text x="63" y="183" fill="#175592">parseToReact · slope 1.21 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,130.00 160.50,82.88 258.00,25.00"/>
+<circle cx="63.00" cy="130.00" r="3.5" fill="#175592"><title>parseToReact mixed-short · Final output nodes 62 · CPU µs / stream 1622.3333333333333</title></circle>
+<circle cx="160.50" cy="82.88" r="3.5" fill="#175592"><title>parseToReact mixed-medium · Final output nodes 248 · CPU µs / stream 7328</title></circle>
+<circle cx="258.00" cy="25.00" r="3.5" fill="#175592"><title>parseToReact mixed-long · Final output nodes 992 · CPU µs / stream 46690</title></circle>
+</g>
+</g>
+</svg>

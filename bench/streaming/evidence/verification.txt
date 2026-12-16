@@ -1,0 +1,118 @@
+Streaming benchmark verification
+Frozen base 831fff0d43e630833911cffdb2d5966b708b4663
+The legacy replay and hashes were collected before replacing the schema 1 pilot.
+The gate transcript contains its first six and last fifteen lines.
+The rasterized chart was opened and checked for visible axes, series, and slope labels.
+
+$ git status --porcelain=v1 && git rev-parse HEAD && ls -ld node_modules
+exit=0
+?? bench/streaming/
+?? test/streaming-bench.test.mjs
+831fff0d43e630833911cffdb2d5966b708b4663
+drwx------ 6 minamorl minamorl 4096 12月 16 22:33 node_modules
+
+$ node --test test/streaming-bench.test.mjs
+exit=0
+✔ meter counts element and child-array identity separately from output occurrences (6.916922ms)
+✔ rebuilding a flat sibling array counts every slot even with element reuse (0.687796ms)
+✔ chunkers replay identical TeX and the stress cases exercise the current engine (1215.17733ms)
+✔ JSONL replay computes the expected slopes and rejects missing updates (6.136752ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3268.997749
+
+$ node bench/streaming/run.mjs report --raw bench/streaming/pilot/raw.jsonl --out "$TMPDIR/tmp.EqjAsW14Al/legacy" && cmp bench/streaming/pilot/summary.json "$TMPDIR/tmp.EqjAsW14Al/legacy/summary.json" && cmp bench/streaming/pilot/slopes.svg "$TMPDIR/tmp.EqjAsW14Al/legacy/slopes.svg"
+exit=0
+
+$ sha256sum bench/streaming/pilot/{summary.json,slopes.svg} "$TMPDIR/tmp.EqjAsW14Al/legacy/"{summary.json,slopes.svg}
+exit=0
+a8503b4a4570b5aff147ea108d3a9693898ae927ebcda300e991a8e6444d6c30  bench/streaming/pilot/summary.json
+345c41cf37f86c63c92399e14a935d35b21f325b1241b9ea0fbb12ee81646143  bench/streaming/pilot/slopes.svg
+a8503b4a4570b5aff147ea108d3a9693898ae927ebcda300e991a8e6444d6c30  /home/minamorl/.cc/tmp/URBrDJ8i/tmp.EqjAsW14Al/legacy/summary.json
+345c41cf37f86c63c92399e14a935d35b21f325b1241b9ea0fbb12ee81646143  /home/minamorl/.cc/tmp/URBrDJ8i/tmp.EqjAsW14Al/legacy/slopes.svg
+
+$ NODE_ENV=production node bench/streaming/run.mjs measure --out "$TMPDIR/tmp.EqjAsW14Al/pilot" --case mixed-short --case mixed-medium --case mixed-long --chunker term --repeat 3
+exit=0
+
+$ NODE_ENV=production node bench/streaming/run.mjs measure --out "$TMPDIR/tmp.EqjAsW14Al/full-grid" --repeat 1
+exit=0
+
+$ printf '%s\n' 'export default { id: "empty", create: () => ({ update: () => ({ element: null, stagesUs: { scan: 0 } }) }) };' > "$TMPDIR/tmp.EqjAsW14Al/adapter.mjs"
+exit=0
+
+$ NODE_ENV=production node bench/streaming/run.mjs measure --out "$TMPDIR/tmp.EqjAsW14Al/adapter" --engine current --engine "$TMPDIR/tmp.EqjAsW14Al/adapter.mjs" --case mixed-short --chunker term --repeat 2 --warmup 0
+exit=0
+
+$ mkdir -p bench/streaming/evidence && cp "$TMPDIR/tmp.EqjAsW14Al/pilot/"{raw.jsonl,summary.json,slopes.svg} bench/streaming/pilot/ && cp "$TMPDIR/tmp.EqjAsW14Al/adapter/raw.jsonl" bench/streaming/evidence/adapter.raw.jsonl && gzip -n -c "$TMPDIR/tmp.EqjAsW14Al/full-grid/raw.jsonl" > bench/streaming/evidence/full-grid.raw.jsonl.gz
+exit=0
+
+$ gzip -dc bench/streaming/evidence/full-grid.raw.jsonl.gz > "$TMPDIR/tmp.EqjAsW14Al/full-grid.replay.jsonl" && cmp "$TMPDIR/tmp.EqjAsW14Al/full-grid/"raw.jsonl "$TMPDIR/tmp.EqjAsW14Al/full-grid.replay.jsonl" && node bench/streaming/run.mjs report --raw "$TMPDIR/tmp.EqjAsW14Al/full-grid.replay.jsonl" --out "$TMPDIR/tmp.EqjAsW14Al/grid-replay" && cmp "$TMPDIR/tmp.EqjAsW14Al/"{full-grid,grid-replay}/summary.json && cmp "$TMPDIR/tmp.EqjAsW14Al/"{full-grid,grid-replay}/slopes.svg
+exit=0
+
+$ jq -cse '.[0] as $run | .[1:-1] as $rows | {schema:$run.schema, workloads:($run.workloads|length), observedWorkloads:($rows|map(.workload)|unique|length), updates:($rows|length), rowsWithSlots:($rows|map(select(.newChildArraySlots|type=="number"))|length), finalErrors:($rows|group_by(.workload)|map(max_by(.step)|select(.merrors>0)|.workload)), newChildArraySlots:($rows|map(.newChildArraySlots)|add)} | select(.schema==2 and .workloads==36 and .observedWorkloads==36 and .updates==6337 and .rowsWithSlots==6337 and .finalErrors==[] and .newChildArraySlots>0)' "$TMPDIR/tmp.EqjAsW14Al/full-grid/raw.jsonl"
+exit=0
+{"schema":2,"workloads":36,"observedWorkloads":36,"updates":6337,"rowsWithSlots":6337,"finalErrors":[],"newChildArraySlots":405599}
+
+$ jq -cse '.[0].engines as $engines | {engines:$engines, streams:(.[1:-1]|group_by([.engine,.repeat])|map({engine:.[0].engine,repeat:.[0].repeat,updates:length,stageUpdates:map(select(.stagesUs.scan==0))|length,newChildArraySlots:map(.newChildArraySlots)|add}))} | select(.engines==["parseToReact","empty"] and (.streams|length)==4 and all(.streams[]; .updates==4 and (if .engine=="empty" then .stageUpdates==4 and .newChildArraySlots==0 else .stageUpdates==0 and .newChildArraySlots>0 end)))' bench/streaming/evidence/adapter.raw.jsonl
+exit=0
+{"engines":["parseToReact","empty"],"streams":[{"engine":"empty","repeat":1,"updates":4,"stageUpdates":4,"newChildArraySlots":0},{"engine":"empty","repeat":2,"updates":4,"stageUpdates":4,"newChildArraySlots":0},{"engine":"parseToReact","repeat":1,"updates":4,"stageUpdates":0,"newChildArraySlots":147},{"engine":"parseToReact","repeat":2,"updates":4,"stageUpdates":0,"newChildArraySlots":147}]}
+
+$ node bench/streaming/run.mjs report --raw bench/streaming/evidence/adapter.raw.jsonl --out "$TMPDIR/tmp.EqjAsW14Al/adapter-replay" && cmp "$TMPDIR/tmp.EqjAsW14Al/"{adapter,adapter-replay}/summary.json && jq -ec '[.groups[0].engines[] | {id,samples:[.points[0].samples[] | {updates,stageTotals,newChildArraySlots:.totals.newChildArraySlots}]}] | select(.[1].id=="empty" and all(.[1].samples[]; .stageTotals.scan=={cpuUs:0,updates:4} and .newChildArraySlots==0))' "$TMPDIR/tmp.EqjAsW14Al/adapter-replay/summary.json"
+exit=0
+[{"id":"parseToReact","samples":[{"updates":4,"stageTotals":{},"newChildArraySlots":147},{"updates":4,"stageTotals":{},"newChildArraySlots":147}]},{"id":"empty","samples":[{"updates":4,"stageTotals":{"scan":{"cpuUs":0,"updates":4}},"newChildArraySlots":0},{"updates":4,"stageTotals":{"scan":{"cpuUs":0,"updates":4}},"newChildArraySlots":0}]}]
+
+$ jq -c '{schema,node,react,reactMode,loadavg,loadavgEnd}' bench/streaming/pilot/summary.json
+exit=0
+{"schema":2,"node":"v26.12.1","react":"19.2.4","reactMode":"production","loadavg":[93.25,60.47,47.71],"loadavgEnd":[91.01,61.07,48.04]}
+
+$ jq -c '.groups[0].engines[0].points[] | {caseId,inputLength,updates,finalOutputNodes,totalCpuUs,cpuUsPerUpdate,newChildArraySlots:[.samples[].totals.newChildArraySlots]}' bench/streaming/pilot/summary.json && tail -n 2 bench/streaming/pilot/raw.jsonl
+exit=0
+{"caseId":"mixed-short","inputLength":74,"updates":4,"finalOutputNodes":62,"totalCpuUs":1622.3333333333333,"cpuUsPerUpdate":405.5833333333333,"newChildArraySlots":[147,147,147]}
+{"caseId":"mixed-medium","inputLength":314,"updates":16,"finalOutputNodes":248,"totalCpuUs":7328,"cpuUsPerUpdate":458,"newChildArraySlots":[2067,2067,2067]}
+{"caseId":"mixed-long","inputLength":1274,"updates":64,"finalOutputNodes":992,"totalCpuUs":46690,"cpuUsPerUpdate":729.53125,"newChildArraySlots":[32067,32067,32067]}
+{"record":"update","engine":"parseToReact","workload":"mixed-long/term","repeat":3,"step":64,"inputLength":1274,"chunkLength":27,"cpuUserUs":1469,"cpuSystemUs":317,"stagesUs":null,"newElements":587,"reusedElements":0,"childArrays":587,"newChildArrays":587,"reusedChildArrays":0,"newChildArraySlots":991,"elementNodes":587,"outputNodes":992,"merrors":0}
+{"record":"end","loadavg":[91.01,61.07,48.04]}
+
+$ node bench/streaming/run.mjs report --raw bench/streaming/pilot/raw.jsonl --out "$TMPDIR/tmp.EqjAsW14Al/replay" && cmp bench/streaming/pilot/summary.json "$TMPDIR/tmp.EqjAsW14Al/replay/summary.json" && cmp bench/streaming/pilot/slopes.svg "$TMPDIR/tmp.EqjAsW14Al/replay/slopes.svg" && sha256sum bench/streaming/pilot/{summary.json,slopes.svg} "$TMPDIR/tmp.EqjAsW14Al/replay/"{summary.json,slopes.svg}
+exit=0
+bdd4421562db390cdc2953d9b4086f31126891d1e7c3d4cb77615f5d078b956d  bench/streaming/pilot/summary.json
+b5ecb98a01b7fc2d38e525de60d19d08a25b3e2ddf5481b788ec7998c4d79a60  bench/streaming/pilot/slopes.svg
+bdd4421562db390cdc2953d9b4086f31126891d1e7c3d4cb77615f5d078b956d  /home/minamorl/.cc/tmp/URBrDJ8i/tmp.EqjAsW14Al/replay/summary.json
+b5ecb98a01b7fc2d38e525de60d19d08a25b3e2ddf5481b788ec7998c4d79a60  /home/minamorl/.cc/tmp/URBrDJ8i/tmp.EqjAsW14Al/replay/slopes.svg
+
+$ magick -background white bench/streaming/pilot/slopes.svg bench/streaming/evidence/slopes.png && magick identify bench/streaming/evidence/slopes.png
+exit=0
+bench/streaming/evidence/slopes.png PNG 1150x331 1150x331+0+0 8-bit sRGB 45891B 0.000u 0:00.000
+
+$ pnpm_config_store_dir="$TMPDIR/pnpm-store" taskset -c 0-5 /home/minamorl/.cc/lane-checks/flashmath-stream/check.sh > "$TMPDIR/tmp.EqjAsW14Al/lane-check.log" 2>&1
+exit=0
+check: worktree=/home/minamorl/repos/.worktrees/flashmath-ts/stream-bench-20261216 head=831fff0 node=v26.12.1
+Already up to date
+Done in 2.4s using pnpm v11.18.0
+check: build
+Built shared ESM runtime and TypeScript declarations
+check: unit, harness and CI-check tests
+✔ SSR comparison normalizes only documented React serialization differences (3.209176ms)
+✔ meter counts element and child-array identity separately from output occurrences (7.410592ms)
+✔ rebuilding a flat sibling array counts every slot even with element reuse (0.798384ms)
+✔ chunkers replay identical TeX and the stress cases exercise the current engine (455.832311ms)
+✔ JSONL replay computes the expected slopes and rejects missing updates (13.376833ms)
+✔ generated compact trie resolves every definition from source spans without prefix collisions (369.388749ms)
+ℹ tests 2509
+ℹ suites 0
+ℹ pass 2503
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 6
+ℹ todo 0
+ℹ duration_ms 88244.040072
+check: PASS
+
+$ pgrep -fc '(^|/)node (bench/streaming/run[.]mjs|--test test/streaming-bench[.]test[.]mjs|scripts/build[.]mjs)|^bash /home/minamorl/[.]cc/lane-checks/flashmath-stream/check[.]sh'
+exit=1
+0
