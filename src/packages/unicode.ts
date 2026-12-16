@@ -20,10 +20,22 @@ export default {name:'unicode',commands:{
   U:{execute(p){const value=raw(p.tokensArgument()).trim();if(!/^[0-9A-F]{1,6}$/.test(value))p.error('Argument to \\U must a hexadecimal number with 1 to 6 digits');p.stream.push(scan(numeric(p,parseInt(value,16))));}},
   char:{execute(p){
     p.stream.skip();let radix=10,limit=7,value='';const first=p.stream.peek();
-    if(first?.[0]===96){p.stream.next();const t=p.stream.next();if(!t)p.error('Missing numeric constant for \\char');value=spelling(t!);if([...value].length!==1)p.error('Invalid alphanumeric constant for \\char');}
+    if(p.options.partial)p.waitForInput(first);
+    if(first?.[0]===96){
+      p.stream.next();
+      if(p.options.partial)p.waitForInput(p.stream.peek());
+      const token=p.stream.next();
+      if(!token)return p.error('Missing numeric constant for \\char');
+      value=spelling(token);
+      if(!value&&p.unfinishedControl(token,value))p.waitForInput(undefined);
+      if([...value].length!==1)p.error('Invalid alphanumeric constant for \\char');
+    }
     else {if(first?.[0]===39){radix=8;p.stream.next();}else if(first?.[0]===34){radix=16;limit=6;p.stream.next();}
       let digits='';while(digits.length<limit&&p.stream.peek()&&(radix===16?/^[0-9A-F]$/:radix===8?/^[0-7]$/:/^[0-9]$/).test(spelling(p.stream.peek()!)))digits+=spelling(p.stream.next()!);
-      if(!digits)p.error('Missing numeric constant for \\char');value=numeric(p,parseInt(digits,radix));if(p.stream.peek()?.[0]===32)p.stream.next();
+      if(!digits){if(p.options.partial)p.waitForInput(p.stream.peek());p.error('Missing numeric constant for \\char');}
+      const code=parseInt(digits,radix);
+      if(p.options.partial&&digits.length<limit&&code>0&&code<32&&code!==9&&code!==10&&code!==13)p.waitForInput(p.stream.peek());
+      value=numeric(p,code);if(p.stream.peek()?.[0]===32)p.stream.next();
     }
     if(/^[0-9]$/.test(value))p.append(p.node(K.mn,[],value));else p.append(p.character(scan(value)[0]));
   }},
