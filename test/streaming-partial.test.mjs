@@ -98,6 +98,29 @@ test('only an unresolved trailing control-word prefix waits for more input', () 
   assert.deepEqual(children('x+\\fr', { ...options, partial: true }), children('x+\\fr', options));
 });
 
+test('partial char preserves zero-valued constants in every radix', () => {
+  const options = { packages: ['base', 'unicode'], throwOnError: true };
+  for (const tex of ['\\char 0', "\\char'0", '\\char"0']) {
+    const strict = parseToMathMLAst(tex, options);
+    assert.equal(strict.children[0]?.text, '\uFFFD', tex);
+    const preview = parseToMathMLAst(tex, { ...options, ...partial });
+    assert.equal(toMathMLString(preview), toMathMLString(strict), tex);
+  }
+});
+
+test('partial char waits for the control symbol after a backtick and backslash', () => {
+  const prefix = 'x\\char`\\';
+  const tex = prefix + '3';
+  for (const packages of [['base', 'unicode'], ['base', 'unicode', 'noundefined']]) {
+    const options = { packages };
+    const preview = { ...options, ...partial, throwOnError: true };
+    assert.equal(children(prefix, options)[0].kind, 'merror');
+    assert.deepEqual(children(prefix, preview), children('x', options));
+    assert.equal(children(tex, preview).at(-1)?.text, '3');
+    assert.deepEqual(children(tex, preview), children(tex, options));
+  }
+});
+
 test('partial parsing preserves strict syntax errors and resource limits', () => {
   for (const tex of [
     'x+}', 'a^}', 'x&y', '\\left(x\\right q', '\\text{x $y}', '\\text{$\\frac{a}$}', '\\sqrt[a}]', 'x+\uD835+y',
