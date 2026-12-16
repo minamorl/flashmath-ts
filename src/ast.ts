@@ -45,6 +45,8 @@ export interface OutputOptions {
   output?: 'native' | 'mathjax';
 }
 export interface ParseOptions extends OutputOptions {
+  /** Preview TeX whose final group, command argument, or environment is still arriving. */
+  partial?: boolean;
   display?: boolean;
   packages?: readonly (string | readonly [string, number])[];
   /** Requested package order and MathJax-compatible numeric priorities. */

@@ -86,7 +86,7 @@ function executeBase(parser: Parser, t: Token, d: Definition, id: number) {
   }
   if (d.type === "HBox") {
     parser.renderText(
-      parser.argumentSpan(),
+      parser.argumentSpan(parser.currentCommand, "text"),
       String(args[1] ?? parser.f.font),
       args[0] === 0,
     );
@@ -311,9 +311,10 @@ function baseCommand(parser: Parser, id: number, name: string) {
       parser.args(2, (n) => parser.append(parser.node(K.mfrac, n)));
       return;
     case C.sqrt: {
-      let root = parser.optional();
+      let root = parser.optional("math");
+      const incomplete = root?.incomplete;
       const shift:Attrs={};
-      if(root) {
+      if (root && !incomplete) {
         const input=raw(root), seen=new Set<string>();
         root=scan(input.replace(/\\(leftroot|uproot)\s*(?:\{([^}]*)\}|([^\s{}]+))/g,(_,name,group,bare)=>{
           if(seen.has(name))parser.error(`Multiple use of \\${name}`);seen.add(name);
@@ -327,6 +328,7 @@ function baseCommand(parser: Parser, id: number, name: string) {
         if (root)
           parser.parseTokens(root, (r) =>
             parser.append(parser.node(K.mroot, [n, Object.keys(shift).length ? parser.node(K.mpadded,[r],"",shift) : r])),
+            incomplete,
           );
         else
           parser.append(
@@ -337,14 +339,23 @@ function baseCommand(parser: Parser, id: number, name: string) {
     }
     case C.root: {
       const root: Token[] = [];
-      let depth=0;
-      while(parser.stream.peek()) {
-        const next=parser.stream.next()!;
+      let depth=0, foundOf=false;
+      for (;;) {
+        const next = parser.stream.peek();
+        if (!next || parser.atPartialEnd(next)) break;
+        parser.stream.next();
         if(next[0]===123)depth++;if(next[0]===125&&--depth<0)parser.error("Extra close brace while looking for \\of");
-        if(depth===0&&builtin(next)===C.of)break;
+        if (depth === 0 && builtin(next) === C.of) { foundOf = true; break; }
         root.push(next);
       }
-      if (!parser.stream.peek() || depth) parser.error("Could not find \\of for \\root");
+      if (!foundOf || !parser.stream.peek()) {
+        if (!parser.atPartialEnd(parser.stream.peek())) parser.error("Could not find \\of for \\root");
+        if (!foundOf) {
+          parser.parseTokens(root, index =>
+            parser.append(parser.node(K.mroot, [parser.row([]), index])), true);
+          return;
+        }
+      }
       parser.argument((n) =>
         parser.parseTokens(root, (r) =>
           parser.append(parser.node(K.mroot, [n, r])),
@@ -357,10 +368,14 @@ function baseCommand(parser: Parser, id: number, name: string) {
       parser.frame(
         -4,
         false,
-        (n) =>
+        (n, incomplete) =>
           parser.append(
             parser.atom(
-              [parser.delimiterNode(delim, "", "OPEN"), ...n],
+              [
+                parser.delimiterNode(delim, "", "OPEN"),
+                ...n,
+                ...(incomplete ? [parser.delimiterNode("", "", "CLOSE")] : []),
+              ],
               "INNER",
             ),
           ),
@@ -462,7 +477,7 @@ function baseCommand(parser: Parser, id: number, name: string) {
     case C.text:
     case C.mbox:
     case C.hbox:
-      parser.renderText(parser.argumentSpan(), parser.f.font, id !== C.text);
+      parser.renderText(parser.argumentSpan(parser.currentCommand, "text"), parser.f.font, id !== C.text);
       return;
     case C.limits:
     case C.nolimits:

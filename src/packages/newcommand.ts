@@ -12,6 +12,7 @@ function define(parser: Parser, id: number) {
     parser.stream.skip();
     if (parser.stream.peek()?.[0] === 61) parser.stream.next();
     parser.stream.skip();
+    if (parser.options.partial) parser.waitForInput(parser.stream.peek());
     const token = parser.stream.next();
     if (!token) parser.error("Missing let value");
     const old =
@@ -46,9 +47,10 @@ function define(parser: Parser, id: number) {
   if (id === C.def) {
     let part: Token[] = [];
     parser.stream.skip();
-    while (parser.stream.peek() && parser.stream.peek()![0] !== 123) {
+    while (parser.stream.peek() && parser.stream.peek()![0] !== 123 && !parser.atPartialEnd(parser.stream.peek())) {
       const t = parser.stream.next()!;
       if (t[0] === 35) {
+        if (parser.options.partial) parser.waitForInput(parser.stream.peek());
         const n = parser.stream.next();
         if (!n || n[0] !== 49 + count)
           parser.error("Parameters must be numbered sequentially");

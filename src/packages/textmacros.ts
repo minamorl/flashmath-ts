@@ -11,31 +11,62 @@ const sizes:Record<string,number>={Tiny:.5,tiny:.6,scriptsize:.7,SMALL:.7,Small:
 const accents:Record<string,string>={"'":'´','’':'´','`':'`','‘':'`','^':'^','"':'¨','~':'~','=':'¯','.':'˙',u:'˘',v:'ˇ'};
 const symbols:Record<string,string>={dagger:'†',ddagger:'‡',S:'§',AA:'Å',ldots:'…',vdots:'⋮'};
 const spaces:Record<string,number>={',':1/6,':':2/9,'>':2/9,';':5/18,'!':-1/6,enspace:.5,quad:1,qquad:2,thinspace:1/6,negthinspace:-1/6};
-interface TextFrame {stream:Stream; attrs:Record<string,string>; groups:Record<string,string>[];nodes:Node[];text:string;done:(n:Node)=>void;}
+type TextSpan = TokenSpan & { incomplete?: true };
+interface TextFrame {stream:Stream; attrs:Record<string,string>; groups:Record<string,string>[];nodes:Node[];text:string;done:(n:Node)=>void;incomplete?:true;}
 /** Text has its own token grammar and scope stack; mathematical subexpressions
  * return to the existing explicit math stack rather than reparsing the suffix. */
-export function renderTextMacros(p:Parser,tokens:readonly Token[]|TokenSpan,font='',style=false,done:(n:Node)=>void=n=>p.append(n)) {
+export function renderTextMacros(p:Parser,tokens:readonly Token[]|TextSpan,font='',style=false,done:(n:Node)=>void=n=>p.append(n)) {
   const stack:TextFrame[]=[];
-  function frame(tokens:readonly Token[]|TokenSpan,attrs:Record<string,string>,done:(n:Node)=>void) {
+  function frame(tokens:readonly Token[]|TextSpan,attrs:Record<string,string>,done:(n:Node)=>void) {
     if(stack.length >= (p.options.maxDepth??1024))p.error('Nesting limit exceeded');
-    const stream=new Stream([],p.options.maxTokens??200000);if(Array.isArray(tokens))stream.push(tokens);else stream.pushSpan(tokens as TokenSpan);
-    stack.push({stream,attrs:{...attrs},groups:[],nodes:[],text:'',done});
+    const stream = new Stream([], p.options.maxTokens ?? 200000);
+    const span = Array.isArray(tokens) ? undefined : tokens as TextSpan;
+    if (span) stream.pushSpan(span);
+    else stream.push(tokens as readonly Token[]);
+    stack.push({stream,attrs:{...attrs},groups:[],nodes:[],text:'',done,incomplete:span?.incomplete});
   }
   function add(f:TextFrame,n:Node) {flush(f);if([K.mi,K.mn,K.mo,K.mtext,K.mspace].includes(n.kind))for(const [key,value]of Object.entries(f.attrs))n.attributes[key]??=value;f.nodes.push(n);}
   function flush(f:TextFrame) {if(!f.text)return;let text=f.text;f.text='';if(text[0]===' ')text='\u00a0'+text.slice(1);if(text.at(-1)===' ')text=text.slice(0,-1)+'\u00a0';f.nodes.push(p.node(K.mtext,[],text,{...f.attrs}));}
-  function argumentSpan(f:TextFrame):TokenSpan {f.stream.skip();const first=f.stream.next()??p.error('Missing text argument');if(first[0]!==123)return {tokens:[first],start:0,end:1};const span=f.stream.takeGroup();if(span)return span;let depth=1;const tokens:Token[]=[];while(depth){const t=f.stream.next()??p.error('Missing close brace');if(t[0]===123)depth++;if(t[0]===125)depth--;if(depth)tokens.push(t);}return {tokens,start:0,end:tokens.length};}
+  function argumentSpan(f: TextFrame): TextSpan {
+    f.stream.skip();
+    const first = f.stream.next();
+    if (!first) {
+      if (f.incomplete) return { tokens: [], start: 0, end: 0, incomplete: true };
+      p.error('Missing text argument');
+    }
+    if (first[0] !== 123) return { tokens: [first], start: 0, end: 1 };
+    const span = f.stream.takeGroup();
+    if (span) return span;
+    const tokens: Token[] = [];
+    let depth = 1;
+    while (depth) {
+      const t = f.stream.next();
+      if (!t) {
+        if (f.incomplete) return { tokens, start: 0, end: tokens.length, incomplete: true };
+        p.error('Missing close brace');
+      }
+      if (t[0] === 123) depth++;
+      if (t[0] === 125) depth--;
+      if (depth) tokens.push(t);
+    }
+    return { tokens, start: 0, end: tokens.length };
+  }
   function argument(f:TextFrame):Token[] {const s=argumentSpan(f);return s.tokens.slice(s.start,s.end);}
   function math(f:TextFrame,input:Token[]|TokenSpan) {const ts=Array.isArray(input)?{tokens:input,start:0,end:input.length}:input;flush(f);p.parseSpan(ts,n=>{for(const key of ['mathcolor','mathsize'])if(f.attrs[key]) {if([K.mi,K.mo,K.mn,K.mtext,K.mstyle].includes(n.kind))n.attributes[key]??=f.attrs[key];else n=p.node(K.mstyle,n.kind===K.mrow&&!Object.keys(n.attributes).length?n.children:[n],'',{[key]:f.attrs[key]});}f.nodes.push(n.kind===K.mrow&&n.attributes['data-mjx-texclass']==='ORD'?n:p.atom([n]));step();});p.f.font='';p.f.display=false;}
   function step() {
     while(stack.length) {
       const f=stack.at(-1)!,t=f.stream.next();
-      if(!t){flush(f);if(f.groups.length)p.error('Missing close brace');stack.pop();f.done(p.row(f.nodes));continue;}
+      if(!t){flush(f);if(f.groups.length&&!f.incomplete)p.error('Missing close brace');stack.pop();f.done(p.row(f.nodes));continue;}
       const c=t[0],name=spelling(t);
       if(c===123){f.groups.push({...f.attrs});continue;}
       if(c===125){flush(f);f.attrs=f.groups.pop()??p.error('Extra close brace or missing open brace');continue;}
       if(c===36 || c===-1&&name==='(') {
         const span=f.stream.takeMath(c===36);if(span){math(f,span);return;}
-        const ts:Token[]=[];let depth=0,closed=false;while(f.stream.peek()){const v=f.stream.next()!;if(depth===0&&(c===36?v[0]===36:v[0]===-1&&spelling(v)===')')){closed=true;break;}if(v[0]===123)depth++;if(v[0]===125)depth--;ts.push(v);}if(!closed)p.error('Math mode is not properly terminated');math(f,ts);return;
+        const ts:Token[]=[];let depth=0,closed=false;while(f.stream.peek()){const v=f.stream.next()!;if(depth===0&&(c===36?v[0]===36:v[0]===-1&&spelling(v)===')')){closed=true;break;}if(v[0]===123)depth++;if(v[0]===125)depth--;ts.push(v);}
+        if (!closed && !f.incomplete) p.error('Math mode is not properly terminated');
+        const mathSpan: TextSpan = { tokens: ts, start: 0, end: ts.length, incomplete: closed ? undefined : true };
+        math(f, mathSpan);
+        return;
       }
       if(c===37){while(f.stream.peek()&&! [10,13].includes(f.stream.peek()![0]))f.stream.next();f.stream.next();continue;}
       if(c!==-1){
@@ -83,9 +114,10 @@ export function renderTextMacros(p:Parser,tokens:readonly Token[]|TokenSpan,font
         if(suspended)continue;
         continue;
       }
-      if(registered)p.error(`\\${name} is only supported in math mode`);
-      const fallback=[...p.configuration.packages].reverse().find(x=>x.undefinedCommand)?.undefinedCommand;
+      const fallback = registered ? undefined : [...p.configuration.packages].reverse().find(x=>x.undefinedCommand)?.undefinedCommand;
       if(fallback){fallback(new Proxy(p,{get(target,key){return key==='append'?(n:Node)=>add(f,n):Reflect.get(target,key);}}),name);continue;}
+      if (f.incomplete && p.unfinishedControl(t, name)) continue;
+      if(registered)p.error(`\\${name} is only supported in math mode`);
       p.error(`Undefined control sequence \\${name}`);
     }
   }
@@ -94,5 +126,5 @@ export function renderTextMacros(p:Parser,tokens:readonly Token[]|TokenSpan,font
   frame(tokens,attrs,n=>{if(style)n=p.node(K.mstyle,n.kind===K.mrow&&!Object.keys(n.attributes).length?n.children:[n],'',{...(display?{displaystyle:'false'}:{}),...(level?{scriptlevel:'0'}:{})});done(n);});step();
 }
 const commands:Record<string,TexCommand>={};
-for(const name of ['text','mbox','hbox',...Object.keys(textfonts).filter(x=>x.startsWith('text'))])commands[name]={execute(p){renderTextMacros(p,p.argumentSpan(),textfonts[name]??p.f.font,name==='mbox'||name==='hbox');}};
+for(const name of ['text','mbox','hbox',...Object.keys(textfonts).filter(x=>x.startsWith('text'))])commands[name]={execute(p){renderTextMacros(p,p.argumentSpan(p.currentCommand, "text"),textfonts[name]??p.f.font,name==='mbox'||name==='hbox');}};
 export default {name:'textmacros',priority:1,commands,environments:{},options:['textmacros'],configurationModules:['input/tex/textmacros/TextMacrosConfiguration.js']} satisfies TexPackage;
