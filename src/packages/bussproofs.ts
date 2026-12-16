@@ -8,8 +8,8 @@ import {raw,scan} from '../scanner.js';
 import type {Token} from '../scanner.js';
 import type {TexPackage,TexCommand} from './types.js';
 interface Tree {stack:Node[];line:string;current:string;up:boolean;left:Node|null;right:Node|null;inferences:Node[];props:Map<Node,Map<string,string>>;}
-const trees=new WeakMap<object,Tree[]>();
-function tree(p:Parser):Tree {const t=trees.get(p)?.at(-1);if(!t)p.error('Proof commands only allowed in prooftree environment.');return t!;}
+function treeList(p:Parser):Tree[]|undefined {return p.parserData?.get('bussproofs') as Tree[]|undefined;}
+function tree(p:Parser):Tree {const t=treeList(p)?.at(-1);if(!t)p.error('Proof commands only allowed in prooftree environment.');return t!;}
 function property(t:Tree,n:Node,key:string,value:string) {let data=t.props.get(n);if(!data)t.props.set(n,data=new Map());data.set(key,value);}
 function content(p:Parser,padded:boolean,done:(n:Node)=>void,sequent=false) {
  if(sequent){sequentContent(p,done);return;}
@@ -61,7 +61,7 @@ for(const name of ['noLine','singleLine','solidLine','dashedLine','alwaysNoLine'
 for(const name of ['rootAtTop','alwaysRootAtTop','rootAtBottom','alwaysRootAtBottom'])commands[name]={execute(p){tree(p).up=name.endsWith('Top');}};
 commands.fCenter={execute(){}};
 export default {name:'bussproofs',commands,environments:{prooftree:{begin(p,name){
- const t:Tree={stack:[],line:'solid',current:'solid',up:false,left:null,right:null,inferences:[],props:new Map()};let list=trees.get(p);if(!list)trees.set(p,list=[]);list.push(t);
+ const t:Tree={stack:[],line:'solid',current:'solid',up:false,left:null,right:null,inferences:[],props:new Map()};let list=treeList(p);if(!list)(p.parserData??=new Map()).set('bussproofs',list=[]);list.push(t);
  p.frame(-4,false,noise=>{list!.pop();if(t.stack.length!==1){const roots=[...noise,...t.stack];for(const n of roots){styles(n,p.f.display);for(const [node,data]of t.props)if(data.size)node.attributes.semantics=[...data].map(([key,value])=>'bspr_'+key+':'+value).join(';');p.append(n);}return;}let result=t.stack.length===1?t.stack[0]:p.row(t.stack,true);if(noise.length)result=p.row([...noise,result],true);property(t,result,'proof','true');
    // Text nested inside proof tables inherits text style; at top level the
    // internal-text wrapper explicitly resets displaystyle.

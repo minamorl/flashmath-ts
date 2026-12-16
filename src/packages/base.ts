@@ -3,6 +3,8 @@ import type { TexPackage, TexEnvironment } from "./types.js";
 import type { Token } from "../scanner.js";
 import type { Definition } from "../symbols.js";
 import { K } from "../ast.js";
+import type { Node } from "../ast.js";
+import { copyPackageMark } from "../package-mark.js";
 import { C, definitions } from "../symbols.js";
 import { scan, raw, spelling, builtin, space } from "../scanner.js";
 import {
@@ -34,7 +36,7 @@ function executeBase(parser: Parser, t: Token, d: Definition, id: number) {
             : [n],
         ),
       ),
-    );
+    false, "", true);
     parser.f.font = font;
     parser.f.multi = true;
     return;
@@ -66,6 +68,7 @@ function executeBase(parser: Parser, t: Token, d: Definition, id: number) {
       parser.close(incomplete);
     });
     parser.frames.splice(parser.frames.length - 2, 1);
+    parser.f.snapshottable = Boolean(f.snapshottable && !f.table);
     parser.f.display = d.type === "SetStyle" ? Boolean(args[1]) : f.display;
     parser.f.level = d.type === "SetStyle" ? Number(args[2]) : f.level;
     return;
@@ -113,7 +116,7 @@ function executeBase(parser: Parser, t: Token, d: Definition, id: number) {
       const mo = parser.node(K.mo, [], glyph, a);
       const mover = parser.node(K.mover, [n, mo]);
       parser.append(parser.atom([mover]));
-    });
+    }, false, "", true);
     return;
   }
   if (d.type === "UnderOver") {
@@ -134,7 +137,7 @@ function executeBase(parser: Parser, t: Token, d: Definition, id: number) {
         w.limits = 2;
         parser.append(w);
       } else parser.append(x);
-    });
+    }, false, "", true);
     return;
   }
   if (d.type === "MakeBig") {
@@ -320,7 +323,7 @@ function baseCommand(parser: Parser, t: Token, id: number, name: string) {
       return;
     }
     case C.frac:
-      parser.args(2, (n) => parser.append(parser.node(K.mfrac, n)));
+      parser.args(2, (n) => parser.append(parser.node(K.mfrac, n)), "", true);
       return;
     case C.sqrt: {
       let root = parser.optional("math");
@@ -383,7 +386,7 @@ function baseCommand(parser: Parser, t: Token, id: number, name: string) {
           parser.append(
             parser.node(K.msqrt, n.kind === K.mrow && n.inferred ? n.children : [n]),
           );
-      });
+      }, false, "", true);
       return;
     }
     case C.root: {
@@ -430,6 +433,7 @@ function baseCommand(parser: Parser, t: Token, id: number, name: string) {
           ),
         "left",
       );
+      parser.f.snapshottable = true;
       return;
     }
     case C.right: {
@@ -535,26 +539,28 @@ function baseCommand(parser: Parser, t: Token, id: number, name: string) {
     case C.limits:
     case C.nolimits:
     case C.displaylimits: {
-      const n = parser.f.nodes.at(-1);
-      if (!n) parser.error(`\\${name} is allowed only on operators`);
-      const b = [
+      const origN = parser.f.nodes.at(-1);
+      if (!origN) parser.error(`\\${name} is allowed only on operators`);
+      const isScript = [
         K.msub,
         K.msup,
         K.msubsup,
         K.munder,
         K.mover,
         K.munderover,
-      ].includes(n.kind)
-        ? n.children[0]
-        : n;
-      if (!b.limits && !b.op && !(b.kind === K.mo && operator(b.text)?.[3]?.largeop)) parser.error(`\\${name} is allowed only on operators`);
-      b.limits = id === C.nolimits ? -1 : id === C.limits ? 2 : 1;
-      if (id === C.limits && b.kind === K.mo)
-        b.attributes.movablelimits = "false";
-      if (id === C.nolimits && b.kind === K.mo) b.attributes.movablelimits = 'false';
-      n.limits = b.limits;
-      if (n !== b) {
-        const under = b.limits > 0;
+      ].includes(origN.kind);
+      const origB = isScript ? origN.children[0] : origN;
+      if (!origB.limits && !origB.op && !(origB.kind === K.mo && operator(origB.text)?.[3]?.largeop)) parser.error(`\\${name} is allowed only on operators`);
+      const nextLimits = id === C.nolimits ? -1 : id === C.limits ? 2 : 1;
+      const bAttrs =
+        (id === C.limits || id === C.nolimits) && origB.kind === K.mo
+          ? { ...origB.attributes, movablelimits: "false" }
+          : origB.attributes;
+      const b: Node = { ...origB, attributes: bAttrs, limits: nextLimits };
+      copyPackageMark(origB, b);
+      let n: Node;
+      if (isScript) {
+        const under = nextLimits > 0;
         const map: Partial<Record<K, K>> = under
           ? { [K.msub]: K.munder, [K.msup]: K.mover, [K.msubsup]: K.munderover }
           : {
@@ -562,8 +568,17 @@ function baseCommand(parser: Parser, t: Token, id: number, name: string) {
               [K.mover]: K.msup,
               [K.munderover]: K.msubsup,
             };
-        n.kind = map[n.kind] ?? n.kind;
+        n = {
+          ...origN,
+          kind: map[origN.kind] ?? origN.kind,
+          limits: nextLimits,
+          children: [b, ...origN.children.slice(1)],
+        };
+        copyPackageMark(origN, n);
+      } else {
+        n = b;
       }
+      parser.f.nodes[parser.f.nodes.length - 1] = n;
       return;
     }
     case C.not:
@@ -711,7 +726,7 @@ function baseCommand(parser: Parser, t: Token, id: number, name: string) {
             id === C.vphantom ? { width: "0" } : { height: "0", depth: "0" },
           );
         parser.append(parser.atom([result]));
-      });
+      }, false, "", true);
       return;
     case C.smash: {
       const opt = raw(parser.optional() ?? []);
@@ -730,7 +745,7 @@ function baseCommand(parser: Parser, t: Token, id: number, name: string) {
             ),
           ]),
         ),
-      );
+      false, "", true);
       return;
     }
     case C.llap:
@@ -750,7 +765,7 @@ function baseCommand(parser: Parser, t: Token, id: number, name: string) {
             ),
           ]),
         ),
-      );
+      false, "", true);
       return;
     case C.raise:
     case C.lower:
@@ -872,7 +887,11 @@ function baseCommand(parser: Parser, t: Token, id: number, name: string) {
       const after =
         previous?.kind === K.mo &&
         operator(previous.text)?.[3]?.linebreakstyle === "after";
-      if (after && value !== "auto") previous.attributes.linebreak = value;
+      if (after && value !== "auto" && previous) {
+        const cloned: Node = { ...previous, attributes: { ...previous.attributes, linebreak: value } };
+        copyPackageMark(previous, cloned);
+        parser.f.nodes[parser.f.nodes.length - 1] = cloned;
+      }
       parser.stream.skip();
       const t = parser.stream.peek();
       const d = t ? definitions[commandId(t)] : undefined;

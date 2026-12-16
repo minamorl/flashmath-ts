@@ -32,6 +32,9 @@ function define(parser: Parser, id: number) {
                 "<>".includes(spelling(token))
               ? [-5, token[1], token[2], token[3]]
               : token;
+      if (frozen !== token && parser.stream.isStreaming && parser.stream.isInputToken(token, parser.source)) {
+        parser.stream.markInputToken(frozen);
+      }
       parser.macros.set(name, {
         body: [frozen],
         count: 0,

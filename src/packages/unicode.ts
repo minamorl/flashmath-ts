@@ -2,7 +2,7 @@ import {K} from '../ast.js';
 import {raw,scan,spelling} from '../scanner.js';
 import type {Parser} from '../parser.js';
 import type {TexPackage} from './types.js';
-const fonts=new WeakMap<object,Map<number,string>>();
+function fontCache(p:Parser):Map<number,string> {let cache=p.session.packageData.get('unicode') as Map<number,string>|undefined;if(!cache)p.session.packageData.set('unicode',cache=new Map());return cache;}
 export default {name:'unicode',commands:{
   unicode:{execute(p){
     let font=raw(p.optional()??[]);if(/^\s*(\d+(\.\d*)?|\.\d+)\s*,\s*(\d+(\.\d*)?|\.\d+)\s*$/.test(font))font=raw(p.optional()??[]);
@@ -10,7 +10,7 @@ export default {name:'unicode',commands:{
     const value=raw(p.tokensArgument()).trim().replace(/^0x/,'x');
     if(!/^(x[0-9A-Fa-f]+|[0-9]+)$/.test(value))p.error('Argument to \\unicode must be a number');
     const code=parseInt(value.replace(/^x/,''),value[0]==='x'?16:10);
-    let cache=fonts.get(p.session);if(!cache)fonts.set(p.session,cache=new Map());
+    const cache=fontCache(p);
     font=font||cache.get(code)||'';if(font)cache.set(code,font);
     const attrs:Record<string,string>={};const variant=p.f.font;
     if(font){attrs.fontfamily=font;if(variant.includes('bold'))attrs.fontweight='bold';if(/italic|-mathit/.test(variant))attrs.fontstyle='italic';}

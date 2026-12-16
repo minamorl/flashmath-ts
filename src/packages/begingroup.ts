@@ -4,8 +4,8 @@ import newcommand from './newcommand.js';
 import {C} from '../symbols.js';
 import {raw,scan,spelling} from '../scanner.js';
 type Snapshot = {macros: Parser['macros']; environments: Parser['environments']};
-const states = new WeakMap<object,{groups:Snapshot[]; sandbox:Snapshot|null; global:boolean}>();
-function state(p:Parser) {let s=states.get(p.session);if(!s)states.set(p.session,s={groups:[],sandbox:null,global:false});return s;}
+type BegingroupState = {groups:Snapshot[]; sandbox:Snapshot|null; global:boolean};
+function state(p:Parser):BegingroupState {let s=p.session.packageData.get('begingroup') as BegingroupState|undefined;if(!s)p.session.packageData.set('begingroup',s={groups:[],sandbox:null,global:false});return s;}
 function snapshot(p:Parser):Snapshot {return {macros:new Map(p.macros),environments:new Map(p.environments)};}
 function restore(p:Parser,s:Snapshot) {for(const key of ['macros','environments'] as const) {p[key].clear();for(const [k,v] of s[key])p[key].set(k,v as never);}}
 function reset(p:Parser) {const s=state(p);while(s.groups.length)restore(p,s.groups.pop()!);}
