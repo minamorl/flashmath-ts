@@ -72,6 +72,92 @@ string or `[replacement, arity, optionalDefault]`. `decimalSeparator` accepts
 accepts a RegExp. MathJax's supported configuration aliases are also accepted
 under `texOptions`, including `digits`, `macros`, and the implemented tag options.
 
+## Streaming
+
+Incremental streaming sessions parse incoming TeX chunks without breaking on
+unclosed trailing syntax and reuse unchanged subtrees across updates.
+
+Imperative AST and React sessions:
+
+```ts
+import {createStreamParser, toMathMLString} from '@minamorl/flashmath';
+
+const stream = createStreamParser({display: true});
+const preview = toMathMLString(stream.append(String.raw`\frac{a+b}{`));
+const final = toMathMLString((stream.append(String.raw`c}`), stream.finish()));
+```
+
+```tsx
+import {createReactStreamParser} from '@minamorl/flashmath/react';
+
+const stream = createReactStreamParser({display: true});
+const step1 = stream.append(String.raw`x+\frac{a}{`);
+const step2 = stream.append(String.raw`b}`);
+const done = stream.finish();
+```
+
+For React apps holding a growing TeX string, use `StreamingMath` or
+`useStreamingMath`:
+
+```tsx
+import {StreamingMath, useStreamingMath} from '@minamorl/flashmath/react';
+
+export function LiveFormula({tex, done}: {tex: string; done: boolean}) {
+  return <StreamingMath tex={tex} done={done} options={{display: true}} />;
+}
+
+export function CustomFormula({tex, done}: {tex: string; done: boolean}) {
+  return useStreamingMath(tex, {display: true, done});
+}
+```
+
+When the next `tex` string starts with the previous `tex` string and options are
+unchanged, `StreamingMath` and `useStreamingMath` append only the new suffix to
+the existing session. When `tex` is rewritten, truncated, or regenerated, or
+when options change, a fresh session is created. Setting `done` switches the
+output to `finish()`.
+
+### Guarantees and limits
+
+- **Prefix parity**: every `append(chunk)` result matches a batch partial parse
+  of the accumulated prefix (`parseToMathMLAst(prefix, {...options, partial: true})`
+  or `parseToReact(prefix, {...options, partial: true})`).
+- **Completion parity**: `finish()` (and `done: true`) matches a normal batch
+  parse of the full string (`parseToMathMLAst(full, {...options})` or
+  `parseToReact(full, {...options})`).
+- **Options handling**: streaming APIs read only own enumerable properties of
+  `options` (like `{...options}`) and never mutate the caller's object. Nested
+  plain objects, arrays, and `RegExp` values are copied and compared by value;
+  other non-plain values (class instances, `Map`, `Set`, `Date`, functions) are
+  compared by reference—pass a new reference after changing their contents.
+- **Subtree identity reuse**: unchanged committed subtrees return the exact same
+  `MathMLNode` and React element references (`===`) across updates, keeping
+  their rendered DOM nodes intact.
+- **What `partial` provisionally closes**: `partial: true` (used automatically
+  on every `append`) provisionally closes open `{...}` groups, incomplete
+  command and macro arguments and fixed-arity forms (`\frac{a}`, `\frac{a}{`,
+  `\sqrt[3`, `a^`, `a_`, infix `\over` — filling missing slots with empty
+  `<mrow>` placeholders), open `\left...` delimiters (with an empty
+  `<mo fence="true">`), open environments (`\begin{aligned}...`,
+  `\begin{array}...`, `\begin{cases}...`, custom environments), and unclosed
+  `\text{...}` (including embedded `$...$` math). Trailing incomplete
+  control-word prefixes (`\`, `\fr`), incomplete definitions (`\newcommand`,
+  `\def`, `\let`, `\DeclareMathOperator`), and a trailing lone UTF-16 high
+  surrogate wait until more input arrives. Strict syntax errors before the end
+  of input (such as stray `}`, `&`, or an already-terminated unknown command)
+  and resource limits (`maxDepth`, `maxNodes`, `maxTokens`, `maxExpansions`)
+  are still reported.
+- **Open regions re-parsed while unclosed**: inside an unclosed `\text{...}`, an
+  unclosed macro argument, or an unclosed environment, the checkpoint stays at
+  the start of the open construct and that open region is re-parsed on each
+  update until its closing delimiter arrives.
+- **Batch fallback with dynamic/prior configuration**: when `options.prior` is
+  non-empty, or `packages` enables `require`, `autoload`, or `setoptions`, the
+  stream parser falls back to batch re-parsing the full accumulated input on
+  each update and reconciles the new tree against the previous one. This keeps
+  `===` node and React element reuse for unchanged subtrees, but does not parse
+  only the newly arrived suffix.
+
 The integrated parser matches **2,635 / 2,683 captured MathJax 4.1.3 records
 (98.21%)**, including **every executable fixture (2,635 / 2,635)**. The other
 48 records remain marked unsupported by the original extraction harness; they

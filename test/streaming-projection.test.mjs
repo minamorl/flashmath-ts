@@ -556,7 +556,7 @@ test('shared DAG nodes, deep nesting (5000 levels), and exact reuse without stac
   assert.equal(renderToStaticMarkup(midEl), toMathMLString(mathMLForOutput(midAst)));
 });
 
-test('projector matches mathMLAstToReact & toMathMLString on all 195 native cases and all 2635 conformance fixtures', t => {
+test('projector matches mathMLAstToReact & toMathMLString on all 222 native cases and all 2635 conformance fixtures', t => {
   const errors = [];
   const originalError = console.error;
   console.error = (...args) => errors.push(args);
