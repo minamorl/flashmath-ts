@@ -261,23 +261,32 @@ function cloneParserData(
   return copy;
 }
 
-function cloneInputOptions<T>(v: T, seen = new WeakMap<object, unknown>()): T {
+function cloneInputOptions<T>(
+  v: T,
+  seen = new WeakMap<object, unknown>(),
+  topLevel = true,
+): T {
   if (!v || typeof v !== "object") return v;
   if (v instanceof RegExp) return new RegExp(v.source, v.flags) as T;
   if (seen.has(v as object)) return seen.get(v as object) as T;
   if (Array.isArray(v)) {
     const arr: unknown[] = [];
     seen.set(v, arr);
-    for (let i = 0; i < v.length; i++) arr.push(cloneInputOptions(v[i], seen));
+    for (let i = 0; i < v.length; i++)
+      arr.push(cloneInputOptions(v[i], seen, false));
     return arr as T;
   }
   const proto = Object.getPrototypeOf(v);
-  if (proto !== Object.prototype && proto !== null) return v;
+  if (!topLevel && proto !== Object.prototype && proto !== null) return v;
   const result: Record<string, unknown> =
     proto === null ? Object.create(null) : {};
   seen.set(v as object, result);
   for (const key of Object.keys(v)) {
-    const value = cloneInputOptions((v as Record<string, unknown>)[key], seen);
+    const value = cloneInputOptions(
+      (v as Record<string, unknown>)[key],
+      seen,
+      false,
+    );
     if (key === "__proto__") {
       Object.defineProperty(result, key, {
         value,
@@ -1207,8 +1216,9 @@ export function createStreamParser(input: ParseOptions = {}): StreamParser {
   }
 
   function runBatchFallback(forcePartial: boolean | null): MathMLNode {
-    const opts = cloneInputOptions(inputCopy);
-    if (forcePartial !== null) opts.partial = forcePartial;
+    const cloned = cloneInputOptions(inputCopy);
+    const opts =
+      forcePartial === null ? cloned : { ...cloned, partial: forcePartial };
     let freshAst: MathMLNode;
     try {
       freshAst = parseToMathMLAst(buffer, opts);

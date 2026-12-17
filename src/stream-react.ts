@@ -53,21 +53,283 @@ export function buildElementProps(attributes: Record<string, string>, key: strin
   return props;
 }
 
-/** Position-based sibling keys (`start` + same-start ordinal).
- * Appending siblings never alters keys of earlier siblings. */
-export function computeSiblingKeys(children: readonly MathMLNode[]): string[] {
+const EMPTY_ANCHOR = -1;
+
+/** Earliest source start offset among non-empty leaves in `node`, or -1 if none.
+ * Uses an explicit stack so arbitrarily deep trees never overflow. */
+function contentAnchorStart(node: MathMLNode, cache?: WeakMap<MathMLNode, number>): number {
+  if (!node.children.length) return node.text.length > 0 ? node.start : EMPTY_ANCHOR;
+  if (cache) {
+    const hit = cache.get(node);
+    if (hit !== undefined) return hit;
+  }
+  type Frame = { node: MathMLNode; stage: number; a0: number; idx: number };
+  const stack: Frame[] = [{ node, stage: 0, a0: EMPTY_ANCHOR, idx: 0 }];
+  let result = EMPTY_ANCHOR;
+
+  while (stack.length) {
+    const frame = stack[stack.length - 1];
+    const cur = frame.node;
+    const kids = cur.children;
+
+    if (frame.stage === 0) {
+      if (!kids.length) {
+        result = cur.text.length > 0 ? cur.start : EMPTY_ANCHOR;
+        stack.pop();
+        continue;
+      }
+      if (cache) {
+        const hit = cache.get(cur);
+        if (hit !== undefined) {
+          result = hit;
+          stack.pop();
+          continue;
+        }
+      }
+      // For \sqrt[n]{x} (mroot), children[1] (the index) precedes children[0] in TeX.
+      if (cur.kind === 'mroot' && kids.length >= 2) {
+        frame.stage = 10;
+        stack.push({ node: kids[1], stage: 0, a0: EMPTY_ANCHOR, idx: 0 });
+      } else {
+        frame.stage = 1;
+        stack.push({ node: kids[0], stage: 0, a0: EMPTY_ANCHOR, idx: 0 });
+      }
+      continue;
+    }
+
+    if (frame.stage === 10) {
+      if (result !== EMPTY_ANCHOR) {
+        if (cache) cache.set(cur, result);
+        stack.pop();
+      } else {
+        frame.stage = 11;
+        stack.push({ node: kids[0], stage: 0, a0: EMPTY_ANCHOR, idx: 0 });
+      }
+      continue;
+    }
+
+    if (frame.stage === 11) {
+      if (cache) cache.set(cur, result);
+      stack.pop();
+      continue;
+    }
+
+    if (frame.stage === 1) {
+      frame.a0 = result;
+      if (kids.length >= 2) {
+        frame.stage = 2;
+        stack.push({ node: kids[1], stage: 0, a0: EMPTY_ANCHOR, idx: 0 });
+      } else {
+        if (cache) cache.set(cur, result);
+        stack.pop();
+      }
+      continue;
+    }
+
+    if (frame.stage === 2) {
+      const a0 = frame.a0;
+      const a1 = result;
+      if (a0 !== EMPTY_ANCHOR && a1 !== EMPTY_ANCHOR) {
+        result = a0 <= a1 ? a0 : a1;
+        if (cache) cache.set(cur, result);
+        stack.pop();
+      } else if (a0 !== EMPTY_ANCHOR || a1 !== EMPTY_ANCHOR) {
+        result = a0 !== EMPTY_ANCHOR ? a0 : a1;
+        if (cache) cache.set(cur, result);
+        stack.pop();
+      } else if (kids.length > 2) {
+        frame.idx = 2;
+        frame.stage = 3;
+        stack.push({ node: kids[2], stage: 0, a0: EMPTY_ANCHOR, idx: 0 });
+      } else {
+        result = EMPTY_ANCHOR;
+        if (cache) cache.set(cur, result);
+        stack.pop();
+      }
+      continue;
+    }
+
+    if (result !== EMPTY_ANCHOR || frame.idx + 1 >= kids.length) {
+      if (cache) cache.set(cur, result);
+      stack.pop();
+    } else {
+      frame.idx++;
+      stack.push({ node: kids[frame.idx], stage: 0, a0: EMPTY_ANCHOR, idx: 0 });
+    }
+  }
+  return result;
+}
+
+function isFuncApp(node: MathMLNode): boolean {
+  return (
+    node.kind === 'mo' &&
+    node.text === '\u2061' &&
+    node.attributes['data-mjx-texclass'] === 'NONE'
+  );
+}
+
+function freshAnchorStart(
+  node: MathMLNode,
+  anchorCache?: WeakMap<MathMLNode, number>,
+  reactCache?: WeakMap<MathMLNode, NodeReactCache>,
+): number {
+  if (!node.children.length) return node.start;
+  if (reactCache) {
+    // Prefer already-committed direct children so uncommitted trailing/synthesized
+    // tokens (e.g. a cursor-positioned \left OPEN fence) cannot shift an open container's anchor.
+    let best = Infinity;
+    let checked = 0;
+    for (let i = 0; i < node.children.length; i++) {
+      const kid = node.children[i];
+      if (kid.kind === '#text') continue;
+      if (reactCache.has(kid)) {
+        const a = contentAnchorStart(kid, anchorCache);
+        if (a !== EMPTY_ANCHOR && a < best) best = a;
+        if (++checked >= 2) break;
+      }
+    }
+    if (best !== Infinity) return best;
+  }
+  const a = contentAnchorStart(node, anchorCache);
+  return a !== EMPTY_ANCHOR ? a : node.start;
+}
+
+function freshSiblingStart(
+  children: readonly MathMLNode[],
+  index: number,
+  anchorCache?: WeakMap<MathMLNode, number>,
+  reactCache?: WeakMap<MathMLNode, NodeReactCache>,
+): number {
+  const child = children[index];
+  if (index > 0 && isFuncApp(child)) {
+    for (let j = index - 1; j >= 0; j--) {
+      const prev = children[j];
+      if (prev.kind === '#text' || isFuncApp(prev)) continue;
+      return freshAnchorStart(prev, anchorCache, reactCache);
+    }
+    return 0;
+  }
+  return freshAnchorStart(child, anchorCache, reactCache);
+}
+
+function isFencedInnerRow(parent: MathMLNode | undefined, children: readonly MathMLNode[]): boolean {
+  const len = children.length;
+  return (
+    parent !== undefined &&
+    parent.kind === 'mrow' &&
+    parent.attributes['data-mjx-texclass'] === 'INNER' &&
+    len >= 2 &&
+    children[0].kind === 'mo' &&
+    children[0].attributes['data-mjx-texclass'] === 'OPEN' &&
+    children[len - 1].kind === 'mo' &&
+    children[len - 1].attributes['data-mjx-texclass'] === 'CLOSE'
+  );
+}
+
+/** Sticky + position-based sibling keys (`start` + same-start ordinal).
+ * When `reactCache` is provided, Pass 1 lets already-projected (committed) nodes
+ * reclaim their sticky key first—independent of parent kind/start, sibling index,
+ * or uncommitted siblings—and Pass 2 assigns keys to fresh nodes around `used`
+ * (using `'fence:open'` / `'fence:close'` for uncommitted fenced INNER delimiters
+ * when available so open `\left` fences avoid remounting on cursor movement). */
+export function computeSiblingKeys(
+  children: readonly MathMLNode[],
+  anchorCache?: WeakMap<MathMLNode, number>,
+  reactCache?: WeakMap<MathMLNode, NodeReactCache>,
+  parent?: MathMLNode,
+): string[] {
   const len = children.length;
   const keys = new Array<string>(len);
+  const fencedInner = isFencedInnerRow(parent, children);
+
+  if (reactCache) {
+    const used = new Set<string>();
+    let remaining = 0;
+    for (let i = 0; i < len; i++) {
+      const child = children[i];
+      if (child.kind === '#text') {
+        keys[i] = '';
+        continue;
+      }
+      const cached = reactCache.get(child);
+      if (cached !== undefined) {
+        if (!used.has(cached.key)) {
+          keys[i] = cached.key;
+          used.add(cached.key);
+          continue;
+        }
+        if (cached.others) {
+          let reused: string | undefined;
+          for (const altKey of cached.others.keys()) {
+            if (!used.has(altKey)) {
+              reused = altKey;
+              break;
+            }
+          }
+          if (reused !== undefined) {
+            keys[i] = reused;
+            used.add(reused);
+            continue;
+          }
+        }
+      }
+      remaining++;
+    }
+    if (remaining === 0) return keys;
+
+    let nextOrd: Map<number, number> | undefined;
+    for (let i = 0; i < len; i++) {
+      if (keys[i] !== undefined) continue;
+      if (fencedInner) {
+        if (i === 0 && !used.has('fence:open')) {
+          keys[0] = 'fence:open';
+          used.add('fence:open');
+          continue;
+        }
+        if (i === len - 1 && !used.has('fence:close')) {
+          keys[i] = 'fence:close';
+          used.add('fence:close');
+          continue;
+        }
+      }
+      const start = freshSiblingStart(children, i, anchorCache, reactCache);
+      const baseKey = String(start);
+      if (!used.has(baseKey)) {
+        keys[i] = baseKey;
+        used.add(baseKey);
+        if (nextOrd && !nextOrd.has(start)) nextOrd.set(start, 1);
+        continue;
+      }
+      if (!nextOrd) nextOrd = new Map<number, number>();
+      let ord = nextOrd.get(start) ?? 1;
+      let candidate = `${start}:${ord}`;
+      while (used.has(candidate)) {
+        ord++;
+        candidate = `${start}:${ord}`;
+      }
+      nextOrd.set(start, ord + 1);
+      keys[i] = candidate;
+      used.add(candidate);
+    }
+    return keys;
+  }
+
+  const startIndex = fencedInner ? 1 : 0;
+  const endIndex = fencedInner ? len - 1 : len;
+  if (fencedInner) {
+    keys[0] = 'fence:open';
+    keys[len - 1] = 'fence:close';
+  }
   let maxStart = -Infinity;
   let runCount = 0;
   let counts: Map<number, number> | undefined;
-  for (let i = 0; i < len; i++) {
+  for (let i = startIndex; i < endIndex; i++) {
     const child = children[i];
     if (child.kind === '#text') {
       keys[i] = '';
       continue;
     }
-    const start = child.start;
+    const start = freshSiblingStart(children, i, anchorCache);
     if (counts) {
       const ord = counts.get(start) ?? 0;
       counts.set(start, ord + 1);
@@ -80,10 +342,10 @@ export function computeSiblingKeys(children: readonly MathMLNode[]): string[] {
       keys[i] = `${start}:${runCount++}`;
     } else {
       counts = new Map<number, number>();
-      for (let j = 0; j < i; j++) {
+      for (let j = startIndex; j < i; j++) {
         if (children[j].kind === '#text') continue;
-        const prev = children[j].start;
-        counts.set(prev, (counts.get(prev) ?? 0) + 1);
+        const s = freshSiblingStart(children, j, anchorCache);
+        counts.set(s, (counts.get(s) ?? 0) + 1);
       }
       const ord = counts.get(start) ?? 0;
       counts.set(start, ord + 1);
@@ -145,6 +407,7 @@ export function createProjector(options: StreamProjectorOptions = {}): StreamPro
   const lowerer = createOutputLowerer(options);
   const reactCache = new WeakMap<MathMLNode, NodeReactCache>();
   const chunkCache = new WeakMap<object, ChunkCacheSlot>();
+  const anchorCache = new WeakMap<MathMLNode, number>();
 
   function getCachedReact(node: MathMLNode, key: string): ReactElement | undefined {
     const slot = reactCache.get(node);
@@ -287,7 +550,7 @@ export function createProjector(options: StreamProjectorOptions = {}): StreamPro
     stack.push({
       node,
       key,
-      childKeys: computeSiblingKeys(node.children),
+      childKeys: computeSiblingKeys(node.children, anchorCache, reactCache, node),
       nextIndex: 0,
       projectedChildren: new Array<ReactNode>(node.children.length),
       parentSlot,
@@ -297,7 +560,7 @@ export function createProjector(options: StreamProjectorOptions = {}): StreamPro
 
   function project(ast: MathMLNode): ReactElement {
     const lowered = lowerer.lower(ast);
-    const rootKey = String(lowered.start);
+    const rootKey = '0';
     const stack: ProjectFrame[] = [];
     let rootResult = resolveOrPush(stack, lowered, rootKey, -1);
     while (stack.length) {
