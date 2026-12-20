@@ -3,6 +3,7 @@ import path from 'node:path';
 import test from 'node:test';
 import {pathToFileURL} from 'node:url';
 import {Fragment, isValidElement} from 'react';
+import {jsx, jsxs} from 'react/jsx-runtime';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {register} from 'tsx/esm/api';
 
@@ -14,6 +15,7 @@ const projectorSpecifier = process.env.FLASHMATH_PROJECTOR_MODULE
   : '../src/stream-react.ts';
 const {createProjector} = await tsx.import(projectorSpecifier, import.meta.url);
 const {createOutputLowerer, mathMLForOutput} = await tsx.import('../src/output.ts', import.meta.url);
+const {markPackageNode, packageMark} = await tsx.import('../src/package-mark.ts', import.meta.url);
 const {toMathMLString} = await tsx.import('../src/serialize.ts', import.meta.url);
 const {mathMLAstToReact} = await tsx.import('../src/react.ts', import.meta.url);
 
@@ -79,18 +81,34 @@ function findDuplicateKey(rootEl) {
   return null;
 }
 
-/** Collect every AST node -> array of { el, key, parentEl } aligned along non-#text children. */
+/** Collect every AST node -> array of { el, key, parentEl, parentId } aligned along non-#text children.
+ * When a DAG shares the same (ast, el) pair across multiple parents, record the occurrence in each
+ * parent (so each parent verifies `el`) while expanding `el`'s children only once, preventing
+ * k-fold child double-counting in `verifyPromiseA`. */
 function collectAstOccurrences(astRoot, elRoot) {
   const map = new Map();
-  const stack = [[astRoot, elRoot, null]];
+  const expanded = new Map();
+  let nextParentId = 1;
+  const stack = [[astRoot, elRoot, null, 0]];
   while (stack.length) {
-    const [ast, el, parentEl] = stack.pop();
+    const [ast, el, parentEl, parentId] = stack.pop();
     if (ast.kind !== el.type) {
       return {map, shapeError: `kind mismatch: ast=${ast.kind} vs el=${String(el.type)}`};
     }
     let arr = map.get(ast);
     if (!arr) { arr = []; map.set(ast, arr); }
-    arr.push({el, key: el.key, parentEl});
+    arr.push({el, key: el.key, parentEl, parentId});
+    const prevExpanded = expanded.get(el);
+    if (prevExpanded === ast || (prevExpanded instanceof Set && prevExpanded.has(ast))) {
+      continue;
+    }
+    if (prevExpanded === undefined) {
+      expanded.set(el, ast);
+    } else if (prevExpanded instanceof Set) {
+      prevExpanded.add(ast);
+    } else {
+      expanded.set(el, new Set([prevExpanded, ast]));
+    }
     const nonTextKids = [];
     for (let i = 0; i < ast.children.length; i++) {
       if (ast.children[i].kind !== '#text') nonTextKids.push(ast.children[i]);
@@ -99,8 +117,9 @@ function collectAstOccurrences(astRoot, elRoot) {
     if (nonTextKids.length !== elKids.length) {
       return {map, shapeError: `child count mismatch on <${ast.kind}>: ast=${nonTextKids.length} vs el=${elKids.length}`};
     }
+    const childParentId = nextParentId++;
     for (let i = nonTextKids.length - 1; i >= 0; i--) {
-      stack.push([nonTextKids[i], elKids[i], el]);
+      stack.push([nonTextKids[i], elKids[i], el, childParentId]);
     }
   }
   return {map, shapeError: null};
@@ -198,20 +217,23 @@ function verifyPromiseA(prevMap, curMap, {allowCrossParentKeyCollision = false} 
     prevInfo.set(node, {els, keys: Array.from(keys)});
   }
 
-  // Group every Step-(t-1)-live occurrence in curMap by its parentEl (null = root).
+  // Group every Step-(t-1)-live occurrence in curMap by its unique expanded parentId (0 = root).
   const byParent = new Map();
   for (const [node, curOccs] of curMap) {
     const info = prevInfo.get(node);
     if (!info) continue;
     for (const co of curOccs) {
-      let arr = byParent.get(co.parentEl);
-      if (!arr) { arr = []; byParent.set(co.parentEl, arr); }
-      arr.push({node, co, info});
+      let group = byParent.get(co.parentId);
+      if (!group) {
+        group = {parentEl: co.parentEl, liveOccs: []};
+        byParent.set(co.parentId, group);
+      }
+      group.liveOccs.push({node, co, info});
     }
   }
 
-  for (const [parentEl, liveOccs] of byParent) {
-    if (parentEl === null) {
+  for (const [parentId, {parentEl, liveOccs}] of byParent) {
+    if (parentId === 0) {
       for (const {node, co, info} of liveOccs) {
         if (!info.els.has(co.el)) {
           return {
@@ -230,6 +252,7 @@ function verifyPromiseA(prevMap, curMap, {allowCrossParentKeyCollision = false} 
     let numKeys = 0;
     const adj = new Array(liveOccs.length);
     let actualMatch = 0;
+    const matchedKeysInP = new Set();
     const unmatchedDetails = [];
     const nodeCountsInP = new Map();
 
@@ -244,7 +267,8 @@ function verifyPromiseA(prevMap, curMap, {allowCrossParentKeyCollision = false} 
         keyIds[j] = id;
       }
       adj[i] = keyIds;
-      if (info.els.has(co.el)) {
+      if (info.els.has(co.el) && !matchedKeysInP.has(co.key)) {
+        matchedKeysInP.add(co.key);
         actualMatch++;
         checked++;
       } else {
@@ -302,6 +326,7 @@ function collectLoweredByRawContext(rawRoot, loweredRoot, options = {}) {
     return map;
   }
   const restructuringKinds = new Set(['menclose', 'mtable']);
+  const restructuringChildMarks = new Set(['prescript', 'arrow-label', 'xarrow-label', 'cd-label']);
   const stack = [[rawRoot, loweredRoot, '', false]];
   while (stack.length) {
     const [raw, low, inheritedVariant, opNeg] = stack.pop();
@@ -318,16 +343,16 @@ function collectLoweredByRawContext(rawRoot, loweredRoot, options = {}) {
       || rKids.length !== lKids.length
       || raw.kind !== low.kind
       || restructuringKinds.has(raw.kind)
-      || raw.attributes['data-flashmath-package'] !== undefined
+      || packageMark(raw) !== undefined
       || raw.attributes.semantics !== undefined
     ) {
       continue;
     }
-    let hasPrescript = false;
+    let hasRestructuringChildMark = false;
     for (let i = 0; i < rKids.length; i++) {
-      if (rKids[i].attributes['data-flashmath-package'] === 'prescript') { hasPrescript = true; break; }
+      if (restructuringChildMarks.has(packageMark(rKids[i]))) { hasRestructuringChildMark = true; break; }
     }
-    if (hasPrescript) continue;
+    if (hasRestructuringChildMark) continue;
     for (let i = rKids.length - 1; i >= 0; i--) {
       const childOpNeg = isOpBeforeNegSpaceCheck(rKids[i], rKids[i + 1]);
       stack.push([rKids[i], lKids[i], effVariant, childOpNeg]);
@@ -810,6 +835,104 @@ test('property detector calibration: intentionally broken projector/lowerer are 
   assert.equal(uncachedLowerRes.ok, false, 'detector must catch non-caching lowerer breaking === identity');
   assert.equal(uncachedLowerRes.kind, 'lowerer-identity');
 
+  // 7) Buggy projector that shares a container ReactElement elC across k=2 DAG parents while replacing
+  //    one child Y inside elC with a fresh ReactElement (Promise A violation on Y despite free key '1').
+  const dagX = tok('mi', 'x', 0);
+  const dagY = tok('mi', 'y', 1);
+  const dagC = grp('mrow', [dagX, dagY], 0);
+  const dagSeq = [
+    grp('math', [grp('mrow', [dagX], 10), grp('mrow', [dagY], 20)], 0),
+    grp('math', [grp('mrow', [dagC], 10), grp('mrow', [dagC], 20)], 0),
+  ];
+  const makeDagBuggyProjector = () => {
+    const baseProj = createProjector();
+    let step = 0;
+    let savedElX = null;
+    let savedElY = null;
+    return {
+      project(ast) {
+        step++;
+        if (step === 1) {
+          const el1 = baseProj.project(ast);
+          const {map} = collectAstOccurrences(ast, el1);
+          savedElX = map.get(dagX)[0].el;
+          savedElY = map.get(dagY)[0].el;
+          return el1;
+        }
+        const elYBroken = jsx('mi', {children: 'y'}, '1');
+        assert.ok(elYBroken !== savedElY, 'calibration setup: broken Y must be a fresh ReactElement');
+        const elCShared = jsxs('mrow', {children: [savedElX, elYBroken]}, '0');
+        return jsxs('math', {
+          children: [
+            jsxs('mrow', {children: [elCShared]}, '10'),
+            jsxs('mrow', {children: [elCShared]}, '20'),
+          ],
+        }, '0');
+      },
+    };
+  };
+  const dagStrictRes = runSequenceOracle({
+    sequence: dagSeq,
+    projector: makeDagBuggyProjector(),
+    allowCrossParentKeyCollision: false,
+  });
+  assert.equal(dagStrictRes.ok, false, 'detector (strict) must catch Promise A violation inside DAG-shared container');
+  assert.equal(dagStrictRes.kind, 'promise-a');
+  assert.equal(dagStrictRes.step, 1);
+
+  const dagCollisionRes = runSequenceOracle({
+    sequence: dagSeq,
+    projector: makeDagBuggyProjector(),
+    allowCrossParentKeyCollision: true,
+  });
+  assert.equal(dagCollisionRes.ok, false, 'detector (allowCrossParentKeyCollision) must catch Promise A violation inside DAG-shared container');
+  assert.equal(dagCollisionRes.kind, 'promise-a');
+  assert.equal(dagCollisionRes.step, 1);
+
+  const dagRealRes = runSequenceOracle({
+    sequence: dagSeq,
+    allowCrossParentKeyCollision: false,
+  });
+  assert.equal(dagRealRes.ok, true, `real projector must pass DAG-shared container sequence: ${dagRealRes.reason}`);
+  assert.equal(dagRealRes.totalChecked, 2);
+
+  // Verify WeakMap-based packageMark detection in collectLoweredByRawContext (no data-flashmath-package attribute).
+  const markedPrescript = markPackageNode(
+    grp('mmultiscripts', [grp('mrow', [], 0), grp('mphantom', [tok('mn', '1', 1)], 1), grp('mphantom', [tok('mn', '2', 2)], 2)], 0),
+    'prescript',
+  );
+  const prescriptBase = tok('mi', 'x', 3);
+  const prescriptSeq = [
+    grp('math', [markedPrescript, tok('none', '', 1), tok('none', '', 2), prescriptBase], 0),
+    grp('math', [markedPrescript, tok('none', '', 1), tok('none', '', 2), prescriptBase, tok('mi', 'y', 4)], 0),
+  ];
+  assert.equal(packageMark(markedPrescript), 'prescript');
+  assert.equal(markedPrescript.attributes['data-flashmath-package'], undefined);
+  const prescriptRes = runSequenceOracle({
+    sequence: prescriptSeq,
+    options: {output: 'native'},
+    allowCrossParentKeyCollision: false,
+  });
+  assert.equal(prescriptRes.ok, true, `WeakMap prescript sequence must pass lowerer & Promise A oracle: ${prescriptRes.reason}`);
+
+  // Direct check with equal child counts (rKids.length === lKids.length) so only packageMark guards apply:
+  const lowererCheck = createOutputLowerer({output: 'native'});
+  const innerMarkedLeaf = tok('mi', 'z', 5);
+  const markedParent = markPackageNode(grp('mrow', [innerMarkedLeaf], 0), 'bbox-padding');
+  const markedParentMap = collectLoweredByRawContext(markedParent, lowererCheck.lower(markedParent), {output: 'native'});
+  assert.equal(markedParentMap.has(markedParent), true, 'WeakMap-marked parent itself is recorded');
+  assert.equal(markedParentMap.has(innerMarkedLeaf), false, 'WeakMap-marked parent skips child recursion');
+
+  const shortPrescriptParent = grp('mrow', [markedPrescript, tok('mi', 'a', 6)], 0);
+  const shortPrescriptMap = collectLoweredByRawContext(shortPrescriptParent, lowererCheck.lower(shortPrescriptParent), {output: 'native'});
+  assert.equal(shortPrescriptMap.has(shortPrescriptParent), true);
+  assert.equal(shortPrescriptMap.has(markedPrescript), false, 'parent with WeakMap prescript child skips child recursion even when lengths match');
+
+  const fakeAttrChild = tok('mi', 'f', 7);
+  const fakeAttrParent = grp('mrow', [fakeAttrChild], 0, {'data-flashmath-package': 'prescript'});
+  const fakeAttrMap = collectLoweredByRawContext(fakeAttrParent, lowererCheck.lower(fakeAttrParent), {output: 'native'});
+  assert.equal(fakeAttrMap.has(fakeAttrChild), true, 'unmarked node with fake data-flashmath-package attribute is NOT treated as package-marked');
+
   t.diagnostic(JSON.stringify({
     batchCaught: `${batchRes.kind}@step${batchRes.step}`,
     noopLowerCaught: `${noopLowerRes.kind}@step${noopLowerRes.step}`,
@@ -817,6 +940,10 @@ test('property detector calibration: intentionally broken projector/lowerer are 
     dupKeyCaught: `${dupRes.kind}@step${dupRes.step}`,
     evictCaught: `${evictCalRes.kind}@step${evictCalRes.step}`,
     uncachedLowerCaught: `${uncachedLowerRes.kind}@step${uncachedLowerRes.step}`,
+    dagSharedParentStrictCaught: `${dagStrictRes.kind}@step${dagStrictRes.step}`,
+    dagSharedParentCollisionCaught: `${dagCollisionRes.kind}@step${dagCollisionRes.step}`,
+    dagSharedParentRealOk: dagRealRes.ok,
+    weakMapPrescriptOk: prescriptRes.ok,
   }));
 });
 

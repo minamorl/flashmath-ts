@@ -1554,3 +1554,270 @@ test('StreamingMath and useStreamingMath: prefix append, session recreation rule
 
   assert.deepEqual(errors, [], 'zero React warnings across component and hook lifecycle tests');
 });
+
+test('options copying invokes getPrototypeOf identically in core and React (once per value)', async () => {
+  const makeProtoProxy = (target) => {
+    let count = 0;
+    const proxy = new Proxy(target, {
+      getPrototypeOf(t) {
+        count++;
+        return Reflect.getPrototypeOf(t);
+      },
+    });
+    return { proxy, getCount: () => count };
+  };
+
+  // 1) Nested plain object Proxy: once per value across core, React stream parser, StreamingMath, and useStreamingMath
+  {
+    const c = makeProtoProxy({ a: 1 });
+    const r = makeProtoProxy({ a: 1 });
+    const comp = makeProtoProxy({ a: 1 });
+    const hook = makeProtoProxy({ a: 1 });
+
+    createStreamParser({ extra: c.proxy }).append('x+y');
+    createReactStreamParser({ extra: r.proxy }).append('x+y');
+
+    await withMiniDom(({ root }) => {
+      flushSync(() => root.render(createElement(StreamingMath, { tex: 'x+y', options: { extra: comp.proxy } })));
+    });
+    await withMiniDom(({ root }) => {
+      function HookBox({ tex, options }) {
+        return useStreamingMath(tex, options);
+      }
+      flushSync(() => root.render(createElement(HookBox, { tex: 'x+y', options: { extra: hook.proxy } })));
+    });
+
+    assert.equal(c.getCount(), 1, 'core nested plain Proxy getPrototypeOf called once');
+    assert.equal(r.getCount(), 1, 'React stream nested plain Proxy getPrototypeOf called once');
+    assert.equal(comp.getCount(), 1, 'StreamingMath nested plain Proxy getPrototypeOf called once');
+    assert.equal(hook.getCount(), 1, 'useStreamingMath nested plain Proxy getPrototypeOf called once');
+    assert.equal(c.getCount(), r.getCount(), 'core and React nested plain Proxy counts match');
+  }
+
+  // 2) Top-level options Proxy: once across core, React stream parser, StreamingMath, and useStreamingMath
+  {
+    const c = makeProtoProxy({ display: true });
+    const r = makeProtoProxy({ display: true });
+    const comp = makeProtoProxy({ display: true });
+    const hook = makeProtoProxy({ display: true, done: false });
+
+    createStreamParser(c.proxy).append('x+y');
+    createReactStreamParser(r.proxy).append('x+y');
+
+    await withMiniDom(({ root }) => {
+      flushSync(() => root.render(createElement(StreamingMath, { tex: 'x+y', options: comp.proxy })));
+    });
+    await withMiniDom(({ root }) => {
+      function HookBox({ tex, options }) {
+        return useStreamingMath(tex, options);
+      }
+      flushSync(() => root.render(createElement(HookBox, { tex: 'x+y', options: hook.proxy })));
+    });
+
+    assert.equal(c.getCount(), 1, 'core top-level Proxy getPrototypeOf called once');
+    assert.equal(r.getCount(), 1, 'React stream top-level Proxy getPrototypeOf called once');
+    assert.equal(comp.getCount(), 1, 'StreamingMath top-level Proxy getPrototypeOf called once');
+    assert.equal(hook.getCount(), 1, 'useStreamingMath top-level Proxy getPrototypeOf called once');
+    assert.equal(c.getCount(), r.getCount(), 'core and React top-level Proxy counts match');
+  }
+
+  // 3) Nested null-prototype plain Proxy & RegExp Proxy: once per value in both core and React
+  {
+    const nullObj = () => Object.assign(Object.create(null), { k: 1 });
+    const cn = makeProtoProxy(nullObj());
+    const rn = makeProtoProxy(nullObj());
+    createStreamParser({ extra: cn.proxy }).append('x');
+    createReactStreamParser({ extra: rn.proxy }).append('x');
+    assert.equal(cn.getCount(), 1, 'core null-proto Proxy getPrototypeOf called once');
+    assert.equal(rn.getCount(), 1, 'React null-proto Proxy getPrototypeOf called once');
+    assert.equal(cn.getCount(), rn.getCount());
+
+    let creCount = 0;
+    let rreCount = 0;
+    const cre = new Proxy(/\d+/g, {
+      getPrototypeOf(t) {
+        creCount++;
+        return Reflect.getPrototypeOf(t);
+      },
+      get(t, prop) {
+        const v = Reflect.get(t, prop, t);
+        return typeof v === 'function' ? v.bind(t) : v;
+      },
+    });
+    const rre = new Proxy(/\d+/g, {
+      getPrototypeOf(t) {
+        rreCount++;
+        return Reflect.getPrototypeOf(t);
+      },
+      get(t, prop) {
+        const v = Reflect.get(t, prop, t);
+        return typeof v === 'function' ? v.bind(t) : v;
+      },
+    });
+    createStreamParser({ extra: cre }).append('x');
+    createReactStreamParser({ extra: rre }).append('x');
+    assert.equal(creCount, 1, 'core RegExp Proxy getPrototypeOf called once');
+    assert.equal(rreCount, 1, 'React RegExp Proxy getPrototypeOf called once');
+    assert.equal(creCount, rreCount);
+  }
+
+  // 4) Nested non-plain class instance Proxy: core and React invoke getPrototypeOf identically
+  {
+    class Box {
+      constructor() {
+        this.v = 1;
+      }
+    }
+    const cb = makeProtoProxy(new Box());
+    const rb = makeProtoProxy(new Box());
+    createStreamParser({ extra: cb.proxy }).append('x');
+    createReactStreamParser({ extra: rb.proxy }).append('x');
+    assert.equal(cb.getCount(), rb.getCount(), 'core and React non-plain Proxy getPrototypeOf counts match');
+  }
+});
+
+test('StreamingMath and useStreamingMath read impure own enumerable getters once per render with no snapshot divergence', async () => {
+  const errors = [];
+  const originalError = console.error;
+  console.error = (...args) => errors.push(args);
+
+  try {
+    // 0) Direct mounted <StreamingMath /> on initial mount (matches probe-lvert-and-edge.mjs §3)
+    await withMiniDom(({ root, container }) => {
+      let mountReads = 0;
+      const mountImpure = {
+        get display() {
+          mountReads++;
+          return mountReads === 1;
+        },
+      };
+      flushSync(() => root.render(createElement(StreamingMath, { tex: 'x+y', done: false, options: mountImpure })));
+      assert.equal(mountReads, 1, 'mounted <StreamingMath>: initial mount reads impure getter once');
+      assert.equal(container.children[0].getAttribute('display'), 'block', 'mounted <StreamingMath>: render 1 displays block');
+      flushSync(() => root.render(createElement(StreamingMath, { tex: 'x+y+z', done: false, options: { display: false } })));
+      assert.equal(container.children[0].getAttribute('display'), null, 'mounted <StreamingMath>: render 2 switches to inline');
+    });
+
+    for (const mode of ['component', 'hook']) {
+      await withMiniDom(({ root, container }) => {
+        const captured = [];
+        // Keep options outside React JSX props so React 19 dev-mode prop diffing
+        // (`addObjectDiffToProperties`) does not add extra reads of the getter on updates.
+        let currentOptions = undefined;
+        let currentDone = false;
+        function Harness({ tex, tick }) {
+          void tick;
+          const el =
+            mode === 'component'
+              ? StreamingMath({ tex, done: currentDone, options: currentOptions })
+              : useStreamingMath(tex, currentOptions);
+          captured.push(el);
+          return el;
+        }
+        let tick = 0;
+        const render = ({ tex, done = false, options }) => {
+          currentDone = done;
+          currentOptions = options;
+          flushSync(() => root.render(createElement(Harness, { tex, tick: ++tick })));
+          return captured[captured.length - 1];
+        };
+
+        // 1) Initial session creation with an impure getter (1st read = true, 2nd+ = false)
+        let reads1 = 0;
+        const impure1 = {
+          get display() {
+            reads1++;
+            return reads1 === 1;
+          },
+        };
+        const r1 = render({ tex: 'x+y', done: false, options: impure1 });
+        assert.equal(reads1, 1, `${mode}: initial mount reads impure display getter exactly once`);
+        assert.equal(container.children[0].getAttribute('display'), 'block', `${mode}: render 1 displays block`);
+        assert.equal(
+          renderToStaticMarkup(r1),
+          renderToStaticMarkup(parseToReact('x+y', { display: true, partial: true })),
+          `${mode}: render 1 matches display: true`,
+        );
+
+        // Render 2 passes { display: false }: snapshot MUST reflect display: true from read #1,
+        // so session MUST be recreated and rendered display MUST switch to inline (null).
+        const r2 = render({ tex: 'x+y+z', done: false, options: { display: false } });
+        assert.equal(reads1, 1, `${mode}: render 2 does not re-read previous options object`);
+        assert.equal(container.children[0].getAttribute('display'), null, `${mode}: render 2 switches to inline`);
+        assert.ok(
+          flattenMathChildren(r2)[0] !== flattenMathChildren(r1)[0],
+          `${mode}: render 2 recreates session instead of reusing stale display: true session`,
+        );
+        assert.equal(
+          renderToStaticMarkup(r2),
+          renderToStaticMarkup(parseToReact('x+y+z', { display: false, partial: true })),
+          `${mode}: render 2 matches display: false`,
+        );
+
+        // Render 3 passes { display: false } again: session IS reused.
+        const r3 = render({ tex: 'x+y+z+w', done: false, options: { display: false } });
+        assert.ok(
+          flattenMathChildren(r3)[0] === flattenMathChildren(r2)[0],
+          `${mode}: render 3 reuses display: false session`,
+        );
+
+        // 2) Option-change session recreation with an impure getter (1st read = true, 2nd+ = false)
+        let reads2 = 0;
+        const impure2 = {
+          get display() {
+            reads2++;
+            return reads2 === 1;
+          },
+        };
+        const r4 = render({ tex: 'x+y+z+w+u', done: false, options: impure2 });
+        assert.equal(reads2, 1, `${mode}: option-change recreate reads impure getter exactly once`);
+        assert.equal(container.children[0].getAttribute('display'), 'block', `${mode}: render 4 switches to block`);
+        assert.ok(
+          flattenMathChildren(r4)[0] !== flattenMathChildren(r3)[0],
+          `${mode}: render 4 recreates session for display: true`,
+        );
+
+        // Render 5 with { display: true } MUST reuse the session created on render 4 (snapshot === true)
+        const r5 = render({ tex: 'x+y+z+w+u+v', done: false, options: { display: true } });
+        assert.ok(
+          flattenMathChildren(r5)[0] === flattenMathChildren(r4)[0],
+          `${mode}: render 5 reuses session whose snapshot matches display: true`,
+        );
+        assert.equal(container.children[0].getAttribute('display'), 'block');
+
+        // Render 6 with { display: false } MUST recreate the session (display switches back to null)
+        const r6 = render({ tex: 'x+y+z+w+u+v+t', done: false, options: { display: false } });
+        assert.ok(
+          flattenMathChildren(r6)[0] !== flattenMathChildren(r5)[0],
+          `${mode}: render 6 recreates session when switching display back to false`,
+        );
+        assert.equal(container.children[0].getAttribute('display'), null);
+
+        // 3) Hook-specific: impure own enumerable getters on BOTH `done` and `display` read once each
+        if (mode === 'hook') {
+          let doneReads = 0;
+          let dispReads = 0;
+          const impureHook = {
+            get done() {
+              doneReads++;
+              return doneReads === 1;
+            },
+            get display() {
+              dispReads++;
+              return dispReads === 1;
+            },
+          };
+          const rHook = render({ tex: String.raw`\frac{1}{`, options: impureHook });
+          assert.equal(doneReads, 1, 'hook: impure done getter read once');
+          assert.equal(dispReads, 1, 'hook: impure display getter read once');
+          assert.equal(container.children[0].getAttribute('display'), 'block', 'hook: impure display=true applied');
+          assert.match(renderToStaticMarkup(rHook), /<merror/, 'hook: impure done=true finalized stream');
+        }
+      });
+    }
+  } finally {
+    console.error = originalError;
+  }
+
+  assert.deepEqual(errors, [], 'zero React warnings during impure getter regression tests');
+});

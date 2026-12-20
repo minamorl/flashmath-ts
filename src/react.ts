@@ -5,6 +5,7 @@ import {mathMLForOutput} from './output.js';
 import {parseToMathMLAst} from './parser.js';
 import {createStreamParser} from './stream.js';
 import type {StreamParserStats, StreamUpdateStats} from './stream.js';
+import {copyStreamOptions, copyStreamOptionsWithMeta, isRegExpPrototype} from './stream-options.js';
 import {buildElementProps, createProjector} from './stream-react.js';
 
 export type {StreamParserStats, StreamUpdateStats};
@@ -72,9 +73,7 @@ export function mathMLAstToReact(ast: MathMLNode, options: OutputOptions = {}): 
   return results[0] as ReactElement;
 }
 
-/** Incremental TeX -> React MathML session that reuses === React elements for committed subtrees. */
-export function createReactStreamParser(options: ParseOptions = {}): ReactStreamParser {
-  const normalized = copyParseOptions(options, false);
+function createReactStreamParserNormalized(normalized: ParseOptions): ReactStreamParser {
   const parser = createStreamParser(normalized);
   const projector = createProjector(normalized);
   return {
@@ -90,6 +89,11 @@ export function createReactStreamParser(options: ParseOptions = {}): ReactStream
   };
 }
 
+/** Incremental TeX -> React MathML session that reuses === React elements for committed subtrees. */
+export function createReactStreamParser(options: ParseOptions = {}): ReactStreamParser {
+  return createReactStreamParserNormalized(copyStreamOptions(options, false));
+}
+
 const UNCACHEABLE_OPTIONS = Symbol('uncacheable-options');
 const hasOwnEnumerable = Object.prototype.propertyIsEnumerable;
 
@@ -103,175 +107,52 @@ interface StreamingMathState {
   element: ReactElement;
 }
 
-function isPlainObject(value: unknown): value is Record<string, unknown> {
-  if (typeof value !== 'object' || value === null || Array.isArray(value)) return false;
-  const proto = Object.getPrototypeOf(value);
-  return proto === Object.prototype || proto === null;
-}
-
-function setDataProp(target: Record<string, unknown>, key: string, value: unknown): void {
-  if (key === '__proto__') {
-    Object.defineProperty(target, key, {
-      value,
-      enumerable: true,
-      writable: true,
-      configurable: true,
-    });
-  } else {
-    target[key] = value;
-  }
-}
-
-function copyOptionValue(value: unknown, seen: WeakMap<object, unknown>): unknown {
-  if (value === null || typeof value !== 'object') return value;
-  if (value instanceof RegExp) return new RegExp(value.source, value.flags);
-  if (seen.has(value)) return seen.get(value);
-  if (Array.isArray(value)) {
-    const out = new Array<unknown>(value.length);
-    seen.set(value, out);
-    for (let i = 0; i < value.length; i++) out[i] = copyOptionValue(value[i], seen);
-    return out;
-  }
-  if (!isPlainObject(value)) return value;
-  const out: Record<string, unknown> = Object.getPrototypeOf(value) === null ? Object.create(null) : {};
-  seen.set(value, out);
-  for (const key of Object.keys(value)) {
-    setDataProp(out, key, copyOptionValue(value[key], seen));
-  }
-  return out;
-}
-
-/** Copy own enumerable properties of `options` into a fresh plain object (deep-copying
- * plain objects, arrays, and RegExps; keeping non-plain values by reference; never
- * mutating the caller's object or invoking prototype getters on fake instances). */
-function copyParseOptions(options: ParseOptions | undefined, omitDone: boolean): ParseOptions {
-  if (!options || typeof options !== 'object') return {};
-  const seen = new WeakMap<object, unknown>();
-  const out: Record<string, unknown> = Object.getPrototypeOf(options) === null ? Object.create(null) : {};
-  seen.set(options, out);
-  for (const key of Object.keys(options)) {
-    if (omitDone && key === 'done') continue;
-    setDataProp(out, key, copyOptionValue((options as Record<string, unknown>)[key], seen));
-  }
-  return out as ParseOptions;
-}
-
-function snapshotValue(value: unknown, seen: Set<object>): unknown {
-  if (value === null || typeof value !== 'object') return value;
-  if (value instanceof RegExp) return new RegExp(value.source, value.flags);
-  if (seen.has(value)) return UNCACHEABLE_OPTIONS;
-  if (Array.isArray(value)) {
-    seen.add(value);
-    const out = new Array<unknown>(value.length);
-    for (let i = 0; i < value.length; i++) {
-      const item = snapshotValue(value[i], seen);
-      if (item === UNCACHEABLE_OPTIONS) {
-        seen.delete(value);
-        return UNCACHEABLE_OPTIONS;
-      }
-      out[i] = item;
-    }
-    seen.delete(value);
-    return out;
-  }
-  if (!isPlainObject(value)) return value;
-  seen.add(value);
-  const out: Record<string, unknown> = Object.create(null);
-  for (const key of Object.keys(value)) {
-    const snap = snapshotValue(value[key], seen);
-    if (snap === UNCACHEABLE_OPTIONS) {
-      seen.delete(value);
-      return UNCACHEABLE_OPTIONS;
-    }
-    out[key] = snap;
-  }
-  seen.delete(value);
-  return out;
-}
-
-function snapshotParseOptions(options: ParseOptions | undefined, ignoreDone: boolean): OptionsSnapshot {
-  if (options === undefined) return null;
-  if (typeof options !== 'object' || options === null) return UNCACHEABLE_OPTIONS;
-  const seen = new Set<object>([options]);
-  let out: Record<string, unknown> | null = null;
-  for (const key of Object.keys(options)) {
-    if (ignoreDone && key === 'done') continue;
-    const snap = snapshotValue((options as Record<string, unknown>)[key], seen);
-    if (snap === UNCACHEABLE_OPTIONS) return UNCACHEABLE_OPTIONS;
-    if (out === null) out = Object.create(null);
-    out![key] = snap;
-  }
-  return out;
-}
-
-function sameValue(a: unknown, b: unknown, seen: Set<object>): boolean {
+function sameSnapshotValue(a: unknown, b: unknown): boolean {
   if (Object.is(a, b)) return true;
   if (a === null || b === null || typeof a !== 'object' || typeof b !== 'object') return false;
-  if (a instanceof RegExp || b instanceof RegExp) {
-    return a instanceof RegExp && b instanceof RegExp && a.source === b.source && a.flags === b.flags;
-  }
-  if (seen.has(b)) return false;
   if (Array.isArray(a) || Array.isArray(b)) {
     if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) return false;
-    seen.add(b);
     for (let i = 0; i < a.length; i++) {
-      if (!sameValue(a[i], b[i], seen)) {
-        seen.delete(b);
-        return false;
-      }
-    }
-    seen.delete(b);
-    return true;
-  }
-  if (!isPlainObject(a) || !isPlainObject(b)) return false;
-  seen.add(b);
-  let countA = 0;
-  for (const key in a) {
-    if (!hasOwnEnumerable.call(a, key)) continue;
-    countA++;
-    if (!hasOwnEnumerable.call(b, key) || !sameValue(a[key], b[key], seen)) {
-      seen.delete(b);
-      return false;
-    }
-  }
-  const countB = Object.keys(b).length;
-  seen.delete(b);
-  return countA === countB;
-}
-
-function sameOwnKeys(
-  snapshot: Record<string, unknown>,
-  next: object,
-  ignoreDone: boolean,
-  seen: Set<object>,
-): boolean {
-  let countSnap = 0;
-  for (const key in snapshot) {
-    countSnap++;
-    if (!hasOwnEnumerable.call(next, key) || !sameValue(snapshot[key], (next as Record<string, unknown>)[key], seen)) {
-      return false;
-    }
-  }
-  let countNext = 0;
-  for (const key of Object.keys(next)) {
-    if (ignoreDone && key === 'done') continue;
-    countNext++;
-  }
-  return countSnap === countNext;
-}
-
-function sameParseOptions(snapshot: OptionsSnapshot, next: ParseOptions | undefined, ignoreDone: boolean): boolean {
-  if (snapshot === UNCACHEABLE_OPTIONS) return false;
-  if (next === undefined) return snapshot === null;
-  if (typeof next !== 'object' || next === null) return false;
-  if (snapshot === null) {
-    for (const key of Object.keys(next)) {
-      if (ignoreDone && key === 'done') continue;
-      return false;
+      if (!sameSnapshotValue(a[i], b[i])) return false;
     }
     return true;
   }
-  return sameOwnKeys(snapshot, next, ignoreDone, new Set<object>([next]));
+  const protoA = Object.getPrototypeOf(a);
+  const protoB = Object.getPrototypeOf(b);
+  const plainA = protoA === Object.prototype || protoA === null;
+  const plainB = protoB === Object.prototype || protoB === null;
+  if (plainA || plainB) {
+    if (!plainA || !plainB) return false;
+    const recA = a as Record<string, unknown>;
+    const recB = b as Record<string, unknown>;
+    const keysA = Object.keys(recA);
+    const keysB = Object.keys(recB);
+    if (keysA.length !== keysB.length) return false;
+    for (let i = 0; i < keysA.length; i++) {
+      const key = keysA[i];
+      if (!hasOwnEnumerable.call(recB, key) || !sameSnapshotValue(recA[key], recB[key])) return false;
+    }
+    return true;
+  }
+  if (isRegExpPrototype(protoA) && isRegExpPrototype(protoB)) {
+    const reA = a as RegExp;
+    const reB = b as RegExp;
+    return reA.source === reB.source && reA.flags === reB.flags;
+  }
+  return false;
+}
+
+function sameOptionsSnapshot(a: OptionsSnapshot, b: OptionsSnapshot): boolean {
+  if (a === UNCACHEABLE_OPTIONS || b === UNCACHEABLE_OPTIONS) return false;
+  if (a === null || b === null) return a === b;
+  const keysA = Object.keys(a);
+  const keysB = Object.keys(b);
+  if (keysA.length !== keysB.length) return false;
+  for (let i = 0; i < keysA.length; i++) {
+    const key = keysA[i];
+    if (!hasOwnEnumerable.call(b, key) || !sameSnapshotValue(a[key], b[key])) return false;
+  }
+  return true;
 }
 
 function useStreamingMathCore(
@@ -286,7 +167,15 @@ function useStreamingMathCore(
   const stateRef = useRef<StreamingMathState | null>(null);
   const state = stateRef.current;
 
-  if (state !== null && sameParseOptions(state.optionsSnapshot, options, ignoreDone)) {
+  const copied = copyStreamOptionsWithMeta(options, ignoreDone);
+  const nextSnapshot: OptionsSnapshot =
+    copied.uncacheable || copied.hasCycle
+      ? UNCACHEABLE_OPTIONS
+      : copied.keyCount === 0
+        ? null
+        : (copied.normalized as Record<string, unknown>);
+
+  if (state !== null && sameOptionsSnapshot(state.optionsSnapshot, nextSnapshot)) {
     if (tex === state.tex && done === state.done) {
       return state.element;
     }
@@ -312,8 +201,7 @@ function useStreamingMathCore(
   }
 
   try {
-    const parseOptions = copyParseOptions(options, ignoreDone);
-    const session = createReactStreamParser(parseOptions);
+    const session = createReactStreamParserNormalized(copied.normalized);
     let element: ReactElement;
     if (done) {
       if (tex.length > 0) session.append(tex);
@@ -325,7 +213,7 @@ function useStreamingMathCore(
       session,
       tex,
       done,
-      optionsSnapshot: snapshotParseOptions(options, ignoreDone),
+      optionsSnapshot: nextSnapshot,
       element,
     };
     return element;
