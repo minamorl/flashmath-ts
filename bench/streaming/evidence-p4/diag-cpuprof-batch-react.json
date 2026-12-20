@@ -1,0 +1,170 @@
+{
+  "ts": "2026-12-17T04:14:17.256Z",
+  "name": "batch-react",
+  "node": "v26.12.1",
+  "reactMode": "production",
+  "loadavgStart": [
+    35.09,
+    21.61,
+    15.98
+  ],
+  "loadavgEnd": [
+    35.09,
+    21.61,
+    15.98
+  ],
+  "rawProfile": "diag-cpuprof-batch-react.cpuprofile.gz",
+  "totalSamples": 1157,
+  "topHotspots": [
+    {
+      "label": "te @ react.js:1",
+      "samples": 338,
+      "pct": 29.21,
+      "snippet": "function te(e,t={}){let n=K(e,t),i=new WeakMap,o=[{node:n,visited:!1,key:\"0\"}],r=[];for(;o.length;){let{node:s,visited:p,key:m}=o.pop();if(!"
+    },
+    {
+      "label": "P @ react.js:1",
+      "samples": 223,
+      "pct": 19.27,
+      "snippet": "function P(e,t){let n={key:t};for(let[i,o]of Object.entries(e))i===\"href\"&&o===\"\"||(n[E[i]??i]=i===\"style\"?J(o):o);return n}var b=-1;functio"
+    },
+    {
+      "label": "z @ react.js:1",
+      "samples": 129,
+      "pct": 11.15,
+      "snippet": "function z(e,t){if(!e.children.length)return e.text.length>0?e.start:b;if(t){let o=t.get(e);if(o!==void 0)return o}let n=[{node:e,stage:0,a0"
+    },
+    {
+      "label": "(anon) @ [eval1]:1",
+      "samples": 109,
+      "pct": 9.42,
+      "snippet": null
+    },
+    {
+      "label": "(garbage collector) @ native:0",
+      "samples": 84,
+      "pct": 7.26,
+      "snippet": null
+    },
+    {
+      "label": "exports.createElement @ react.production.js:409",
+      "samples": 78,
+      "pct": 6.74,
+      "snippet": null
+    },
+    {
+      "label": "W @ react.js:1",
+      "samples": 78,
+      "pct": 6.74,
+      "snippet": "function W(e,t,n,i){let o=e.length,r=new Array(o),s=Q(i,e);if(n){let l=new Set,f=0;for(let a=0;a<o;a++){let h=e[a];if(h.kind===\"#text\"){r[a]"
+    },
+    {
+      "label": "q @ react.js:1",
+      "samples": 27,
+      "pct": 2.33,
+      "snippet": "function q(e,t,n){if(!e.children.length)return e.start;if(n){let o=1/0,r=0;for(let s=0;s<e.children.length;s++){let p=e.children[s];if(p.kin"
+    },
+    {
+      "label": "compileSourceTextModule @ utils:338",
+      "samples": 16,
+      "pct": 1.38,
+      "snippet": null
+    },
+    {
+      "label": "ReactElement @ react.production.js:79",
+      "samples": 11,
+      "pct": 0.95,
+      "snippet": null
+    },
+    {
+      "label": "Q @ react.js:1",
+      "samples": 9,
+      "pct": 0.78,
+      "snippet": "function Q(e,t){let n=t.length;return e!==void 0&&e.kind===\"mrow\"&&e.attributes[\"data-mjx-texclass\"]===\"INNER\"&&n>=2&&t[0].kind===\"mo\"&&t[0]"
+    },
+    {
+      "label": "(anon) @ chunk-OC42K3DI.js:1",
+      "samples": 6,
+      "pct": 0.52,
+      "snippet": null
+    },
+    {
+      "label": "(anon) @ chunk-WZSFAGJH.js:1",
+      "samples": 3,
+      "pct": 0.26,
+      "snippet": null
+    },
+    {
+      "label": "yn @ chunk-OC42K3DI.js:1",
+      "samples": 3,
+      "pct": 0.26,
+      "snippet": "function yn(e){let t=e.map((l,c)=>{let[u,h]=typeof l==\"string\"?[l,void 0]:l,b=Se.find(C=>C.name===u);if(!b)throw new pe(`Unsupported TeX pac"
+    },
+    {
+      "label": "runTokens @ chunk-2U35Y7W7.js:1",
+      "samples": 3,
+      "pct": 0.26,
+      "snippet": null
+    },
+    {
+      "label": "he @ chunk-7UUF3BZ6.js:1",
+      "samples": 3,
+      "pct": 0.26,
+      "snippet": "function he(e,t={}){let i=t.output===void 0?\"native\":t.output;if(i!==\"native\"&&i!==\"mathjax\")throw new TypeError(\"output must be native or m"
+    },
+    {
+      "label": "getPathFromURLPosix @ url:1614",
+      "samples": 2,
+      "pct": 0.17,
+      "snippet": null
+    },
+    {
+      "label": "open @ native:0",
+      "samples": 2,
+      "pct": 0.17,
+      "snippet": null
+    },
+    {
+      "label": "readFileSync @ node:fs:605",
+      "samples": 2,
+      "pct": 0.17,
+      "snippet": null
+    },
+    {
+      "label": "S @ chunk-OC42K3DI.js:1",
+      "samples": 2,
+      "pct": 0.17,
+      "snippet": "function S(e,t=2e5){let n=[];for(let a=0;a<e.length;){let r=a,o=e.charCodeAt(a++);if(n.length>=t)throw new re(\"Token limit exceeded\",r);if(o"
+    },
+    {
+      "label": "run @ chunk-2U35Y7W7.js:1",
+      "samples": 2,
+      "pct": 0.17,
+      "snippet": null
+    },
+    {
+      "label": "L @ react.js:1",
+      "samples": 2,
+      "pct": 0.17,
+      "snippet": "function L(e,t,n,i){let o=e[t];if(t>0&&U(o)){for(let r=t-1;r>=0;r--){let s=e[r];if(!(s.kind===\"#text\"||U(s)))return q(s,n,i)}return 0}return"
+    },
+    {
+      "label": "(program) @ native:0",
+      "samples": 2,
+      "pct": 0.17,
+      "snippet": null
+    },
+    {
+      "label": "(idle) @ native:0",
+      "samples": 1,
+      "pct": 0.09,
+      "snippet": null
+    },
+    {
+      "label": "asyncRunEntryPointWithESMLoader @ run_main:90",
+      "samples": 1,
+      "pct": 0.09,
+      "snippet": null
+    }
+  ]
+}

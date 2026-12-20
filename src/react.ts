@@ -5,7 +5,7 @@ import {mathMLForOutput} from './output.js';
 import {parseToMathMLAst} from './parser.js';
 import {createStreamParser} from './stream.js';
 import type {StreamParserStats, StreamUpdateStats} from './stream.js';
-import {buildElementProps, computeSiblingKeys, createProjector} from './stream-react.js';
+import {buildElementProps, createProjector} from './stream-react.js';
 
 export type {StreamParserStats, StreamUpdateStats};
 
@@ -36,22 +36,37 @@ export function parseToReact(tex: string, options: ParseOptions = {}): ReactElem
 
 export function mathMLAstToReact(ast: MathMLNode, options: OutputOptions = {}): ReactElement {
   const root = mathMLForOutput(ast, options);
-  const anchorCache = new WeakMap<MathMLNode, number>();
-  const work: {node: MathMLNode; visited: boolean; key: string}[] = [{node: root, visited: false, key: '0'}];
+  const work: {node: MathMLNode; visited: boolean; key: number}[] = [{node: root, visited: false, key: 0}];
   const results: ReactNode[] = [];
   while (work.length) {
-    const {node, visited, key} = work.pop()!;
-    if (!visited) {
-      work.push({node, visited: true, key});
-      if (node.children.length) {
-        const keys = computeSiblingKeys(node.children, anchorCache, undefined, node);
-        for (let i = node.children.length - 1; i >= 0; i--) work.push({node: node.children[i], visited: false, key: keys[i]});
+    const frame = work[work.length - 1];
+    const node = frame.node;
+    if (!frame.visited) {
+      const kids = node.children;
+      const len = kids.length;
+      if (len === 0) {
+        work.pop();
+        if (node.kind === '#text') {
+          results.push(node.text);
+        } else {
+          const props = buildElementProps(node.attributes, frame.key);
+          results.push(createElement(node.kind, props, node.text ? [node.text] : []));
+        }
+        continue;
+      }
+      frame.visited = true;
+      const stride = len + 1;
+      for (let i = len - 1; i >= 0; i--) {
+        const kid = kids[i];
+        work.push({node: kid, visited: false, key: kid.start * stride + i});
       }
       continue;
     }
+    work.pop();
     if (node.kind === '#text') { results.push(node.text); continue; }
-    const children = results.splice(results.length - node.children.length, node.children.length);
-    const props = buildElementProps(node.attributes, key);
+    const len = node.children.length;
+    const children = results.splice(results.length - len, len);
+    const props = buildElementProps(node.attributes, frame.key);
     results.push(createElement(node.kind, props, node.text ? [node.text, ...children] : children));
   }
   return results[0] as ReactElement;

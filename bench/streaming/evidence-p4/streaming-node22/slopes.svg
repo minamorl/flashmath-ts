@@ -1,0 +1,1075 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 2563" width="1150" height="2563" role="img" aria-labelledby="title desc">
+<title id="title">Streaming math CPU scaling</title>
+<desc id="desc">Log-log plots of CPU time per update and per stream against final input length and final output node count.</desc>
+<style>text{font:11px system-ui,sans-serif}.title{font-size:22px;font-weight:700}.group{font-size:16px;font-weight:700}.label{font-weight:600}.axis,.grid{fill:none;stroke:#a2acb4}.grid{stroke:#dbe1e6}</style>
+<path fill="#fff" d="M0 0h1150v2563H0z"/>
+<text x="35" y="34" class="title">Streaming math CPU scaling</text>
+<text x="35" y="55">Log-log axes. Slopes use positive case means. One token-mode update is one simulated token arrival.</text>
+<g transform="translate(15,88)">
+<text class="group" x="20">mixed / token</text>
+<g transform="translate(0,24)">
+<text x="63" y="14" class="label">CPU µs / update</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Input length (UTF-16)</text>
+<text x="63.00" y="146" text-anchor="middle">74</text>
+<text x="160.50" y="146" text-anchor="middle">307</text>
+<text x="258.00" y="146" text-anchor="middle">1270</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">33.3</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">114</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">391</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 0.18 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,76.26 162.04,91.24 258.00,54.49"/>
+<circle cx="63.00" cy="76.26" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-short · Input length (UTF-16) 74 · CPU µs / update 117.46464646464646</title></circle>
+<circle cx="162.04" cy="91.24" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-medium · Input length (UTF-16) 314 · CPU µs / update 82.64009661835749</title></circle>
+<circle cx="258.00" cy="54.49" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-long · Input length (UTF-16) 1274 · CPU µs / update 195.7706476530006</title></circle>
+<text x="63" y="199" fill="#a74324">B-f25fb47-partial · slope 0.44 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,78.61 162.04,66.26 258.00,25.00"/>
+<circle cx="63.00" cy="78.61" r="3.5" fill="#a74324"><title>B-f25fb47-partial mixed-short · Input length (UTF-16) 74 · CPU µs / update 111.15656565656565</title></circle>
+<circle cx="162.04" cy="66.26" r="3.5" fill="#a74324"><title>B-f25fb47-partial mixed-medium · Input length (UTF-16) 314 · CPU µs / update 148.54468599033817</title></circle>
+<circle cx="258.00" cy="25.00" r="3.5" fill="#a74324"><title>B-f25fb47-partial mixed-long · Input length (UTF-16) 1274 · CPU µs / update 391.2038027332145</title></circle>
+<text x="63" y="215" fill="#217352">C-f25fb47-stream · slope 0.03 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="63.00,116.98 162.04,130.00 258.00,113.25"/>
+<circle cx="63.00" cy="116.98" r="3.5" fill="#217352"><title>C-f25fb47-stream mixed-short · Input length (UTF-16) 74 · CPU µs / update 45.16161616161616</title></circle>
+<circle cx="162.04" cy="130.00" r="3.5" fill="#217352"><title>C-f25fb47-stream mixed-medium · Input length (UTF-16) 314 · CPU µs / update 33.272946859903385</title></circle>
+<circle cx="258.00" cy="113.25" r="3.5" fill="#217352"><title>C-f25fb47-stream mixed-long · Input length (UTF-16) 1274 · CPU µs / update 49.299168152109324</title></circle>
+</g>
+<g transform="translate(280,24)">
+<text x="63" y="14" class="label">CPU µs / stream</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Input length (UTF-16)</text>
+<text x="63.00" y="146" text-anchor="middle">74</text>
+<text x="160.50" y="146" text-anchor="middle">307</text>
+<text x="258.00" y="146" text-anchor="middle">1270</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">1490</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">18100</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">219000</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 1.17 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,109.89 162.04,87.20 258.00,39.56"/>
+<circle cx="63.00" cy="109.89" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-short · Input length (UTF-16) 74 · CPU µs / stream 3876.3333333333335</title></circle>
+<circle cx="162.04" cy="87.20" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-medium · Input length (UTF-16) 314 · CPU µs / stream 11404.333333333334</title></circle>
+<circle cx="258.00" cy="39.56" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-long · Input length (UTF-16) 1274 · CPU µs / stream 109827.33333333333</title></circle>
+<text x="63" y="199" fill="#a74324">B-f25fb47-partial · slope 1.44 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,111.06 162.04,74.86 258.00,25.00"/>
+<circle cx="63.00" cy="111.06" r="3.5" fill="#a74324"><title>B-f25fb47-partial mixed-short · Input length (UTF-16) 74 · CPU µs / stream 3668.1666666666665</title></circle>
+<circle cx="162.04" cy="74.86" r="3.5" fill="#a74324"><title>B-f25fb47-partial mixed-medium · Input length (UTF-16) 314 · CPU µs / stream 20499.166666666668</title></circle>
+<circle cx="258.00" cy="25.00" r="3.5" fill="#a74324"><title>B-f25fb47-partial mixed-long · Input length (UTF-16) 1274 · CPU µs / stream 219465.33333333334</title></circle>
+<text x="63" y="215" fill="#217352">C-f25fb47-stream · slope 1.03 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="63.00,130.00 162.04,106.33 258.00,68.57"/>
+<circle cx="63.00" cy="130.00" r="3.5" fill="#217352"><title>C-f25fb47-stream mixed-short · Input length (UTF-16) 74 · CPU µs / stream 1490.3333333333333</title></circle>
+<circle cx="162.04" cy="106.33" r="3.5" fill="#217352"><title>C-f25fb47-stream mixed-medium · Input length (UTF-16) 314 · CPU µs / stream 4591.666666666667</title></circle>
+<circle cx="258.00" cy="68.57" r="3.5" fill="#217352"><title>C-f25fb47-stream mixed-long · Input length (UTF-16) 1274 · CPU µs / stream 27656.833333333332</title></circle>
+</g>
+<g transform="translate(560,24)">
+<text x="63" y="14" class="label">CPU µs / update</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Final output nodes</text>
+<text x="63.00" y="146" text-anchor="middle">62</text>
+<text x="160.50" y="146" text-anchor="middle">251</text>
+<text x="258.00" y="146" text-anchor="middle">1020</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">33.3</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">114</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">391</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 0.18 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,76.26 159.53,91.24 256.06,54.49"/>
+<circle cx="63.00" cy="76.26" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-short · Final output nodes 62 · CPU µs / update 117.46464646464646</title></circle>
+<circle cx="159.53" cy="91.24" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-medium · Final output nodes 248 · CPU µs / update 82.64009661835749</title></circle>
+<circle cx="256.06" cy="54.49" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-long · Final output nodes 992 · CPU µs / update 195.7706476530006</title></circle>
+<text x="63" y="199" fill="#a74324">B-f25fb47-partial · slope 0.45 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,78.61 159.53,66.26 256.06,25.00"/>
+<circle cx="63.00" cy="78.61" r="3.5" fill="#a74324"><title>B-f25fb47-partial mixed-short · Final output nodes 62 · CPU µs / update 111.15656565656565</title></circle>
+<circle cx="159.53" cy="66.26" r="3.5" fill="#a74324"><title>B-f25fb47-partial mixed-medium · Final output nodes 248 · CPU µs / update 148.54468599033817</title></circle>
+<circle cx="256.06" cy="25.00" r="3.5" fill="#a74324"><title>B-f25fb47-partial mixed-long · Final output nodes 992 · CPU µs / update 391.2038027332145</title></circle>
+<text x="63" y="215" fill="#217352">C-f25fb47-stream · slope 0.03 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="64.11,116.98 161.20,130.00 258.00,113.25"/>
+<circle cx="64.11" cy="116.98" r="3.5" fill="#217352"><title>C-f25fb47-stream mixed-short · Final output nodes 63 · CPU µs / update 45.16161616161616</title></circle>
+<circle cx="161.20" cy="130.00" r="3.5" fill="#217352"><title>C-f25fb47-stream mixed-medium · Final output nodes 254 · CPU µs / update 33.272946859903385</title></circle>
+<circle cx="258.00" cy="113.25" r="3.5" fill="#217352"><title>C-f25fb47-stream mixed-long · Final output nodes 1020 · CPU µs / update 49.299168152109324</title></circle>
+</g>
+<g transform="translate(840,24)">
+<text x="63" y="14" class="label">CPU µs / stream</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Final output nodes</text>
+<text x="63.00" y="146" text-anchor="middle">62</text>
+<text x="160.50" y="146" text-anchor="middle">251</text>
+<text x="258.00" y="146" text-anchor="middle">1020</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">1490</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">18100</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">219000</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 1.21 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,109.89 159.53,87.20 256.06,39.56"/>
+<circle cx="63.00" cy="109.89" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-short · Final output nodes 62 · CPU µs / stream 3876.3333333333335</title></circle>
+<circle cx="159.53" cy="87.20" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-medium · Final output nodes 248 · CPU µs / stream 11404.333333333334</title></circle>
+<circle cx="256.06" cy="39.56" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-long · Final output nodes 992 · CPU µs / stream 109827.33333333333</title></circle>
+<text x="63" y="199" fill="#a74324">B-f25fb47-partial · slope 1.48 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,111.06 159.53,74.86 256.06,25.00"/>
+<circle cx="63.00" cy="111.06" r="3.5" fill="#a74324"><title>B-f25fb47-partial mixed-short · Final output nodes 62 · CPU µs / stream 3668.1666666666665</title></circle>
+<circle cx="159.53" cy="74.86" r="3.5" fill="#a74324"><title>B-f25fb47-partial mixed-medium · Final output nodes 248 · CPU µs / stream 20499.166666666668</title></circle>
+<circle cx="256.06" cy="25.00" r="3.5" fill="#a74324"><title>B-f25fb47-partial mixed-long · Final output nodes 992 · CPU µs / stream 219465.33333333334</title></circle>
+<text x="63" y="215" fill="#217352">C-f25fb47-stream · slope 1.05 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="64.11,130.00 161.20,106.33 258.00,68.57"/>
+<circle cx="64.11" cy="130.00" r="3.5" fill="#217352"><title>C-f25fb47-stream mixed-short · Final output nodes 63 · CPU µs / stream 1490.3333333333333</title></circle>
+<circle cx="161.20" cy="106.33" r="3.5" fill="#217352"><title>C-f25fb47-stream mixed-medium · Final output nodes 254 · CPU µs / stream 4591.666666666667</title></circle>
+<circle cx="258.00" cy="68.57" r="3.5" fill="#217352"><title>C-f25fb47-stream mixed-long · Final output nodes 1020 · CPU µs / stream 27656.833333333332</title></circle>
+</g>
+</g>
+<g transform="translate(15,363)">
+<text class="group" x="20">mixed / 1char</text>
+<g transform="translate(0,24)">
+<text x="63" y="14" class="label">CPU µs / update</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Input length (UTF-16)</text>
+<text x="63.00" y="146" text-anchor="middle">74</text>
+<text x="160.50" y="146" text-anchor="middle">307</text>
+<text x="258.00" y="146" text-anchor="middle">1270</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">20.1</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">96.3</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">461</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 0.49 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,93.34 162.04,89.38 258.00,46.62"/>
+<circle cx="63.00" cy="93.34" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-short · Input length (UTF-16) 74 · CPU µs / update 60.06531531531531</title></circle>
+<circle cx="162.04" cy="89.38" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-medium · Input length (UTF-16) 314 · CPU µs / update 67.59766454352442</title></circle>
+<circle cx="258.00" cy="46.62" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-long · Input length (UTF-16) 1274 · CPU µs / update 241.9387755102041</title></circle>
+<text x="63" y="199" fill="#a74324">B-f25fb47-partial · slope 0.77 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,98.57 162.04,74.06 258.00,25.00"/>
+<circle cx="63.00" cy="98.57" r="3.5" fill="#a74324"><title>B-f25fb47-partial mixed-short · Input length (UTF-16) 74 · CPU µs / update 51.403153153153156</title></circle>
+<circle cx="162.04" cy="74.06" r="3.5" fill="#a74324"><title>B-f25fb47-partial mixed-medium · Input length (UTF-16) 314 · CPU µs / update 106.72983014861995</title></circle>
+<circle cx="258.00" cy="25.00" r="3.5" fill="#a74324"><title>B-f25fb47-partial mixed-long · Input length (UTF-16) 1274 · CPU µs / update 460.91378859236</title></circle>
+<text x="63" y="215" fill="#217352">C-f25fb47-stream · slope 0.26 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="63.00,121.23 162.04,130.00 258.00,96.61"/>
+<circle cx="63.00" cy="121.23" r="3.5" fill="#217352"><title>C-f25fb47-stream mixed-short · Input length (UTF-16) 74 · CPU µs / update 26.14864864864865</title></circle>
+<circle cx="162.04" cy="130.00" r="3.5" fill="#217352"><title>C-f25fb47-stream mixed-medium · Input length (UTF-16) 314 · CPU µs / update 20.133757961783438</title></circle>
+<circle cx="258.00" cy="96.61" r="3.5" fill="#217352"><title>C-f25fb47-stream mixed-long · Input length (UTF-16) 1274 · CPU µs / update 54.486656200941916</title></circle>
+</g>
+<g transform="translate(280,24)">
+<text x="63" y="14" class="label">CPU µs / stream</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Input length (UTF-16)</text>
+<text x="63.00" y="146" text-anchor="middle">74</text>
+<text x="160.50" y="146" text-anchor="middle">307</text>
+<text x="258.00" y="146" text-anchor="middle">1270</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">1940</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">33700</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">587000</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 1.49 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,114.72 162.04,86.00 258.00,36.84"/>
+<circle cx="63.00" cy="114.72" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-short · Input length (UTF-16) 74 · CPU µs / stream 4444.833333333333</title></circle>
+<circle cx="162.04" cy="86.00" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-medium · Input length (UTF-16) 314 · CPU µs / stream 21225.666666666668</title></circle>
+<circle cx="258.00" cy="36.84" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-long · Input length (UTF-16) 1274 · CPU µs / stream 308230</title></circle>
+<text x="63" y="199" fill="#a74324">B-f25fb47-partial · slope 1.77 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,117.58 162.04,77.61 258.00,25.00"/>
+<circle cx="63.00" cy="117.58" r="3.5" fill="#a74324"><title>B-f25fb47-partial mixed-short · Input length (UTF-16) 74 · CPU µs / stream 3803.8333333333335</title></circle>
+<circle cx="162.04" cy="77.61" r="3.5" fill="#a74324"><title>B-f25fb47-partial mixed-medium · Input length (UTF-16) 314 · CPU µs / stream 33513.166666666664</title></circle>
+<circle cx="258.00" cy="25.00" r="3.5" fill="#a74324"><title>B-f25fb47-partial mixed-long · Input length (UTF-16) 1274 · CPU µs / stream 587204.1666666666</title></circle>
+<text x="63" y="215" fill="#217352">C-f25fb47-stream · slope 1.26 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="63.00,130.00 162.04,108.25 258.00,64.23"/>
+<circle cx="63.00" cy="130.00" r="3.5" fill="#217352"><title>C-f25fb47-stream mixed-short · Input length (UTF-16) 74 · CPU µs / stream 1935</title></circle>
+<circle cx="162.04" cy="108.25" r="3.5" fill="#217352"><title>C-f25fb47-stream mixed-medium · Input length (UTF-16) 314 · CPU µs / stream 6322</title></circle>
+<circle cx="258.00" cy="64.23" r="3.5" fill="#217352"><title>C-f25fb47-stream mixed-long · Input length (UTF-16) 1274 · CPU µs / stream 69416</title></circle>
+</g>
+<g transform="translate(560,24)">
+<text x="63" y="14" class="label">CPU µs / update</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Final output nodes</text>
+<text x="63.00" y="146" text-anchor="middle">62</text>
+<text x="160.50" y="146" text-anchor="middle">251</text>
+<text x="258.00" y="146" text-anchor="middle">1020</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">20.1</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">96.3</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">461</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 0.50 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,93.34 159.53,89.38 256.06,46.62"/>
+<circle cx="63.00" cy="93.34" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-short · Final output nodes 62 · CPU µs / update 60.06531531531531</title></circle>
+<circle cx="159.53" cy="89.38" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-medium · Final output nodes 248 · CPU µs / update 67.59766454352442</title></circle>
+<circle cx="256.06" cy="46.62" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-long · Final output nodes 992 · CPU µs / update 241.9387755102041</title></circle>
+<text x="63" y="199" fill="#a74324">B-f25fb47-partial · slope 0.79 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,98.57 159.53,74.06 256.06,25.00"/>
+<circle cx="63.00" cy="98.57" r="3.5" fill="#a74324"><title>B-f25fb47-partial mixed-short · Final output nodes 62 · CPU µs / update 51.403153153153156</title></circle>
+<circle cx="159.53" cy="74.06" r="3.5" fill="#a74324"><title>B-f25fb47-partial mixed-medium · Final output nodes 248 · CPU µs / update 106.72983014861995</title></circle>
+<circle cx="256.06" cy="25.00" r="3.5" fill="#a74324"><title>B-f25fb47-partial mixed-long · Final output nodes 992 · CPU µs / update 460.91378859236</title></circle>
+<text x="63" y="215" fill="#217352">C-f25fb47-stream · slope 0.26 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="64.11,121.23 161.20,130.00 258.00,96.61"/>
+<circle cx="64.11" cy="121.23" r="3.5" fill="#217352"><title>C-f25fb47-stream mixed-short · Final output nodes 63 · CPU µs / update 26.14864864864865</title></circle>
+<circle cx="161.20" cy="130.00" r="3.5" fill="#217352"><title>C-f25fb47-stream mixed-medium · Final output nodes 254 · CPU µs / update 20.133757961783438</title></circle>
+<circle cx="258.00" cy="96.61" r="3.5" fill="#217352"><title>C-f25fb47-stream mixed-long · Final output nodes 1020 · CPU µs / update 54.486656200941916</title></circle>
+</g>
+<g transform="translate(840,24)">
+<text x="63" y="14" class="label">CPU µs / stream</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Final output nodes</text>
+<text x="63.00" y="146" text-anchor="middle">62</text>
+<text x="160.50" y="146" text-anchor="middle">251</text>
+<text x="258.00" y="146" text-anchor="middle">1020</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">1940</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">33700</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">587000</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 1.53 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,114.72 159.53,86.00 256.06,36.84"/>
+<circle cx="63.00" cy="114.72" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-short · Final output nodes 62 · CPU µs / stream 4444.833333333333</title></circle>
+<circle cx="159.53" cy="86.00" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-medium · Final output nodes 248 · CPU µs / stream 21225.666666666668</title></circle>
+<circle cx="256.06" cy="36.84" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-long · Final output nodes 992 · CPU µs / stream 308230</title></circle>
+<text x="63" y="199" fill="#a74324">B-f25fb47-partial · slope 1.82 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,117.58 159.53,77.61 256.06,25.00"/>
+<circle cx="63.00" cy="117.58" r="3.5" fill="#a74324"><title>B-f25fb47-partial mixed-short · Final output nodes 62 · CPU µs / stream 3803.8333333333335</title></circle>
+<circle cx="159.53" cy="77.61" r="3.5" fill="#a74324"><title>B-f25fb47-partial mixed-medium · Final output nodes 248 · CPU µs / stream 33513.166666666664</title></circle>
+<circle cx="256.06" cy="25.00" r="3.5" fill="#a74324"><title>B-f25fb47-partial mixed-long · Final output nodes 992 · CPU µs / stream 587204.1666666666</title></circle>
+<text x="63" y="215" fill="#217352">C-f25fb47-stream · slope 1.29 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="64.11,130.00 161.20,108.25 258.00,64.23"/>
+<circle cx="64.11" cy="130.00" r="3.5" fill="#217352"><title>C-f25fb47-stream mixed-short · Final output nodes 63 · CPU µs / stream 1935</title></circle>
+<circle cx="161.20" cy="108.25" r="3.5" fill="#217352"><title>C-f25fb47-stream mixed-medium · Final output nodes 254 · CPU µs / stream 6322</title></circle>
+<circle cx="258.00" cy="64.23" r="3.5" fill="#217352"><title>C-f25fb47-stream mixed-long · Final output nodes 1020 · CPU µs / stream 69416</title></circle>
+</g>
+</g>
+<g transform="translate(15,638)">
+<text class="group" x="20">mixed / term</text>
+<g transform="translate(0,24)">
+<text x="63" y="14" class="label">CPU µs / update</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Input length (UTF-16)</text>
+<text x="63.00" y="146" text-anchor="middle">74</text>
+<text x="160.50" y="146" text-anchor="middle">307</text>
+<text x="258.00" y="146" text-anchor="middle">1270</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">41.7</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">129</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">399</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 0.76 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,130.00 162.04,85.35 258.00,28.90"/>
+<circle cx="63.00" cy="130.00" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-short · Input length (UTF-16) 74 · CPU µs / update 41.666666666666664</title></circle>
+<circle cx="162.04" cy="85.35" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-medium · Input length (UTF-16) 314 · CPU µs / update 108.94791666666667</title></circle>
+<circle cx="258.00" cy="28.90" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-long · Input length (UTF-16) 1274 · CPU µs / update 367.2395833333333</title></circle>
+<text x="63" y="199" fill="#a74324">B-f25fb47-partial · slope 0.63 (n=2)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="162.04,66.05 258.00,25.00"/>
+<circle cx="162.04" cy="66.05" r="3.5" fill="#a74324"><title>B-f25fb47-partial mixed-medium · Input length (UTF-16) 314 · CPU µs / update 165.0625</title></circle>
+<circle cx="258.00" cy="25.00" r="3.5" fill="#a74324"><title>B-f25fb47-partial mixed-long · Input length (UTF-16) 1274 · CPU µs / update 399.4140625</title></circle>
+<text x="63" y="215" fill="#217352">C-f25fb47-stream · slope 0.09 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="63.00,130.00 162.04,111.37 258.00,117.77"/>
+<circle cx="63.00" cy="130.00" r="3.5" fill="#217352"><title>C-f25fb47-stream mixed-short · Input length (UTF-16) 74 · CPU µs / update 41.666666666666664</title></circle>
+<circle cx="162.04" cy="111.37" r="3.5" fill="#217352"><title>C-f25fb47-stream mixed-medium · Input length (UTF-16) 314 · CPU µs / update 62.229166666666664</title></circle>
+<circle cx="258.00" cy="117.77" r="3.5" fill="#217352"><title>C-f25fb47-stream mixed-long · Input length (UTF-16) 1274 · CPU µs / update 54.216145833333336</title></circle>
+</g>
+<g transform="translate(280,24)">
+<text x="63" y="14" class="label">CPU µs / stream</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Input length (UTF-16)</text>
+<text x="63.00" y="146" text-anchor="middle">74</text>
+<text x="160.50" y="146" text-anchor="middle">307</text>
+<text x="258.00" y="146" text-anchor="middle">1270</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">167</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">2060</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">25600</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 1.74 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,130.00 162.04,81.03 258.00,26.75"/>
+<circle cx="63.00" cy="130.00" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-short · Input length (UTF-16) 74 · CPU µs / stream 166.66666666666666</title></circle>
+<circle cx="162.04" cy="81.03" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-medium · Input length (UTF-16) 314 · CPU µs / stream 1743.1666666666667</title></circle>
+<circle cx="258.00" cy="26.75" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-long · Input length (UTF-16) 1274 · CPU µs / stream 23503.333333333332</title></circle>
+<text x="63" y="199" fill="#a74324">B-f25fb47-partial · slope 1.62 (n=2)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="162.04,72.36 258.00,25.00"/>
+<circle cx="162.04" cy="72.36" r="3.5" fill="#a74324"><title>B-f25fb47-partial mixed-medium · Input length (UTF-16) 314 · CPU µs / stream 2641</title></circle>
+<circle cx="258.00" cy="25.00" r="3.5" fill="#a74324"><title>B-f25fb47-partial mixed-long · Input length (UTF-16) 1274 · CPU µs / stream 25562.5</title></circle>
+<text x="63" y="215" fill="#217352">C-f25fb47-stream · slope 1.07 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="63.00,130.00 162.04,92.71 258.00,66.66"/>
+<circle cx="63.00" cy="130.00" r="3.5" fill="#217352"><title>C-f25fb47-stream mixed-short · Input length (UTF-16) 74 · CPU µs / stream 166.66666666666666</title></circle>
+<circle cx="162.04" cy="92.71" r="3.5" fill="#217352"><title>C-f25fb47-stream mixed-medium · Input length (UTF-16) 314 · CPU µs / stream 995.6666666666666</title></circle>
+<circle cx="258.00" cy="66.66" r="3.5" fill="#217352"><title>C-f25fb47-stream mixed-long · Input length (UTF-16) 1274 · CPU µs / stream 3469.8333333333335</title></circle>
+</g>
+<g transform="translate(560,24)">
+<text x="63" y="14" class="label">CPU µs / update</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Final output nodes</text>
+<text x="63.00" y="146" text-anchor="middle">62</text>
+<text x="160.50" y="146" text-anchor="middle">251</text>
+<text x="258.00" y="146" text-anchor="middle">1020</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">41.7</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">129</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">399</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 0.78 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,130.00 159.53,85.35 256.06,28.90"/>
+<circle cx="63.00" cy="130.00" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-short · Final output nodes 62 · CPU µs / update 41.666666666666664</title></circle>
+<circle cx="159.53" cy="85.35" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-medium · Final output nodes 248 · CPU µs / update 108.94791666666667</title></circle>
+<circle cx="256.06" cy="28.90" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-long · Final output nodes 992 · CPU µs / update 367.2395833333333</title></circle>
+<text x="63" y="199" fill="#a74324">B-f25fb47-partial · slope 0.64 (n=2)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="159.53,66.05 256.06,25.00"/>
+<circle cx="159.53" cy="66.05" r="3.5" fill="#a74324"><title>B-f25fb47-partial mixed-medium · Final output nodes 248 · CPU µs / update 165.0625</title></circle>
+<circle cx="256.06" cy="25.00" r="3.5" fill="#a74324"><title>B-f25fb47-partial mixed-long · Final output nodes 992 · CPU µs / update 399.4140625</title></circle>
+<text x="63" y="215" fill="#217352">C-f25fb47-stream · slope 0.09 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="64.11,130.00 161.20,111.37 258.00,117.77"/>
+<circle cx="64.11" cy="130.00" r="3.5" fill="#217352"><title>C-f25fb47-stream mixed-short · Final output nodes 63 · CPU µs / update 41.666666666666664</title></circle>
+<circle cx="161.20" cy="111.37" r="3.5" fill="#217352"><title>C-f25fb47-stream mixed-medium · Final output nodes 254 · CPU µs / update 62.229166666666664</title></circle>
+<circle cx="258.00" cy="117.77" r="3.5" fill="#217352"><title>C-f25fb47-stream mixed-long · Final output nodes 1020 · CPU µs / update 54.216145833333336</title></circle>
+</g>
+<g transform="translate(840,24)">
+<text x="63" y="14" class="label">CPU µs / stream</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Final output nodes</text>
+<text x="63.00" y="146" text-anchor="middle">62</text>
+<text x="160.50" y="146" text-anchor="middle">251</text>
+<text x="258.00" y="146" text-anchor="middle">1020</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">167</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">2060</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">25600</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 1.78 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,130.00 159.53,81.03 256.06,26.75"/>
+<circle cx="63.00" cy="130.00" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-short · Final output nodes 62 · CPU µs / stream 166.66666666666666</title></circle>
+<circle cx="159.53" cy="81.03" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-medium · Final output nodes 248 · CPU µs / stream 1743.1666666666667</title></circle>
+<circle cx="256.06" cy="26.75" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-long · Final output nodes 992 · CPU µs / stream 23503.333333333332</title></circle>
+<text x="63" y="199" fill="#a74324">B-f25fb47-partial · slope 1.64 (n=2)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="159.53,72.36 256.06,25.00"/>
+<circle cx="159.53" cy="72.36" r="3.5" fill="#a74324"><title>B-f25fb47-partial mixed-medium · Final output nodes 248 · CPU µs / stream 2641</title></circle>
+<circle cx="256.06" cy="25.00" r="3.5" fill="#a74324"><title>B-f25fb47-partial mixed-long · Final output nodes 992 · CPU µs / stream 25562.5</title></circle>
+<text x="63" y="215" fill="#217352">C-f25fb47-stream · slope 1.09 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="64.11,130.00 161.20,92.71 258.00,66.66"/>
+<circle cx="64.11" cy="130.00" r="3.5" fill="#217352"><title>C-f25fb47-stream mixed-short · Final output nodes 63 · CPU µs / stream 166.66666666666666</title></circle>
+<circle cx="161.20" cy="92.71" r="3.5" fill="#217352"><title>C-f25fb47-stream mixed-medium · Final output nodes 254 · CPU µs / stream 995.6666666666666</title></circle>
+<circle cx="258.00" cy="66.66" r="3.5" fill="#217352"><title>C-f25fb47-stream mixed-long · Final output nodes 1020 · CPU µs / stream 3469.8333333333335</title></circle>
+</g>
+</g>
+<g transform="translate(15,913)">
+<text class="group" x="20">denominator / token</text>
+<g transform="translate(0,24)">
+<text x="63" y="14" class="label">CPU µs / update</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Input length (UTF-16)</text>
+<text x="63.00" y="146" text-anchor="middle">84</text>
+<text x="160.50" y="146" text-anchor="middle">328</text>
+<text x="258.00" y="146" text-anchor="middle">1280</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">24.6</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">95.1</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">367</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 0.33 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,103.62 159.53,101.87 258.00,69.15"/>
+<circle cx="63.00" cy="103.62" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-short · Input length (UTF-16) 84 · CPU µs / update 48.521929824561404</title></circle>
+<circle cx="159.53" cy="101.87" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-medium · Input length (UTF-16) 324 · CPU µs / update 50.756410256410255</title></circle>
+<circle cx="258.00" cy="69.15" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-long · Input length (UTF-16) 1284 · CPU µs / update 117.86513545347468</title></circle>
+<text x="63" y="199" fill="#a74324">B-f25fb47-partial · slope 0.70 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,99.08 159.53,75.26 258.00,25.00"/>
+<circle cx="63.00" cy="99.08" r="3.5" fill="#a74324"><title>B-f25fb47-partial denominator-short · Input length (UTF-16) 84 · CPU µs / update 54.53947368421053</title></circle>
+<circle cx="159.53" cy="75.26" r="3.5" fill="#a74324"><title>B-f25fb47-partial denominator-medium · Input length (UTF-16) 324 · CPU µs / update 100.7109557109557</title></circle>
+<circle cx="258.00" cy="25.00" r="3.5" fill="#a74324"><title>B-f25fb47-partial denominator-long · Input length (UTF-16) 1284 · CPU µs / update 367.36572438162545</title></circle>
+<text x="63" y="215" fill="#217352">C-f25fb47-stream · slope -0.01 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="63.00,108.59 159.53,130.00 258.00,109.50"/>
+<circle cx="63.00" cy="108.59" r="3.5" fill="#217352"><title>C-f25fb47-stream denominator-short · Input length (UTF-16) 84 · CPU µs / update 42.69736842105263</title></circle>
+<circle cx="159.53" cy="130.00" r="3.5" fill="#217352"><title>C-f25fb47-stream denominator-medium · Input length (UTF-16) 324 · CPU µs / update 24.6002331002331</title></circle>
+<circle cx="258.00" cy="109.50" r="3.5" fill="#217352"><title>C-f25fb47-stream denominator-long · Input length (UTF-16) 1284 · CPU µs / update 41.70259128386337</title></circle>
+</g>
+<g transform="translate(280,24)">
+<text x="63" y="14" class="label">CPU µs / stream</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Input length (UTF-16)</text>
+<text x="63.00" y="146" text-anchor="middle">84</text>
+<text x="160.50" y="146" text-anchor="middle">328</text>
+<text x="258.00" y="146" text-anchor="middle">1280</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">1620</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">18400</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">208000</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 1.32 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,127.23 159.53,97.59 258.00,49.60"/>
+<circle cx="63.00" cy="127.23" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-short · Input length (UTF-16) 84 · CPU µs / stream 1843.8333333333333</title></circle>
+<circle cx="159.53" cy="97.59" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-medium · Input length (UTF-16) 324 · CPU µs / stream 7258.166666666667</title></circle>
+<circle cx="258.00" cy="49.60" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-long · Input length (UTF-16) 1284 · CPU µs / stream 66711.66666666667</title></circle>
+<text x="63" y="199" fill="#a74324">B-f25fb47-partial · slope 1.69 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,124.70 159.53,82.76 258.00,25.00"/>
+<circle cx="63.00" cy="124.70" r="3.5" fill="#a74324"><title>B-f25fb47-partial denominator-short · Input length (UTF-16) 84 · CPU µs / stream 2072.5</title></circle>
+<circle cx="159.53" cy="82.76" r="3.5" fill="#a74324"><title>B-f25fb47-partial denominator-medium · Input length (UTF-16) 324 · CPU µs / stream 14401.666666666666</title></circle>
+<circle cx="258.00" cy="25.00" r="3.5" fill="#a74324"><title>B-f25fb47-partial denominator-long · Input length (UTF-16) 1284 · CPU µs / stream 207929</title></circle>
+<text x="63" y="215" fill="#217352">C-f25fb47-stream · slope 0.98 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="63.00,130.00 159.53,113.26 258.00,72.07"/>
+<circle cx="63.00" cy="130.00" r="3.5" fill="#217352"><title>C-f25fb47-stream denominator-short · Input length (UTF-16) 84 · CPU µs / stream 1622.5</title></circle>
+<circle cx="159.53" cy="113.26" r="3.5" fill="#217352"><title>C-f25fb47-stream denominator-medium · Input length (UTF-16) 324 · CPU µs / stream 3517.8333333333335</title></circle>
+<circle cx="258.00" cy="72.07" r="3.5" fill="#217352"><title>C-f25fb47-stream denominator-long · Input length (UTF-16) 1284 · CPU µs / stream 23603.666666666668</title></circle>
+</g>
+<g transform="translate(560,24)">
+<text x="63" y="14" class="label">CPU µs / update</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Final output nodes</text>
+<text x="63.00" y="146" text-anchor="middle">66</text>
+<text x="160.50" y="146" text-anchor="middle">260</text>
+<text x="258.00" y="146" text-anchor="middle">1020</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">24.6</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">95.1</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">367</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 0.33 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,103.62 158.29,101.87 256.03,69.15"/>
+<circle cx="63.00" cy="103.62" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-short · Final output nodes 66 · CPU µs / update 48.521929824561404</title></circle>
+<circle cx="158.29" cy="101.87" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-medium · Final output nodes 252 · CPU µs / update 50.756410256410255</title></circle>
+<circle cx="256.03" cy="69.15" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-long · Final output nodes 996 · CPU µs / update 117.86513545347468</title></circle>
+<text x="63" y="199" fill="#a74324">B-f25fb47-partial · slope 0.70 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,99.08 158.29,75.26 256.03,25.00"/>
+<circle cx="63.00" cy="99.08" r="3.5" fill="#a74324"><title>B-f25fb47-partial denominator-short · Final output nodes 66 · CPU µs / update 54.53947368421053</title></circle>
+<circle cx="158.29" cy="75.26" r="3.5" fill="#a74324"><title>B-f25fb47-partial denominator-medium · Final output nodes 252 · CPU µs / update 100.7109557109557</title></circle>
+<circle cx="256.03" cy="25.00" r="3.5" fill="#a74324"><title>B-f25fb47-partial denominator-long · Final output nodes 996 · CPU µs / update 367.36572438162545</title></circle>
+<text x="63" y="215" fill="#217352">C-f25fb47-stream · slope -0.01 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="64.07,108.59 159.96,130.00 258.00,109.50"/>
+<circle cx="64.07" cy="108.59" r="3.5" fill="#217352"><title>C-f25fb47-stream denominator-short · Final output nodes 67 · CPU µs / update 42.69736842105263</title></circle>
+<circle cx="159.96" cy="130.00" r="3.5" fill="#217352"><title>C-f25fb47-stream denominator-medium · Final output nodes 258 · CPU µs / update 24.6002331002331</title></circle>
+<circle cx="258.00" cy="109.50" r="3.5" fill="#217352"><title>C-f25fb47-stream denominator-long · Final output nodes 1024 · CPU µs / update 41.70259128386337</title></circle>
+</g>
+<g transform="translate(840,24)">
+<text x="63" y="14" class="label">CPU µs / stream</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Final output nodes</text>
+<text x="63.00" y="146" text-anchor="middle">66</text>
+<text x="160.50" y="146" text-anchor="middle">260</text>
+<text x="258.00" y="146" text-anchor="middle">1020</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">1620</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">18400</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">208000</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 1.32 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,127.23 158.29,97.59 256.03,49.60"/>
+<circle cx="63.00" cy="127.23" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-short · Final output nodes 66 · CPU µs / stream 1843.8333333333333</title></circle>
+<circle cx="158.29" cy="97.59" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-medium · Final output nodes 252 · CPU µs / stream 7258.166666666667</title></circle>
+<circle cx="256.03" cy="49.60" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-long · Final output nodes 996 · CPU µs / stream 66711.66666666667</title></circle>
+<text x="63" y="199" fill="#a74324">B-f25fb47-partial · slope 1.70 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,124.70 158.29,82.76 256.03,25.00"/>
+<circle cx="63.00" cy="124.70" r="3.5" fill="#a74324"><title>B-f25fb47-partial denominator-short · Final output nodes 66 · CPU µs / stream 2072.5</title></circle>
+<circle cx="158.29" cy="82.76" r="3.5" fill="#a74324"><title>B-f25fb47-partial denominator-medium · Final output nodes 252 · CPU µs / stream 14401.666666666666</title></circle>
+<circle cx="256.03" cy="25.00" r="3.5" fill="#a74324"><title>B-f25fb47-partial denominator-long · Final output nodes 996 · CPU µs / stream 207929</title></circle>
+<text x="63" y="215" fill="#217352">C-f25fb47-stream · slope 0.98 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="64.07,130.00 159.96,113.26 258.00,72.07"/>
+<circle cx="64.07" cy="130.00" r="3.5" fill="#217352"><title>C-f25fb47-stream denominator-short · Final output nodes 67 · CPU µs / stream 1622.5</title></circle>
+<circle cx="159.96" cy="113.26" r="3.5" fill="#217352"><title>C-f25fb47-stream denominator-medium · Final output nodes 258 · CPU µs / stream 3517.8333333333335</title></circle>
+<circle cx="258.00" cy="72.07" r="3.5" fill="#217352"><title>C-f25fb47-stream denominator-long · Final output nodes 1024 · CPU µs / stream 23603.666666666668</title></circle>
+</g>
+</g>
+<g transform="translate(15,1188)">
+<text class="group" x="20">denominator / 1char</text>
+<g transform="translate(0,24)">
+<text x="63" y="14" class="label">CPU µs / update</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Input length (UTF-16)</text>
+<text x="63.00" y="146" text-anchor="middle">84</text>
+<text x="160.50" y="146" text-anchor="middle">328</text>
+<text x="258.00" y="146" text-anchor="middle">1280</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">21</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">89.5</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">381</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 0.23 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,91.93 159.53,94.98 258.00,68.84"/>
+<circle cx="63.00" cy="91.93" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-short · Input length (UTF-16) 84 · CPU µs / update 60.101190476190474</title></circle>
+<circle cx="159.53" cy="94.98" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-medium · Input length (UTF-16) 324 · CPU µs / update 55.26646090534979</title></circle>
+<circle cx="258.00" cy="68.84" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-long · Input length (UTF-16) 1284 · CPU µs / update 113.62993250259606</title></circle>
+<text x="63" y="199" fill="#a74324">B-f25fb47-partial · slope 0.75 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,98.96 159.53,73.49 258.00,25.00"/>
+<circle cx="63.00" cy="98.96" r="3.5" fill="#a74324"><title>B-f25fb47-partial denominator-short · Input length (UTF-16) 84 · CPU µs / update 49.517857142857146</title></circle>
+<circle cx="159.53" cy="73.49" r="3.5" fill="#a74324"><title>B-f25fb47-partial denominator-medium · Input length (UTF-16) 324 · CPU µs / update 99.94650205761317</title></circle>
+<circle cx="258.00" cy="25.00" r="3.5" fill="#a74324"><title>B-f25fb47-partial denominator-long · Input length (UTF-16) 1284 · CPU µs / update 380.6580996884735</title></circle>
+<text x="63" y="215" fill="#217352">C-f25fb47-stream · slope 0.24 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="63.00,122.27 159.53,130.00 258.00,98.57"/>
+<circle cx="63.00" cy="122.27" r="3.5" fill="#217352"><title>C-f25fb47-stream denominator-short · Input length (UTF-16) 84 · CPU µs / update 26.03769841269841</title></circle>
+<circle cx="159.53" cy="130.00" r="3.5" fill="#217352"><title>C-f25fb47-stream denominator-medium · Input length (UTF-16) 324 · CPU µs / update 21.037037037037038</title></circle>
+<circle cx="258.00" cy="98.57" r="3.5" fill="#217352"><title>C-f25fb47-stream denominator-long · Input length (UTF-16) 1284 · CPU µs / update 50.04530114226376</title></circle>
+</g>
+<g transform="translate(280,24)">
+<text x="63" y="14" class="label">CPU µs / stream</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Input length (UTF-16)</text>
+<text x="63.00" y="146" text-anchor="middle">84</text>
+<text x="160.50" y="146" text-anchor="middle">328</text>
+<text x="258.00" y="146" text-anchor="middle">1280</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">2190</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">32700</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">489000</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 1.23 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,113.76 159.53,89.19 258.00,48.47"/>
+<circle cx="63.00" cy="113.76" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-short · Input length (UTF-16) 84 · CPU µs / stream 5048.5</title></circle>
+<circle cx="159.53" cy="89.19" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-medium · Input length (UTF-16) 324 · CPU µs / stream 17906.333333333332</title></circle>
+<circle cx="258.00" cy="48.47" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-long · Input length (UTF-16) 1284 · CPU µs / stream 145900.83333333334</title></circle>
+<text x="63" y="199" fill="#a74324">B-f25fb47-partial · slope 1.75 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,117.52 159.53,77.69 258.00,25.00"/>
+<circle cx="63.00" cy="117.52" r="3.5" fill="#a74324"><title>B-f25fb47-partial denominator-short · Input length (UTF-16) 84 · CPU µs / stream 4159.5</title></circle>
+<circle cx="159.53" cy="77.69" r="3.5" fill="#a74324"><title>B-f25fb47-partial denominator-medium · Input length (UTF-16) 324 · CPU µs / stream 32382.666666666668</title></circle>
+<circle cx="258.00" cy="25.00" r="3.5" fill="#a74324"><title>B-f25fb47-partial denominator-long · Input length (UTF-16) 1284 · CPU µs / stream 488765</title></circle>
+<text x="63" y="215" fill="#217352">C-f25fb47-stream · slope 1.24 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="63.00,130.00 159.53,107.94 258.00,64.38"/>
+<circle cx="63.00" cy="130.00" r="3.5" fill="#217352"><title>C-f25fb47-stream denominator-short · Input length (UTF-16) 84 · CPU µs / stream 2187.1666666666665</title></circle>
+<circle cx="159.53" cy="107.94" r="3.5" fill="#217352"><title>C-f25fb47-stream denominator-medium · Input length (UTF-16) 324 · CPU µs / stream 6816</title></circle>
+<circle cx="258.00" cy="64.38" r="3.5" fill="#217352"><title>C-f25fb47-stream denominator-long · Input length (UTF-16) 1284 · CPU µs / stream 64258.166666666664</title></circle>
+</g>
+<g transform="translate(560,24)">
+<text x="63" y="14" class="label">CPU µs / update</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Final output nodes</text>
+<text x="63.00" y="146" text-anchor="middle">66</text>
+<text x="160.50" y="146" text-anchor="middle">260</text>
+<text x="258.00" y="146" text-anchor="middle">1020</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">21</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">89.5</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">381</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 0.24 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,91.93 158.29,94.98 256.03,68.84"/>
+<circle cx="63.00" cy="91.93" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-short · Final output nodes 66 · CPU µs / update 60.101190476190474</title></circle>
+<circle cx="158.29" cy="94.98" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-medium · Final output nodes 252 · CPU µs / update 55.26646090534979</title></circle>
+<circle cx="256.03" cy="68.84" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-long · Final output nodes 996 · CPU µs / update 113.62993250259606</title></circle>
+<text x="63" y="199" fill="#a74324">B-f25fb47-partial · slope 0.75 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,98.96 158.29,73.49 256.03,25.00"/>
+<circle cx="63.00" cy="98.96" r="3.5" fill="#a74324"><title>B-f25fb47-partial denominator-short · Final output nodes 66 · CPU µs / update 49.517857142857146</title></circle>
+<circle cx="158.29" cy="73.49" r="3.5" fill="#a74324"><title>B-f25fb47-partial denominator-medium · Final output nodes 252 · CPU µs / update 99.94650205761317</title></circle>
+<circle cx="256.03" cy="25.00" r="3.5" fill="#a74324"><title>B-f25fb47-partial denominator-long · Final output nodes 996 · CPU µs / update 380.6580996884735</title></circle>
+<text x="63" y="215" fill="#217352">C-f25fb47-stream · slope 0.24 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="64.07,122.27 159.96,130.00 258.00,98.57"/>
+<circle cx="64.07" cy="122.27" r="3.5" fill="#217352"><title>C-f25fb47-stream denominator-short · Final output nodes 67 · CPU µs / update 26.03769841269841</title></circle>
+<circle cx="159.96" cy="130.00" r="3.5" fill="#217352"><title>C-f25fb47-stream denominator-medium · Final output nodes 258 · CPU µs / update 21.037037037037038</title></circle>
+<circle cx="258.00" cy="98.57" r="3.5" fill="#217352"><title>C-f25fb47-stream denominator-long · Final output nodes 1024 · CPU µs / update 50.04530114226376</title></circle>
+</g>
+<g transform="translate(840,24)">
+<text x="63" y="14" class="label">CPU µs / stream</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Final output nodes</text>
+<text x="63.00" y="146" text-anchor="middle">66</text>
+<text x="160.50" y="146" text-anchor="middle">260</text>
+<text x="258.00" y="146" text-anchor="middle">1020</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">2190</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">32700</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">489000</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 1.24 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,113.76 158.29,89.19 256.03,48.47"/>
+<circle cx="63.00" cy="113.76" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-short · Final output nodes 66 · CPU µs / stream 5048.5</title></circle>
+<circle cx="158.29" cy="89.19" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-medium · Final output nodes 252 · CPU µs / stream 17906.333333333332</title></circle>
+<circle cx="256.03" cy="48.47" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-long · Final output nodes 996 · CPU µs / stream 145900.83333333334</title></circle>
+<text x="63" y="199" fill="#a74324">B-f25fb47-partial · slope 1.76 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,117.52 158.29,77.69 256.03,25.00"/>
+<circle cx="63.00" cy="117.52" r="3.5" fill="#a74324"><title>B-f25fb47-partial denominator-short · Final output nodes 66 · CPU µs / stream 4159.5</title></circle>
+<circle cx="158.29" cy="77.69" r="3.5" fill="#a74324"><title>B-f25fb47-partial denominator-medium · Final output nodes 252 · CPU µs / stream 32382.666666666668</title></circle>
+<circle cx="256.03" cy="25.00" r="3.5" fill="#a74324"><title>B-f25fb47-partial denominator-long · Final output nodes 996 · CPU µs / stream 488765</title></circle>
+<text x="63" y="215" fill="#217352">C-f25fb47-stream · slope 1.24 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="64.07,130.00 159.96,107.94 258.00,64.38"/>
+<circle cx="64.07" cy="130.00" r="3.5" fill="#217352"><title>C-f25fb47-stream denominator-short · Final output nodes 67 · CPU µs / stream 2187.1666666666665</title></circle>
+<circle cx="159.96" cy="107.94" r="3.5" fill="#217352"><title>C-f25fb47-stream denominator-medium · Final output nodes 258 · CPU µs / stream 6816</title></circle>
+<circle cx="258.00" cy="64.38" r="3.5" fill="#217352"><title>C-f25fb47-stream denominator-long · Final output nodes 1024 · CPU µs / stream 64258.166666666664</title></circle>
+</g>
+</g>
+<g transform="translate(15,1463)">
+<text class="group" x="20">denominator / term</text>
+<g transform="translate(0,24)">
+<text x="63" y="14" class="label">CPU µs / update</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Input length (UTF-16)</text>
+<text x="63.00" y="146" text-anchor="middle">84</text>
+<text x="160.50" y="146" text-anchor="middle">328</text>
+<text x="258.00" y="146" text-anchor="middle">1280</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">53.9</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">162</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">490</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 0.18 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,102.69 159.53,112.10 258.00,79.84"/>
+<circle cx="63.00" cy="102.69" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-short · Input length (UTF-16) 84 · CPU µs / update 95.7</title></circle>
+<circle cx="159.53" cy="112.10" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-medium · Input length (UTF-16) 324 · CPU µs / update 78.53921568627452</title></circle>
+<circle cx="258.00" cy="79.84" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-long · Input length (UTF-16) 1284 · CPU µs / update 154.66666666666669</title></circle>
+<text x="63" y="199" fill="#a74324">B-f25fb47-partial · slope 0.58 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,100.63 159.53,82.52 258.00,25.00"/>
+<circle cx="63.00" cy="100.63" r="3.5" fill="#a74324"><title>B-f25fb47-partial denominator-short · Input length (UTF-16) 84 · CPU µs / update 99.93333333333334</title></circle>
+<circle cx="159.53" cy="82.52" r="3.5" fill="#a74324"><title>B-f25fb47-partial denominator-medium · Input length (UTF-16) 324 · CPU µs / update 146.2058823529412</title></circle>
+<circle cx="258.00" cy="25.00" r="3.5" fill="#a74324"><title>B-f25fb47-partial denominator-long · Input length (UTF-16) 1284 · CPU µs / update 489.5564102564103</title></circle>
+<text x="63" y="215" fill="#217352">C-f25fb47-stream · slope -0.04 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="63.00,119.88 159.53,130.00 258.00,125.19"/>
+<circle cx="63.00" cy="119.88" r="3.5" fill="#217352"><title>C-f25fb47-stream denominator-short · Input length (UTF-16) 84 · CPU µs / update 66.7</title></circle>
+<circle cx="159.53" cy="130.00" r="3.5" fill="#217352"><title>C-f25fb47-stream denominator-medium · Input length (UTF-16) 324 · CPU µs / update 53.92156862745098</title></circle>
+<circle cx="258.00" cy="125.19" r="3.5" fill="#217352"><title>C-f25fb47-stream denominator-long · Input length (UTF-16) 1284 · CPU µs / update 59.656410256410254</title></circle>
+</g>
+<g transform="translate(280,24)">
+<text x="63" y="14" class="label">CPU µs / stream</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Input length (UTF-16)</text>
+<text x="63.00" y="146" text-anchor="middle">84</text>
+<text x="160.50" y="146" text-anchor="middle">328</text>
+<text x="258.00" y="146" text-anchor="middle">1280</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">334</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">3260</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">31800</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 1.12 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,121.68 159.53,98.05 258.00,51.54"/>
+<circle cx="63.00" cy="121.68" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-short · Input length (UTF-16) 84 · CPU µs / stream 478.5</title></circle>
+<circle cx="159.53" cy="98.05" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-medium · Input length (UTF-16) 324 · CPU µs / stream 1335.1666666666667</title></circle>
+<circle cx="258.00" cy="51.54" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-long · Input length (UTF-16) 1284 · CPU µs / stream 10053.333333333334</title></circle>
+<text x="63" y="199" fill="#a74324">B-f25fb47-partial · slope 1.52 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,120.69 159.53,83.73 258.00,25.00"/>
+<circle cx="63.00" cy="120.69" r="3.5" fill="#a74324"><title>B-f25fb47-partial denominator-short · Input length (UTF-16) 84 · CPU µs / stream 499.6666666666667</title></circle>
+<circle cx="159.53" cy="83.73" r="3.5" fill="#a74324"><title>B-f25fb47-partial denominator-medium · Input length (UTF-16) 324 · CPU µs / stream 2485.5</title></circle>
+<circle cx="258.00" cy="25.00" r="3.5" fill="#a74324"><title>B-f25fb47-partial denominator-long · Input length (UTF-16) 1284 · CPU µs / stream 31821.166666666668</title></circle>
+<text x="63" y="215" fill="#217352">C-f25fb47-stream · slope 0.90 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="63.00,130.00 159.53,106.71 258.00,73.49"/>
+<circle cx="63.00" cy="130.00" r="3.5" fill="#217352"><title>C-f25fb47-stream denominator-short · Input length (UTF-16) 84 · CPU µs / stream 333.5</title></circle>
+<circle cx="159.53" cy="106.71" r="3.5" fill="#217352"><title>C-f25fb47-stream denominator-medium · Input length (UTF-16) 324 · CPU µs / stream 916.6666666666666</title></circle>
+<circle cx="258.00" cy="73.49" r="3.5" fill="#217352"><title>C-f25fb47-stream denominator-long · Input length (UTF-16) 1284 · CPU µs / stream 3877.6666666666665</title></circle>
+</g>
+<g transform="translate(560,24)">
+<text x="63" y="14" class="label">CPU µs / update</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Final output nodes</text>
+<text x="63.00" y="146" text-anchor="middle">66</text>
+<text x="160.50" y="146" text-anchor="middle">260</text>
+<text x="258.00" y="146" text-anchor="middle">1020</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">53.9</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">162</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">490</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 0.18 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,102.69 158.29,112.10 256.03,79.84"/>
+<circle cx="63.00" cy="102.69" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-short · Final output nodes 66 · CPU µs / update 95.7</title></circle>
+<circle cx="158.29" cy="112.10" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-medium · Final output nodes 252 · CPU µs / update 78.53921568627452</title></circle>
+<circle cx="256.03" cy="79.84" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-long · Final output nodes 996 · CPU µs / update 154.66666666666669</title></circle>
+<text x="63" y="199" fill="#a74324">B-f25fb47-partial · slope 0.59 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,100.63 158.29,82.52 256.03,25.00"/>
+<circle cx="63.00" cy="100.63" r="3.5" fill="#a74324"><title>B-f25fb47-partial denominator-short · Final output nodes 66 · CPU µs / update 99.93333333333334</title></circle>
+<circle cx="158.29" cy="82.52" r="3.5" fill="#a74324"><title>B-f25fb47-partial denominator-medium · Final output nodes 252 · CPU µs / update 146.2058823529412</title></circle>
+<circle cx="256.03" cy="25.00" r="3.5" fill="#a74324"><title>B-f25fb47-partial denominator-long · Final output nodes 996 · CPU µs / update 489.5564102564103</title></circle>
+<text x="63" y="215" fill="#217352">C-f25fb47-stream · slope -0.04 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="64.07,119.88 159.96,130.00 258.00,125.19"/>
+<circle cx="64.07" cy="119.88" r="3.5" fill="#217352"><title>C-f25fb47-stream denominator-short · Final output nodes 67 · CPU µs / update 66.7</title></circle>
+<circle cx="159.96" cy="130.00" r="3.5" fill="#217352"><title>C-f25fb47-stream denominator-medium · Final output nodes 258 · CPU µs / update 53.92156862745098</title></circle>
+<circle cx="258.00" cy="125.19" r="3.5" fill="#217352"><title>C-f25fb47-stream denominator-long · Final output nodes 1024 · CPU µs / update 59.656410256410254</title></circle>
+</g>
+<g transform="translate(840,24)">
+<text x="63" y="14" class="label">CPU µs / stream</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Final output nodes</text>
+<text x="63.00" y="146" text-anchor="middle">66</text>
+<text x="160.50" y="146" text-anchor="middle">260</text>
+<text x="258.00" y="146" text-anchor="middle">1020</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">334</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">3260</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">31800</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 1.12 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,121.68 158.29,98.05 256.03,51.54"/>
+<circle cx="63.00" cy="121.68" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-short · Final output nodes 66 · CPU µs / stream 478.5</title></circle>
+<circle cx="158.29" cy="98.05" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-medium · Final output nodes 252 · CPU µs / stream 1335.1666666666667</title></circle>
+<circle cx="256.03" cy="51.54" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-long · Final output nodes 996 · CPU µs / stream 10053.333333333334</title></circle>
+<text x="63" y="199" fill="#a74324">B-f25fb47-partial · slope 1.53 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,120.69 158.29,83.73 256.03,25.00"/>
+<circle cx="63.00" cy="120.69" r="3.5" fill="#a74324"><title>B-f25fb47-partial denominator-short · Final output nodes 66 · CPU µs / stream 499.6666666666667</title></circle>
+<circle cx="158.29" cy="83.73" r="3.5" fill="#a74324"><title>B-f25fb47-partial denominator-medium · Final output nodes 252 · CPU µs / stream 2485.5</title></circle>
+<circle cx="256.03" cy="25.00" r="3.5" fill="#a74324"><title>B-f25fb47-partial denominator-long · Final output nodes 996 · CPU µs / stream 31821.166666666668</title></circle>
+<text x="63" y="215" fill="#217352">C-f25fb47-stream · slope 0.90 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="64.07,130.00 159.96,106.71 258.00,73.49"/>
+<circle cx="64.07" cy="130.00" r="3.5" fill="#217352"><title>C-f25fb47-stream denominator-short · Final output nodes 67 · CPU µs / stream 333.5</title></circle>
+<circle cx="159.96" cy="106.71" r="3.5" fill="#217352"><title>C-f25fb47-stream denominator-medium · Final output nodes 258 · CPU µs / stream 916.6666666666666</title></circle>
+<circle cx="258.00" cy="73.49" r="3.5" fill="#217352"><title>C-f25fb47-stream denominator-long · Final output nodes 1024 · CPU µs / stream 3877.6666666666665</title></circle>
+</g>
+</g>
+<g transform="translate(15,1738)">
+<text class="group" x="20">macro / token</text>
+<g transform="translate(0,24)">
+<text x="63" y="14" class="label">CPU µs / update</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Input length (UTF-16)</text>
+<text x="63.00" y="146" text-anchor="middle">45</text>
+<text x="160.50" y="146" text-anchor="middle">79.7</text>
+<text x="258.00" y="146" text-anchor="middle">141</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">57.6</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">130</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">294</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 0.60 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,104.22 186.95,126.45 258.00,50.51"/>
+<circle cx="63.00" cy="104.22" r="3.5" fill="#175592"><title>A-831fff0-batch macro-short · Input length (UTF-16) 45 · CPU µs / update 85.98333333333333</title></circle>
+<circle cx="186.95" cy="126.45" r="3.5" fill="#175592"><title>A-831fff0-batch macro-medium · Input length (UTF-16) 93 · CPU µs / update 60.8780487804878</title></circle>
+<circle cx="258.00" cy="50.51" r="3.5" fill="#175592"><title>A-831fff0-batch macro-long · Input length (UTF-16) 141 · CPU µs / update 198.01322751322752</title></circle>
+<text x="63" y="199" fill="#a74324">B-f25fb47-partial · slope 1.02 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,115.25 186.95,126.36 258.00,28.58"/>
+<circle cx="63.00" cy="115.25" r="3.5" fill="#a74324"><title>B-f25fb47-partial macro-short · Input length (UTF-16) 45 · CPU µs / update 72.44166666666666</title></circle>
+<circle cx="186.95" cy="126.36" r="3.5" fill="#a74324"><title>B-f25fb47-partial macro-medium · Input length (UTF-16) 93 · CPU µs / update 60.96341463414634</title></circle>
+<circle cx="258.00" cy="28.58" r="3.5" fill="#a74324"><title>B-f25fb47-partial macro-long · Input length (UTF-16) 141 · CPU µs / update 278.3809523809524</title></circle>
+<text x="63" y="215" fill="#217352">C-f25fb47-stream · slope 1.30 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="63.00,130.00 186.95,118.30 258.00,25.00"/>
+<circle cx="63.00" cy="130.00" r="3.5" fill="#217352"><title>C-f25fb47-stream macro-short · Input length (UTF-16) 45 · CPU µs / update 57.608333333333334</title></circle>
+<circle cx="186.95" cy="118.30" r="3.5" fill="#217352"><title>C-f25fb47-stream macro-medium · Input length (UTF-16) 93 · CPU µs / update 69.08943089430893</title></circle>
+<circle cx="258.00" cy="25.00" r="3.5" fill="#217352"><title>C-f25fb47-stream macro-long · Input length (UTF-16) 141 · CPU µs / update 294.29894179894177</title></circle>
+</g>
+<g transform="translate(280,24)">
+<text x="63" y="14" class="label">CPU µs / stream</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Input length (UTF-16)</text>
+<text x="63.00" y="146" text-anchor="middle">45</text>
+<text x="160.50" y="146" text-anchor="middle">79.7</text>
+<text x="258.00" y="146" text-anchor="middle">141</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">1150</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">4620</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">18500</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 1.60 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,114.86 186.95,100.78 258.00,39.98"/>
+<circle cx="63.00" cy="114.86" r="3.5" fill="#175592"><title>A-831fff0-batch macro-short · Input length (UTF-16) 45 · CPU µs / stream 1719.6666666666667</title></circle>
+<circle cx="186.95" cy="100.78" r="3.5" fill="#175592"><title>A-831fff0-batch macro-medium · Input length (UTF-16) 93 · CPU µs / stream 2496</title></circle>
+<circle cx="258.00" cy="39.98" r="3.5" fill="#175592"><title>A-831fff0-batch macro-long · Input length (UTF-16) 141 · CPU µs / stream 12474.833333333334</title></circle>
+<text x="63" y="199" fill="#a74324">B-f25fb47-partial · slope 2.02 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,121.34 186.95,100.73 258.00,27.10"/>
+<circle cx="63.00" cy="121.34" r="3.5" fill="#a74324"><title>B-f25fb47-partial macro-short · Input length (UTF-16) 45 · CPU µs / stream 1448.8333333333333</title></circle>
+<circle cx="186.95" cy="100.73" r="3.5" fill="#a74324"><title>B-f25fb47-partial macro-medium · Input length (UTF-16) 93 · CPU µs / stream 2499.5</title></circle>
+<circle cx="258.00" cy="27.10" r="3.5" fill="#a74324"><title>B-f25fb47-partial macro-long · Input length (UTF-16) 141 · CPU µs / stream 17538</title></circle>
+<text x="63" y="215" fill="#217352">C-f25fb47-stream · slope 2.30 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="63.00,130.00 186.95,96.00 258.00,25.00"/>
+<circle cx="63.00" cy="130.00" r="3.5" fill="#217352"><title>C-f25fb47-stream macro-short · Input length (UTF-16) 45 · CPU µs / stream 1152.1666666666667</title></circle>
+<circle cx="186.95" cy="96.00" r="3.5" fill="#217352"><title>C-f25fb47-stream macro-medium · Input length (UTF-16) 93 · CPU µs / stream 2832.6666666666665</title></circle>
+<circle cx="258.00" cy="25.00" r="3.5" fill="#217352"><title>C-f25fb47-stream macro-long · Input length (UTF-16) 141 · CPU µs / stream 18540.833333333332</title></circle>
+</g>
+<g transform="translate(560,24)">
+<text x="63" y="14" class="label">CPU µs / update</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Final output nodes</text>
+<text x="63.00" y="146" text-anchor="middle">55</text>
+<text x="160.50" y="146" text-anchor="middle">491</text>
+<text x="258.00" y="146" text-anchor="middle">4380</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">57.6</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">130</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">294</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 0.19 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,104.22 161.61,126.45 254.96,50.51"/>
+<circle cx="63.00" cy="104.22" r="3.5" fill="#175592"><title>A-831fff0-batch macro-short · Final output nodes 55 · CPU µs / update 85.98333333333333</title></circle>
+<circle cx="161.61" cy="126.45" r="3.5" fill="#175592"><title>A-831fff0-batch macro-medium · Final output nodes 503 · CPU µs / update 60.8780487804878</title></circle>
+<circle cx="254.96" cy="50.51" r="3.5" fill="#175592"><title>A-831fff0-batch macro-long · Final output nodes 4087 · CPU µs / update 198.01322751322752</title></circle>
+<text x="63" y="199" fill="#a74324">B-f25fb47-partial · slope 0.31 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,115.25 161.61,126.36 254.96,28.58"/>
+<circle cx="63.00" cy="115.25" r="3.5" fill="#a74324"><title>B-f25fb47-partial macro-short · Final output nodes 55 · CPU µs / update 72.44166666666666</title></circle>
+<circle cx="161.61" cy="126.36" r="3.5" fill="#a74324"><title>B-f25fb47-partial macro-medium · Final output nodes 503 · CPU µs / update 60.96341463414634</title></circle>
+<circle cx="254.96" cy="28.58" r="3.5" fill="#a74324"><title>B-f25fb47-partial macro-long · Final output nodes 4087 · CPU µs / update 278.3809523809524</title></circle>
+<text x="63" y="215" fill="#217352">C-f25fb47-stream · slope 0.37 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="65.37,130.00 164.53,118.30 258.00,25.00"/>
+<circle cx="65.37" cy="130.00" r="3.5" fill="#217352"><title>C-f25fb47-stream macro-short · Final output nodes 58 · CPU µs / update 57.608333333333334</title></circle>
+<circle cx="164.53" cy="118.30" r="3.5" fill="#217352"><title>C-f25fb47-stream macro-medium · Final output nodes 537 · CPU µs / update 69.08943089430893</title></circle>
+<circle cx="258.00" cy="25.00" r="3.5" fill="#217352"><title>C-f25fb47-stream macro-long · Final output nodes 4376 · CPU µs / update 294.29894179894177</title></circle>
+</g>
+<g transform="translate(840,24)">
+<text x="63" y="14" class="label">CPU µs / stream</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Final output nodes</text>
+<text x="63.00" y="146" text-anchor="middle">55</text>
+<text x="160.50" y="146" text-anchor="middle">491</text>
+<text x="258.00" y="146" text-anchor="middle">4380</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">1150</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">4620</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">18500</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 0.46 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,114.86 161.61,100.78 254.96,39.98"/>
+<circle cx="63.00" cy="114.86" r="3.5" fill="#175592"><title>A-831fff0-batch macro-short · Final output nodes 55 · CPU µs / stream 1719.6666666666667</title></circle>
+<circle cx="161.61" cy="100.78" r="3.5" fill="#175592"><title>A-831fff0-batch macro-medium · Final output nodes 503 · CPU µs / stream 2496</title></circle>
+<circle cx="254.96" cy="39.98" r="3.5" fill="#175592"><title>A-831fff0-batch macro-long · Final output nodes 4087 · CPU µs / stream 12474.833333333334</title></circle>
+<text x="63" y="199" fill="#a74324">B-f25fb47-partial · slope 0.58 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,121.34 161.61,100.73 254.96,27.10"/>
+<circle cx="63.00" cy="121.34" r="3.5" fill="#a74324"><title>B-f25fb47-partial macro-short · Final output nodes 55 · CPU µs / stream 1448.8333333333333</title></circle>
+<circle cx="161.61" cy="100.73" r="3.5" fill="#a74324"><title>B-f25fb47-partial macro-medium · Final output nodes 503 · CPU µs / stream 2499.5</title></circle>
+<circle cx="254.96" cy="27.10" r="3.5" fill="#a74324"><title>B-f25fb47-partial macro-long · Final output nodes 4087 · CPU µs / stream 17538</title></circle>
+<text x="63" y="215" fill="#217352">C-f25fb47-stream · slope 0.64 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="65.37,130.00 164.53,96.00 258.00,25.00"/>
+<circle cx="65.37" cy="130.00" r="3.5" fill="#217352"><title>C-f25fb47-stream macro-short · Final output nodes 58 · CPU µs / stream 1152.1666666666667</title></circle>
+<circle cx="164.53" cy="96.00" r="3.5" fill="#217352"><title>C-f25fb47-stream macro-medium · Final output nodes 537 · CPU µs / stream 2832.6666666666665</title></circle>
+<circle cx="258.00" cy="25.00" r="3.5" fill="#217352"><title>C-f25fb47-stream macro-long · Final output nodes 4376 · CPU µs / stream 18540.833333333332</title></circle>
+</g>
+</g>
+<g transform="translate(15,2013)">
+<text class="group" x="20">macro / 1char</text>
+<g transform="translate(0,24)">
+<text x="63" y="14" class="label">CPU µs / update</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Input length (UTF-16)</text>
+<text x="63.00" y="146" text-anchor="middle">45</text>
+<text x="160.50" y="146" text-anchor="middle">79.7</text>
+<text x="258.00" y="146" text-anchor="middle">141</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">39</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">114</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">334</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 1.17 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,128.11 186.95,114.70 258.00,57.31"/>
+<circle cx="63.00" cy="128.11" r="3.5" fill="#175592"><title>A-831fff0-batch macro-short · Input length (UTF-16) 45 · CPU µs / update 40.49629629629629</title></circle>
+<circle cx="186.95" cy="114.70" r="3.5" fill="#175592"><title>A-831fff0-batch macro-medium · Input length (UTF-16) 93 · CPU µs / update 53.27777777777777</title></circle>
+<circle cx="258.00" cy="57.31" r="3.5" fill="#175592"><title>A-831fff0-batch macro-long · Input length (UTF-16) 141 · CPU µs / update 172.41252955082743</title></circle>
+<text x="63" y="199" fill="#a74324">B-f25fb47-partial · slope 1.52 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,130.00 186.95,108.49 258.00,38.62"/>
+<circle cx="63.00" cy="130.00" r="3.5" fill="#a74324"><title>B-f25fb47-partial macro-short · Input length (UTF-16) 45 · CPU µs / update 38.95925925925926</title></circle>
+<circle cx="186.95" cy="108.49" r="3.5" fill="#a74324"><title>B-f25fb47-partial macro-medium · Input length (UTF-16) 93 · CPU µs / update 60.496415770609325</title></circle>
+<circle cx="258.00" cy="38.62" r="3.5" fill="#a74324"><title>B-f25fb47-partial macro-long · Input length (UTF-16) 141 · CPU µs / update 252.71040189125293</title></circle>
+<text x="63" y="215" fill="#217352">C-f25fb47-stream · slope 1.48 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="63.00,116.29 186.95,108.17 258.00,25.00"/>
+<circle cx="63.00" cy="116.29" r="3.5" fill="#217352"><title>C-f25fb47-stream macro-short · Input length (UTF-16) 45 · CPU µs / update 51.57037037037037</title></circle>
+<circle cx="186.95" cy="108.17" r="3.5" fill="#217352"><title>C-f25fb47-stream macro-medium · Input length (UTF-16) 93 · CPU µs / update 60.90143369175627</title></circle>
+<circle cx="258.00" cy="25.00" r="3.5" fill="#217352"><title>C-f25fb47-stream macro-long · Input length (UTF-16) 141 · CPU µs / update 333.93617021276594</title></circle>
+</g>
+<g transform="translate(280,24)">
+<text x="63" y="14" class="label">CPU µs / stream</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Input length (UTF-16)</text>
+<text x="63.00" y="146" text-anchor="middle">45</text>
+<text x="160.50" y="146" text-anchor="middle">79.7</text>
+<text x="258.00" y="146" text-anchor="middle">141</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">1750</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">9090</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">47100</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 2.17 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,128.77 186.95,96.85 258.00,46.09"/>
+<circle cx="63.00" cy="128.77" r="3.5" fill="#175592"><title>A-831fff0-batch macro-short · Input length (UTF-16) 45 · CPU µs / stream 1822.3333333333333</title></circle>
+<circle cx="186.95" cy="96.85" r="3.5" fill="#175592"><title>A-831fff0-batch macro-medium · Input length (UTF-16) 93 · CPU µs / stream 4954.833333333333</title></circle>
+<circle cx="258.00" cy="46.09" r="3.5" fill="#175592"><title>A-831fff0-batch macro-long · Input length (UTF-16) 141 · CPU µs / stream 24310.166666666668</title></circle>
+<text x="63" y="199" fill="#a74324">B-f25fb47-partial · slope 2.52 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,130.00 186.95,92.79 258.00,33.89"/>
+<circle cx="63.00" cy="130.00" r="3.5" fill="#a74324"><title>B-f25fb47-partial macro-short · Input length (UTF-16) 45 · CPU µs / stream 1753.1666666666667</title></circle>
+<circle cx="186.95" cy="92.79" r="3.5" fill="#a74324"><title>B-f25fb47-partial macro-medium · Input length (UTF-16) 93 · CPU µs / stream 5626.166666666667</title></circle>
+<circle cx="258.00" cy="33.89" r="3.5" fill="#a74324"><title>B-f25fb47-partial macro-long · Input length (UTF-16) 141 · CPU µs / stream 35632.166666666664</title></circle>
+<text x="63" y="215" fill="#217352">C-f25fb47-stream · slope 2.48 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="63.00,121.05 186.95,92.58 258.00,25.00"/>
+<circle cx="63.00" cy="121.05" r="3.5" fill="#217352"><title>C-f25fb47-stream macro-short · Input length (UTF-16) 45 · CPU µs / stream 2320.6666666666665</title></circle>
+<circle cx="186.95" cy="92.58" r="3.5" fill="#217352"><title>C-f25fb47-stream macro-medium · Input length (UTF-16) 93 · CPU µs / stream 5663.833333333333</title></circle>
+<circle cx="258.00" cy="25.00" r="3.5" fill="#217352"><title>C-f25fb47-stream macro-long · Input length (UTF-16) 141 · CPU µs / stream 47085</title></circle>
+</g>
+<g transform="translate(560,24)">
+<text x="63" y="14" class="label">CPU µs / update</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Final output nodes</text>
+<text x="63.00" y="146" text-anchor="middle">55</text>
+<text x="160.50" y="146" text-anchor="middle">491</text>
+<text x="258.00" y="146" text-anchor="middle">4380</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">39</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">114</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">334</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 0.33 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,128.11 161.61,114.70 254.96,57.31"/>
+<circle cx="63.00" cy="128.11" r="3.5" fill="#175592"><title>A-831fff0-batch macro-short · Final output nodes 55 · CPU µs / update 40.49629629629629</title></circle>
+<circle cx="161.61" cy="114.70" r="3.5" fill="#175592"><title>A-831fff0-batch macro-medium · Final output nodes 503 · CPU µs / update 53.27777777777777</title></circle>
+<circle cx="254.96" cy="57.31" r="3.5" fill="#175592"><title>A-831fff0-batch macro-long · Final output nodes 4087 · CPU µs / update 172.41252955082743</title></circle>
+<text x="63" y="199" fill="#a74324">B-f25fb47-partial · slope 0.43 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,130.00 161.61,108.49 254.96,38.62"/>
+<circle cx="63.00" cy="130.00" r="3.5" fill="#a74324"><title>B-f25fb47-partial macro-short · Final output nodes 55 · CPU µs / update 38.95925925925926</title></circle>
+<circle cx="161.61" cy="108.49" r="3.5" fill="#a74324"><title>B-f25fb47-partial macro-medium · Final output nodes 503 · CPU µs / update 60.496415770609325</title></circle>
+<circle cx="254.96" cy="38.62" r="3.5" fill="#a74324"><title>B-f25fb47-partial macro-long · Final output nodes 4087 · CPU µs / update 252.71040189125293</title></circle>
+<text x="63" y="215" fill="#217352">C-f25fb47-stream · slope 0.43 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="65.37,116.29 164.53,108.17 258.00,25.00"/>
+<circle cx="65.37" cy="116.29" r="3.5" fill="#217352"><title>C-f25fb47-stream macro-short · Final output nodes 58 · CPU µs / update 51.57037037037037</title></circle>
+<circle cx="164.53" cy="108.17" r="3.5" fill="#217352"><title>C-f25fb47-stream macro-medium · Final output nodes 537 · CPU µs / update 60.90143369175627</title></circle>
+<circle cx="258.00" cy="25.00" r="3.5" fill="#217352"><title>C-f25fb47-stream macro-long · Final output nodes 4376 · CPU µs / update 333.93617021276594</title></circle>
+</g>
+<g transform="translate(840,24)">
+<text x="63" y="14" class="label">CPU µs / stream</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Final output nodes</text>
+<text x="63.00" y="146" text-anchor="middle">55</text>
+<text x="160.50" y="146" text-anchor="middle">491</text>
+<text x="258.00" y="146" text-anchor="middle">4380</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">1750</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">9090</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">47100</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 0.60 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,128.77 161.61,96.85 254.96,46.09"/>
+<circle cx="63.00" cy="128.77" r="3.5" fill="#175592"><title>A-831fff0-batch macro-short · Final output nodes 55 · CPU µs / stream 1822.3333333333333</title></circle>
+<circle cx="161.61" cy="96.85" r="3.5" fill="#175592"><title>A-831fff0-batch macro-medium · Final output nodes 503 · CPU µs / stream 4954.833333333333</title></circle>
+<circle cx="254.96" cy="46.09" r="3.5" fill="#175592"><title>A-831fff0-batch macro-long · Final output nodes 4087 · CPU µs / stream 24310.166666666668</title></circle>
+<text x="63" y="199" fill="#a74324">B-f25fb47-partial · slope 0.70 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,130.00 161.61,92.79 254.96,33.89"/>
+<circle cx="63.00" cy="130.00" r="3.5" fill="#a74324"><title>B-f25fb47-partial macro-short · Final output nodes 55 · CPU µs / stream 1753.1666666666667</title></circle>
+<circle cx="161.61" cy="92.79" r="3.5" fill="#a74324"><title>B-f25fb47-partial macro-medium · Final output nodes 503 · CPU µs / stream 5626.166666666667</title></circle>
+<circle cx="254.96" cy="33.89" r="3.5" fill="#a74324"><title>B-f25fb47-partial macro-long · Final output nodes 4087 · CPU µs / stream 35632.166666666664</title></circle>
+<text x="63" y="215" fill="#217352">C-f25fb47-stream · slope 0.69 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="65.37,121.05 164.53,92.58 258.00,25.00"/>
+<circle cx="65.37" cy="121.05" r="3.5" fill="#217352"><title>C-f25fb47-stream macro-short · Final output nodes 58 · CPU µs / stream 2320.6666666666665</title></circle>
+<circle cx="164.53" cy="92.58" r="3.5" fill="#217352"><title>C-f25fb47-stream macro-medium · Final output nodes 537 · CPU µs / stream 5663.833333333333</title></circle>
+<circle cx="258.00" cy="25.00" r="3.5" fill="#217352"><title>C-f25fb47-stream macro-long · Final output nodes 4376 · CPU µs / stream 47085</title></circle>
+</g>
+</g>
+<g transform="translate(15,2288)">
+<text class="group" x="20">macro / term</text>
+<g transform="translate(0,24)">
+<text x="63" y="14" class="label">CPU µs / update</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Input length (UTF-16)</text>
+<text x="63.00" y="146" text-anchor="middle">45</text>
+<text x="160.50" y="146" text-anchor="middle">79.7</text>
+<text x="258.00" y="146" text-anchor="middle">141</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">33.9</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">171</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">864</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 1.10 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,91.51 186.95,130.00 258.00,37.82"/>
+<circle cx="63.00" cy="91.51" r="3.5" fill="#175592"><title>A-831fff0-batch macro-short · Input length (UTF-16) 45 · CPU µs / update 111.1111111111111</title></circle>
+<circle cx="186.95" cy="130.00" r="3.5" fill="#175592"><title>A-831fff0-batch macro-medium · Input length (UTF-16) 93 · CPU µs / update 33.88888888888889</title></circle>
+<circle cx="258.00" cy="37.82" r="3.5" fill="#175592"><title>A-831fff0-batch macro-long · Input length (UTF-16) 141 · CPU µs / update 582.0925925925926</title></circle>
+<text x="63" y="199" fill="#a74324">B-f25fb47-partial · slope 1.99 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,113.81 186.95,78.54 258.00,37.83"/>
+<circle cx="63.00" cy="113.81" r="3.5" fill="#a74324"><title>B-f25fb47-partial macro-short · Input length (UTF-16) 45 · CPU µs / update 55.833333333333336</title></circle>
+<circle cx="186.95" cy="78.54" r="3.5" fill="#a74324"><title>B-f25fb47-partial macro-medium · Input length (UTF-16) 93 · CPU µs / update 165.77777777777777</title></circle>
+<circle cx="258.00" cy="37.83" r="3.5" fill="#a74324"><title>B-f25fb47-partial macro-long · Input length (UTF-16) 141 · CPU µs / update 581.9444444444445</title></circle>
+<text x="63" y="215" fill="#217352">C-f25fb47-stream · slope 1.68 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="63.00,92.46 186.95,78.38 258.00,25.00"/>
+<circle cx="63.00" cy="92.46" r="3.5" fill="#217352"><title>C-f25fb47-stream macro-short · Input length (UTF-16) 45 · CPU µs / update 107.8888888888889</title></circle>
+<circle cx="186.95" cy="78.38" r="3.5" fill="#217352"><title>C-f25fb47-stream macro-medium · Input length (UTF-16) 93 · CPU µs / update 166.58333333333334</title></circle>
+<circle cx="258.00" cy="25.00" r="3.5" fill="#217352"><title>C-f25fb47-stream macro-long · Input length (UTF-16) 141 · CPU µs / update 864.4259259259259</title></circle>
+</g>
+<g transform="translate(280,24)">
+<text x="63" y="14" class="label">CPU µs / stream</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Input length (UTF-16)</text>
+<text x="63.00" y="146" text-anchor="middle">45</text>
+<text x="160.50" y="146" text-anchor="middle">79.7</text>
+<text x="258.00" y="146" text-anchor="middle">141</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">168</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">1140</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">7780</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 2.07 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,111.17 186.95,124.70 258.00,35.82"/>
+<circle cx="63.00" cy="111.17" r="3.5" fill="#175592"><title>A-831fff0-batch macro-short · Input length (UTF-16) 45 · CPU µs / stream 333.3333333333333</title></circle>
+<circle cx="186.95" cy="124.70" r="3.5" fill="#175592"><title>A-831fff0-batch macro-medium · Input length (UTF-16) 93 · CPU µs / stream 203.33333333333334</title></circle>
+<circle cx="258.00" cy="35.82" r="3.5" fill="#175592"><title>A-831fff0-batch macro-long · Input length (UTF-16) 141 · CPU µs / stream 5238.833333333333</title></circle>
+<text x="63" y="199" fill="#a74324">B-f25fb47-partial · slope 2.95 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,130.00 186.95,81.27 258.00,35.82"/>
+<circle cx="63.00" cy="130.00" r="3.5" fill="#a74324"><title>B-f25fb47-partial macro-short · Input length (UTF-16) 45 · CPU µs / stream 167.5</title></circle>
+<circle cx="186.95" cy="81.27" r="3.5" fill="#a74324"><title>B-f25fb47-partial macro-medium · Input length (UTF-16) 93 · CPU µs / stream 994.6666666666666</title></circle>
+<circle cx="258.00" cy="35.82" r="3.5" fill="#a74324"><title>B-f25fb47-partial macro-long · Input length (UTF-16) 141 · CPU µs / stream 5237.5</title></circle>
+<text x="63" y="215" fill="#217352">C-f25fb47-stream · slope 2.65 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="63.00,111.98 186.95,81.14 258.00,25.00"/>
+<circle cx="63.00" cy="111.98" r="3.5" fill="#217352"><title>C-f25fb47-stream macro-short · Input length (UTF-16) 45 · CPU µs / stream 323.6666666666667</title></circle>
+<circle cx="186.95" cy="81.14" r="3.5" fill="#217352"><title>C-f25fb47-stream macro-medium · Input length (UTF-16) 93 · CPU µs / stream 999.5</title></circle>
+<circle cx="258.00" cy="25.00" r="3.5" fill="#217352"><title>C-f25fb47-stream macro-long · Input length (UTF-16) 141 · CPU µs / stream 7779.833333333333</title></circle>
+</g>
+<g transform="translate(560,24)">
+<text x="63" y="14" class="label">CPU µs / update</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Final output nodes</text>
+<text x="63.00" y="146" text-anchor="middle">55</text>
+<text x="160.50" y="146" text-anchor="middle">491</text>
+<text x="258.00" y="146" text-anchor="middle">4380</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">33.9</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">171</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">864</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 0.38 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,91.51 161.61,130.00 254.96,37.82"/>
+<circle cx="63.00" cy="91.51" r="3.5" fill="#175592"><title>A-831fff0-batch macro-short · Final output nodes 55 · CPU µs / update 111.1111111111111</title></circle>
+<circle cx="161.61" cy="130.00" r="3.5" fill="#175592"><title>A-831fff0-batch macro-medium · Final output nodes 503 · CPU µs / update 33.88888888888889</title></circle>
+<circle cx="254.96" cy="37.82" r="3.5" fill="#175592"><title>A-831fff0-batch macro-long · Final output nodes 4087 · CPU µs / update 582.0925925925926</title></circle>
+<text x="63" y="199" fill="#a74324">B-f25fb47-partial · slope 0.54 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,113.81 161.61,78.54 254.96,37.83"/>
+<circle cx="63.00" cy="113.81" r="3.5" fill="#a74324"><title>B-f25fb47-partial macro-short · Final output nodes 55 · CPU µs / update 55.833333333333336</title></circle>
+<circle cx="161.61" cy="78.54" r="3.5" fill="#a74324"><title>B-f25fb47-partial macro-medium · Final output nodes 503 · CPU µs / update 165.77777777777777</title></circle>
+<circle cx="254.96" cy="37.83" r="3.5" fill="#a74324"><title>B-f25fb47-partial macro-long · Final output nodes 4087 · CPU µs / update 581.9444444444445</title></circle>
+<text x="63" y="215" fill="#217352">C-f25fb47-stream · slope 0.48 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="65.37,92.46 164.53,78.38 258.00,25.00"/>
+<circle cx="65.37" cy="92.46" r="3.5" fill="#217352"><title>C-f25fb47-stream macro-short · Final output nodes 58 · CPU µs / update 107.8888888888889</title></circle>
+<circle cx="164.53" cy="78.38" r="3.5" fill="#217352"><title>C-f25fb47-stream macro-medium · Final output nodes 537 · CPU µs / update 166.58333333333334</title></circle>
+<circle cx="258.00" cy="25.00" r="3.5" fill="#217352"><title>C-f25fb47-stream macro-long · Final output nodes 4376 · CPU µs / update 864.4259259259259</title></circle>
+</g>
+<g transform="translate(840,24)">
+<text x="63" y="14" class="label">CPU µs / stream</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Final output nodes</text>
+<text x="63.00" y="146" text-anchor="middle">55</text>
+<text x="160.50" y="146" text-anchor="middle">491</text>
+<text x="258.00" y="146" text-anchor="middle">4380</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">168</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">1140</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">7780</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 0.63 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,111.17 161.61,124.70 254.96,35.82"/>
+<circle cx="63.00" cy="111.17" r="3.5" fill="#175592"><title>A-831fff0-batch macro-short · Final output nodes 55 · CPU µs / stream 333.3333333333333</title></circle>
+<circle cx="161.61" cy="124.70" r="3.5" fill="#175592"><title>A-831fff0-batch macro-medium · Final output nodes 503 · CPU µs / stream 203.33333333333334</title></circle>
+<circle cx="254.96" cy="35.82" r="3.5" fill="#175592"><title>A-831fff0-batch macro-long · Final output nodes 4087 · CPU µs / stream 5238.833333333333</title></circle>
+<text x="63" y="199" fill="#a74324">B-f25fb47-partial · slope 0.80 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,130.00 161.61,81.27 254.96,35.82"/>
+<circle cx="63.00" cy="130.00" r="3.5" fill="#a74324"><title>B-f25fb47-partial macro-short · Final output nodes 55 · CPU µs / stream 167.5</title></circle>
+<circle cx="161.61" cy="81.27" r="3.5" fill="#a74324"><title>B-f25fb47-partial macro-medium · Final output nodes 503 · CPU µs / stream 994.6666666666666</title></circle>
+<circle cx="254.96" cy="35.82" r="3.5" fill="#a74324"><title>B-f25fb47-partial macro-long · Final output nodes 4087 · CPU µs / stream 5237.5</title></circle>
+<text x="63" y="215" fill="#217352">C-f25fb47-stream · slope 0.73 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="65.37,111.98 164.53,81.14 258.00,25.00"/>
+<circle cx="65.37" cy="111.98" r="3.5" fill="#217352"><title>C-f25fb47-stream macro-short · Final output nodes 58 · CPU µs / stream 323.6666666666667</title></circle>
+<circle cx="164.53" cy="81.14" r="3.5" fill="#217352"><title>C-f25fb47-stream macro-medium · Final output nodes 537 · CPU µs / stream 999.5</title></circle>
+<circle cx="258.00" cy="25.00" r="3.5" fill="#217352"><title>C-f25fb47-stream macro-long · Final output nodes 4376 · CPU µs / stream 7779.833333333333</title></circle>
+</g>
+</g>
+</svg>
