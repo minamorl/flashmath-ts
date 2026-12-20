@@ -72,8 +72,9 @@ function flattenMathChildren(container) {
 }
 
 test('position-based keys stay stable when appending siblings and remain unique for duplicate/non-monotonic starts', () => {
-  const shortReact = distParseToReact('a+b');
-  const longerReact = distParseToReact('a+b+c');
+  const basicProj = createProjector();
+  const shortReact = basicProj.project(parseToMathMLAst('a+b'));
+  const longerReact = basicProj.project(parseToMathMLAst('a+b+c'));
   const shortKeys = shortReact.props.children.map(c => c.key);
   const longerKeys = longerReact.props.children.map(c => c.key);
   assert.deepEqual(shortKeys, ['0', '1', '2']);
@@ -614,4 +615,387 @@ test('projector matches mathMLAstToReact & toMathMLString on all 222 native case
     console.error = originalError;
   }
   assert.deepEqual(errors, [], 'Zero React warnings across all native and conformance fixtures');
+});
+
+test('container memo invalidation on eviction and 3x shared DAG nodes in memoized containers', () => {
+  const projector = createProjector();
+  const n0 = token('mi', 'x', 0);
+  const n1 = token('mo', '+', 2);
+  const tail = [token('mo', '<', 4), token('mi', 't', 5), token('mi', 'e', 6), token('mi', 'x', 7)];
+  // 1) Create a memoized container (>4 children), evict it completely, recreate via small container (<=4),
+  //    then grow past threshold (>4) reusing n0 and n1: n1 must keep its === element from the immediately preceding step.
+  projector.project(group('math', [n0, n1, ...tail], 0));
+  projector.project(group('math', [group('merror', [token('mtext', 'err', 0)], 0)], 0));
+  const rSmall = projector.project(group('math', [n0, n1, token('mtext', 'ok', 4)], 0));
+  const rGrow = projector.project(group('math', [n0, n1, token('mtext', 'ok', 4), token('mo', '+', 67), token('mi', 'y', 69)], 0));
+  const flatSmall = flattenMathChildren(rSmall);
+  const flatGrow = flattenMathChildren(rGrow);
+  assert.ok(flatGrow[0].element === flatSmall[0].element, 'n0 keeps === across threshold crossing');
+  assert.ok(flatGrow[1].element === flatSmall[1].element, 'n1 keeps === across threshold crossing after prior eviction');
+
+  // 2) Same leaf node repeated 3 times inside a memoized container (>4 children).
+  const dagProj = createProjector();
+  const shared = token('mi', 'x', 0);
+  const a = token('mo', '+', 2);
+  const b = token('mi', 'y', 4);
+  const c = token('mi', 'z', 6);
+  const d1 = flattenMathChildren(dagProj.project(group('math', [shared, shared, shared, a, b], 0)));
+  const d2 = flattenMathChildren(dagProj.project(group('math', [shared, shared, shared, a, b, c], 0)));
+  assert.deepEqual(d1.map(x => x.key), ['0', '0:1', '0:2', '2', '4']);
+  assert.deepEqual(d2.map(x => x.key), ['0', '0:1', '0:2', '2', '4', '6']);
+  for (let i = 0; i < 5; i++) assert.ok(d2[i].element === d1[i].element, `3x DAG index ${i} stays ===`);
+});
+
+test('regression Bug 1: pure tree crossing 2048 cache sweep preserves Promise A when old kids[8] becomes new kids[0]', () => {
+  const proj = createProjector();
+  const z = Array.from({length: 8}, (_, i) => token('mi', 'z', i * 2));
+  const a0 = token('mi', 'a', 16);
+  const b = Array.from({length: 4}, (_, i) => token('mi', 'b', 20 + i * 2));
+
+  // Step 0: len 9 -> anchor kids[0]=z[0], branch anchor kids[8]=a0.
+  proj.project(group('math', [...z, a0], 0));
+  // Step 1: len 5 -> anchor kids[0]=a0 (same node that was kids[8] in Step 0).
+  proj.project(group('math', [a0, ...b], 0));
+
+  let prevEl = proj.project(group('math', [a0, ...b, token('mn', '0', 100)], 0));
+  // Run past multiple 2048 cache sweeps (1500 steps * 2 fresh nodes/step = 3000+ nodes).
+  for (let k = 1; k <= 1500; k++) {
+    const curEl = proj.project(group('math', [a0, ...b, token('mn', String(k), 100)], 0));
+    const prevKids = flattenMathChildren(prevEl);
+    const curKids = flattenMathChildren(curEl);
+    for (let i = 0; i < 5; i++) {
+      assert.ok(curKids[i].element === prevKids[i].element, `Bug 1 step=${k} child[${i}] broke ===`);
+      assert.equal(curKids[i].key, prevKids[i].key, `Bug 1 step=${k} child[${i}] key drift`);
+    }
+    prevEl = curEl;
+  }
+});
+
+test('regression Bug 2: same-pass DAG sharing kids[0] or kids[8] preserves all live children across eviction', () => {
+  // 2a: math([A, B]) -> math([A1, B]) where A and B share kids[0] and A has >2048 children.
+  {
+    const proj = createProjector();
+    const x0 = token('mi', 'x', 0);
+    const aRest = Array.from({length: 2050}, (_, i) => token('mi', 'a', 2 + i * 2));
+    const bRest = Array.from({length: 4}, (_, i) => token('mi', 'b', 5000 + i * 2));
+    const A = group('mrow', [x0, ...aRest], 0);
+    const B = group('mrow', [x0, ...bRest], 0);
+
+    const r0 = proj.project(group('math', [A, B], 0));
+    const A1 = group('mrow', [x0, ...aRest, token('mi', 'z', 9000)], 0);
+    const r1 = proj.project(group('math', [A1, B], 0));
+
+    const top0 = flattenMathChildren(r0);
+    const top1 = flattenMathChildren(r1);
+    assert.ok(top1[1].element === top0[1].element, '2a unchanged sibling B stays ===');
+    const aKids0 = flattenMathChildren(top0[0].element);
+    const aKids1 = flattenMathChildren(top1[0].element);
+    for (let i = 0; i < aKids0.length; i++) {
+      assert.ok(aKids1[i].element === aKids0[i].element, `2a A child[${i}] broke ===`);
+      assert.equal(aKids1[i].key, aKids0[i].key, `2a A child[${i}] key drift`);
+    }
+  }
+
+  // 2b: math([A, B]) -> math([B1, A]) -> math([B1, A1]) where B1 precedes unchanged A and shares kids[0].
+  {
+    const proj = createProjector();
+    const x0 = token('mi', 'x', 0);
+    const aRest = Array.from({length: 2050}, (_, i) => token('mi', 'a', 2 + i * 2));
+    const bRest = Array.from({length: 4}, (_, i) => token('mi', 'b', 5000 + i * 2));
+    const A = group('mrow', [x0, ...aRest], 0);
+    const B = group('mrow', [x0, ...bRest], 0);
+    const B1 = group('mrow', [x0, ...bRest, token('mi', 'q', 6000)], 0);
+    const A1 = group('mrow', [x0, ...aRest, token('mi', 'z', 9000)], 0);
+
+    const r0 = proj.project(group('math', [A, B], 0));
+    const r1 = proj.project(group('math', [B1, A], 0));
+    const r2 = proj.project(group('math', [B1, A1], 0));
+
+    const top0 = flattenMathChildren(r0);
+    const top1 = flattenMathChildren(r1);
+    const top2 = flattenMathChildren(r2);
+    assert.ok(top1[1].element === top0[0].element, '2b unchanged A moved after B1 stays ===');
+    assert.ok(top2[0].element === top1[0].element, '2b unchanged B1 stays ===');
+    const aKids1 = flattenMathChildren(top1[1].element);
+    const aKids2 = flattenMathChildren(top2[1].element);
+    for (let i = 0; i < aKids1.length; i++) {
+      assert.ok(aKids2[i].element === aKids1[i].element, `2b A child[${i}] broke === after B1 mutated`);
+      assert.equal(aKids2[i].key, aKids1[i].key, `2b A child[${i}] key drift`);
+    }
+  }
+
+  // 2c: same-pass sharing of kids[8] (branch anchor).
+  {
+    const proj = createProjector();
+    const shared8 = token('mi', 's', 16);
+    const aPre = Array.from({length: 8}, (_, i) => token('mi', 'a', i * 2));
+    const bPre = Array.from({length: 8}, (_, i) => token('mi', 'b', 100 + i * 2));
+    const aTail = Array.from({length: 10}, (_, i) => token('mi', 't', 20 + i * 2));
+    const A = group('mrow', [...aPre, shared8, ...aTail], 0);
+    const B = group('mrow', [...bPre, shared8, token('mi', 'u', 200)], 0);
+    const r0 = proj.project(group('math', [A, B], 0));
+    const A1 = group('mrow', [...aPre, shared8, ...aTail, token('mi', 'z', 500)], 0);
+    const r1 = proj.project(group('math', [A1, B], 0));
+    const aKids0 = flattenMathChildren(flattenMathChildren(r0)[0].element);
+    const aKids1 = flattenMathChildren(flattenMathChildren(r1)[0].element);
+    for (let i = 0; i < aKids0.length; i++) {
+      assert.ok(aKids1[i].element === aKids0[i].element, `2c A child[${i}] broke ===`);
+    }
+  }
+});
+
+test('regression Bug 3: subtreeNeedsLowering does not skip lowering when prefix changes before firstNeedsIdx', () => {
+  const lowerer = createOutputLowerer();
+  const proj = createProjector();
+  const c0 = token('mi', 'a', 0);
+  const c1 = token('mi', 'b', 2);
+  const c2Bold = token('mi', 'c', 4, {mathvariant: 'bold'});
+  const c2Plain = token('mi', 'c', 4);
+  const c3 = token('mi', 'd', 6);
+  const c4 = token('mi', 'e', 8);
+  const b1Bold = token('mi', 'x', 2, {mathvariant: 'bold'});
+
+  const r0 = group('math', [c0, c1, c2Bold, c3, c4], 0);
+  const r1 = group('math', [c0, b1Bold, c2Bold, c3, c4], 0);
+  const r2 = group('math', [c0, b1Bold, c2Plain, c3, c4], 0);
+
+  for (const r of [r0, r1, r2]) {
+    const gotLower = lowerer.lower(r);
+    const wantLower = mathMLForOutput(r);
+    assert.equal(toMathMLString(gotLower, {output: 'mathjax'}), toMathMLString(wantLower, {output: 'mathjax'}), 'Bug 3 root lowerer parity');
+    assert.equal(renderToStaticMarkup(proj.project(r)), renderToStaticMarkup(createProjector().project(r)), 'Bug 3 root SSR parity');
+  }
+
+  // Also test nested container (>4 children) inside math so the inner stack loop path is covered.
+  const nLowerer = createOutputLowerer();
+  const nProj = createProjector();
+  const n0 = group('math', [group('mrow', [c0, c1, c2Bold, c3, c4], 0)], 0);
+  const n1 = group('math', [group('mrow', [c0, b1Bold, c2Bold, c3, c4], 0)], 0);
+  const n2 = group('math', [group('mrow', [c0, b1Bold, c2Plain, c3, c4], 0)], 0);
+  for (const r of [n0, n1, n2]) {
+    assert.equal(toMathMLString(nLowerer.lower(r), {output: 'mathjax'}), toMathMLString(mathMLForOutput(r), {output: 'mathjax'}), 'Bug 3 nested lowerer parity');
+    assert.equal(renderToStaticMarkup(nProj.project(r)), renderToStaticMarkup(createProjector().project(r)), 'Bug 3 nested SSR parity');
+  }
+});
+
+test('regression Bug 4: lowerPrefixMemo handles child-rewriting containers (menclose >4 children, mtable, overline)', () => {
+  const lowerer = createOutputLowerer();
+  const proj = createProjector();
+  const kids5 = [token('mi', 'a', 0), token('mo', '+', 1), token('mi', 'b', 2), token('mo', '+', 3), token('mi', 'c', 4)];
+  const kids6 = [...kids5, token('mo', '+', 5)];
+  const e0 = group('math', [group('menclose', kids5, 0, {notation: 'box'})], 0);
+  const e1 = group('math', [group('menclose', kids6, 0, {notation: 'box'})], 0);
+  const e2 = group('math', [group('menclose', [...kids6, token('mi', 'd', 6)], 0, {notation: 'updiagonalstrike'})], 0);
+
+  for (const e of [e0, e1, e2]) {
+    const gotLower = lowerer.lower(e);
+    const wantLower = mathMLForOutput(e);
+    assert.equal(toMathMLString(gotLower, {output: 'mathjax'}), toMathMLString(wantLower, {output: 'mathjax'}), 'Bug 4 menclose lowerer parity');
+    assert.equal(renderToStaticMarkup(proj.project(e)), renderToStaticMarkup(createProjector().project(e)), 'Bug 4 menclose SSR parity');
+  }
+
+  // Also test mtable (>4 rows with mlabeledtr) growing incrementally.
+  const tLowerer = createOutputLowerer({tagSide: 'right'});
+  const tProj = createProjector({tagSide: 'right'});
+  const makeRow = (i, labeled = false) => group(
+    labeled ? 'mlabeledtr' : 'mtr',
+    labeled
+      ? [group('mtd', [token('mtext', `(${i})`, i * 4)], i * 4), group('mtd', [token('mi', 'x', i * 4 + 1)], i * 4 + 1)]
+      : [group('mtd', [token('mi', 'x', i * 4)], i * 4)],
+    i * 4,
+  );
+  const rows5 = [makeRow(0), makeRow(1), makeRow(2, true), makeRow(3), makeRow(4)];
+  const rows6 = [...rows5, makeRow(5)];
+  for (const rows of [rows5, rows6]) {
+    const mt = group('math', [group('mtable', rows, 0)], 0, {display: 'block'});
+    assert.equal(toMathMLString(tLowerer.lower(mt), {output: 'mathjax'}), toMathMLString(mathMLForOutput(mt, {tagSide: 'right'}), {output: 'mathjax'}), 'Bug 4 mtable lowerer parity');
+    assert.equal(renderToStaticMarkup(tProj.project(mt)), renderToStaticMarkup(createProjector({tagSide: 'right'}).project(mt)), 'Bug 4 mtable SSR parity');
+  }
+});
+
+test('regression extra: dead-vs-live resurrected key collision and post-collision primary promotion preserve Promise A', () => {
+  // 1) Dead-vs-live collision: x is removed in step 1 (still in reactCache), c0 takes key '0' in step 1,
+  //    then step 2 has [x, c0] -> live c0 MUST keep its === element and key '0' while resurrected x shifts.
+  for (const padLen of [0, 5]) {
+    const proj = createProjector();
+    const x = token('mi', 'x', 0);
+    const c0 = token('mi', 'c', 0);
+    const pad = Array.from({length: padLen}, (_, i) => token('mn', String(i + 1), 10 + i));
+    proj.project(group('math', [x, ...pad], 0));
+    const r1 = proj.project(group('math', [c0, ...pad], 0));
+    const r2 = proj.project(group('math', [x, c0, ...pad], 0));
+    const k1 = flattenMathChildren(r1);
+    const k2 = flattenMathChildren(r2);
+    assert.ok(k2[1].element === k1[0].element, `padLen=${padLen}: live c0 must keep === over resurrected dead x`);
+    assert.equal(k2[1].key, k1[0].key, `padLen=${padLen}: live c0 must keep key '${k1[0].key}'`);
+    assert.notEqual(k2[0].key, k2[1].key, `padLen=${padLen}: sibling keys must be unique`);
+  }
+
+  // 2) Post-collision primary promotion: nA and nB both had key '5' in separate parents -> merged [nA, nB]
+  //    forces nB onto '5:1' -> next step [nB] alone MUST keep nB's '5:1' === element from the previous step.
+  {
+    const proj = createProjector();
+    const nA = token('mi', 'a', 5);
+    const nB = token('mi', 'b', 5);
+    proj.project(group('math', [group('mrow', [nA], 0), group('mrow', [nB], 1)], 0));
+    const r2 = proj.project(group('math', [nA, nB], 0));
+    const r3 = proj.project(group('math', [nB], 0));
+    const k2 = flattenMathChildren(r2);
+    const k3 = flattenMathChildren(r3);
+    assert.ok(k3[0].element === k2[1].element, 'post-collision single [nB] must keep === element from [nA, nB]');
+    assert.equal(k3[0].key, k2[1].key, 'post-collision single [nB] must keep key from [nA, nB]');
+  }
+});
+
+test('regression Bug 5A/5B/5C: staleGen ContainerProjectMemo must not return dead MultiKeyCache element for live node X', () => {
+  const setupBug5 = () => {
+    const proj = createProjector();
+    const X = token('mi', 'x', 0);
+    const a0 = token('mi', 'a', 0);
+    const a1 = token('mi', 'b', 1);
+    const a2 = token('mi', 'c', 2);
+    const a3 = token('mi', 'd', 3);
+    // Step 0: X and a0 each claim '0' in separate parents.
+    proj.project(group('math', [group('mrow', [X], 0), group('mrow', [a0, a1, a2, a3], 1)], 0));
+    // Step 1: mrow([a0..a3, X]) creates memo with X -> '0:1' (MultiKeyCache) while sibling mrow([X]) keeps X -> '0' live.
+    proj.project(group('math', [group('mrow', [a0, a1, a2, a3, X], 0), group('mrow', [X], 1)], 0));
+    // Step 2: mrow disappears; X stays live ONLY on existing key '0' (no multiKeyEpoch change!).
+    const r2 = proj.project(group('math', [group('mrow', [X], 0)], 0));
+    const elX2 = flattenMathChildren(flattenMathChildren(r2)[0].element)[0].element;
+    assert.equal(elX2.key, '0');
+    return {proj, X, a0, a1, a2, a3, elX2};
+  };
+
+  // 5A: staleGen prefix reuse + fresh tail
+  {
+    const {proj, X, a0, a1, a2, a3, elX2} = setupBug5();
+    const freshY = token('mn', '9', 99);
+    const r3 = proj.project(group('math', [group('mrow', [a0, a1, a2, a3, X, freshY], 0)], 0));
+    const kids3 = flattenMathChildren(flattenMathChildren(r3)[0].element);
+    assert.ok(kids3[4].element === elX2, 'Bug 5A: X must stay === to Step 2');
+    assert.equal(kids3[4].key, '0', 'Bug 5A: X must keep key "0"');
+    assert.equal(new Set(kids3.map(k => k.key)).size, kids3.length, 'Bug 5A: unique sibling keys');
+  }
+
+  // 5B: staleGen exact same 5 children in new container (p === dirtyHi === len)
+  {
+    const {proj, X, a0, a1, a2, a3, elX2} = setupBug5();
+    const r3 = proj.project(group('math', [group('mrow', [a0, a1, a2, a3, X], 0)], 0));
+    const kids3 = flattenMathChildren(flattenMathChildren(r3)[0].element);
+    assert.ok(kids3[4].element === elX2, 'Bug 5B: X must stay === to Step 2');
+    assert.equal(kids3[4].key, '0', 'Bug 5B: X must keep key "0"');
+    assert.equal(new Set(kids3.map(k => k.key)).size, kids3.length, 'Bug 5B: unique sibling keys');
+  }
+
+  // 5C: staleGen suffix retention (prevLen === len, dirtyHi < len, X in retained suffix)
+  {
+    const {proj, X, a0, a2, a3, elX2} = setupBug5();
+    const freshMid = token('mn', '7', 77);
+    const r3 = proj.project(group('math', [group('mrow', [a0, freshMid, a2, a3, X], 0)], 0));
+    const kids3 = flattenMathChildren(flattenMathChildren(r3)[0].element);
+    assert.ok(kids3[4].element === elX2, 'Bug 5C: X in retained suffix must stay === to Step 2');
+    assert.equal(kids3[4].key, '0', 'Bug 5C: X in retained suffix must keep key "0"');
+    assert.equal(new Set(kids3.map(k => k.key)).size, kids3.length, 'Bug 5C: unique sibling keys');
+  }
+
+  // Dead cached container returning intact while descendant X switched to another existing MultiKeyCache variant
+  {
+    const proj = createProjector();
+    const X = token('mi', 'x', 0);
+    const Y = token('mi', 'y', 0);
+    const C = group('mrow', [Y, X], 0);
+    proj.project(group('math', [group('mrow', [X], 0), group('mrow', [Y], 1)], 0));
+    proj.project(group('math', [C, group('mrow', [X], 0)], 0));
+    const r2 = proj.project(group('math', [group('mrow', [X], 0)], 0));
+    const elX2 = flattenMathChildren(flattenMathChildren(r2)[0].element)[0].element;
+    assert.equal(elX2.key, '0');
+    const r3 = proj.project(group('math', [C], 0));
+    const kids3 = flattenMathChildren(flattenMathChildren(r3)[0].element);
+    assert.ok(kids3[1].element === elX2, 'dead cached container C must preserve live descendant X ===');
+    assert.equal(kids3[1].key, '0', 'dead cached container C must keep live descendant X key "0"');
+    assert.equal(new Set(kids3.map(k => k.key)).size, kids3.length, 'dead cached container C: unique sibling keys');
+  }
+});
+
+test('regression narrowed exception: maximum bipartite matching preserves all live nodes whenever a conflict-free assignment exists', () => {
+  // 1) Small container (len <= 4): A live with {'0', '0:1'}, B live with {'0'} -> [A, B] preserves BOTH ===!
+  {
+    const proj = createProjector();
+    const A = token('mi', 'a', 0);
+    const B = token('mi', 'b', 0);
+    const r0 = proj.project(group('math', [group('mrow', [A, A], 0), group('mrow', [B], 1)], 0));
+    const m0 = flattenMathChildren(r0);
+    const aEls0 = flattenMathChildren(m0[0].element);
+    const bEl0 = flattenMathChildren(m0[1].element)[0].element;
+    assert.equal(aEls0[0].key, '0');
+    assert.equal(aEls0[1].key, '0:1');
+    assert.equal(bEl0.key, '0');
+
+    const r1 = proj.project(group('math', [group('mrow', [A, B], 0)], 0));
+    const kids1 = flattenMathChildren(flattenMathChildren(r1)[0].element);
+    assert.ok(kids1[0].element === aEls0[1].element, '[A, B] small: A must switch to its live "0:1" === element');
+    assert.equal(kids1[0].key, '0:1');
+    assert.ok(kids1[1].element === bEl0, '[A, B] small: B must keep its live "0" === element');
+    assert.equal(kids1[1].key, '0');
+  }
+
+  // 2) Memoized container (len > 4): A in retained prefix [0..4), B appended at [5] -> ALL 6 preserved ===!
+  {
+    const proj = createProjector();
+    const A = token('mi', 'a', 0);
+    const B = token('mi', 'b', 0);
+    const pad = Array.from({length: 4}, (_, i) => token('mn', String(i + 1), 10 + i));
+    const r0 = proj.project(group('math', [
+      group('mrow', [A, ...pad], 0),
+      group('mrow', [A, A], 0),
+      group('mrow', [B], 1),
+    ], 0));
+    const m0 = flattenMathChildren(r0);
+    const pKids0 = flattenMathChildren(m0[0].element);
+    const aDup0 = flattenMathChildren(m0[1].element);
+    const bEl0 = flattenMathChildren(m0[2].element)[0].element;
+    assert.equal(pKids0[0].key, '0');
+    assert.equal(aDup0[1].key, '0:1');
+    assert.equal(bEl0.key, '0');
+
+    const r1 = proj.project(group('math', [group('mrow', [A, ...pad, B], 0)], 0));
+    const kids1 = flattenMathChildren(flattenMathChildren(r1)[0].element);
+    assert.ok(kids1[0].element === aDup0[1].element, '[A, ...pad, B] memoized: A must switch to live "0:1" === element');
+    assert.equal(kids1[0].key, '0:1');
+    for (let i = 0; i < 4; i++) {
+      assert.ok(kids1[i + 1].element === pKids0[i + 1].element, `[A, ...pad, B] memoized: pad[${i}] must stay ===`);
+    }
+    assert.ok(kids1[5].element === bEl0, '[A, ...pad, B] memoized: B must keep live "0" === element');
+    assert.equal(kids1[5].key, '0');
+  }
+
+  // 3) 3-hop augmenting chain: A:{0, 0:1}, B:{0:1, 0:2}, C:{0} -> [A, B, C] preserves ALL 3 ===!
+  {
+    const proj = createProjector();
+    const A = token('mi', 'a', 0);
+    const B = token('mi', 'b', 0);
+    const C = token('mi', 'c', 0);
+    const x0 = token('mn', '0', 0);
+    // Give A keys {'0', '0:1'}, B keys {'0:1', '0:2'}, C key {'0'} all live in Step 0.
+    const r0 = proj.project(group('math', [
+      group('mrow', [A, A], 0),
+      group('mrow', [x0, B, B], 1),
+      group('mrow', [C], 2),
+    ], 0));
+    const m0 = flattenMathChildren(r0);
+    const aEls0 = flattenMathChildren(m0[0].element);
+    const bEls0 = flattenMathChildren(m0[1].element);
+    const cEl0 = flattenMathChildren(m0[2].element)[0].element;
+    assert.equal(aEls0[1].key, '0:1');
+    assert.equal(bEls0[1].key, '0:1');
+    assert.equal(bEls0[2].key, '0:2');
+    assert.equal(cEl0.key, '0');
+
+    const r1 = proj.project(group('math', [group('mrow', [A, B, C], 0)], 0));
+    const kids1 = flattenMathChildren(flattenMathChildren(r1)[0].element);
+    assert.ok(kids1[0].element === aEls0[1].element, '3-hop chain: A -> 0:1 ===');
+    assert.ok(kids1[1].element === bEls0[2].element, '3-hop chain: B -> 0:2 ===');
+    assert.ok(kids1[2].element === cEl0, '3-hop chain: C -> 0 ===');
+    assert.deepEqual(kids1.map(k => k.key), ['0:1', '0:2', '0']);
+  }
 });

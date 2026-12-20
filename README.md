@@ -132,7 +132,12 @@ output to `finish()`.
   compared by reference—pass a new reference after changing their contents.
 - **Subtree identity reuse**: unchanged committed subtrees return the exact same
   `MathMLNode` and React element references (`===`) across updates, keeping
-  their rendered DOM nodes intact.
+  their rendered DOM nodes intact. Only when a parent's children contain
+  previous-step live nodes that cannot all be assigned distinct keys from their
+  previous-step keys (because React requires unique sibling keys) may the
+  minimal unmatched occurrences receive new keys and elements; whenever a
+  conflict-free assignment exists, every live occurrence keeps its previous
+  element and key.
 - **What `partial` provisionally closes**: `partial: true` (used automatically
   on every `append`) provisionally closes open `{...}` groups, incomplete
   command and macro arguments and fixed-arity forms (`\frac{a}`, `\frac{a}{`,
@@ -157,6 +162,64 @@ output to `finish()`.
   each update and reconciles the new tree against the previous one. This keeps
   `===` node and React element reuse for unchanged subtrees, but does not parse
   only the newly arrived suffix.
+
+### Streaming performance
+
+Measured on AMD Ryzen 5 3600 (linux/x64), React `19.2.4` (`NODE_ENV=production`),
+Node `v26.12.1` and `v22.23.3` (`process.threadCpuUsage()`, 6 repeats after 3
+warmups), and headless Chromium `159.0.8154.6` (3 interleaved repeats, React
+production profiling build). Incremental streaming (`createReactStreamParser` /
+`StreamingMath`, `C`) is compared against batch partial re-parsing
+(`parseToReact(prefix, {partial: true})`, `B`) and pre-streaming batch parsing
+(`A`, which emits `<merror>` on incomplete prefixes):
+
+- **Node thread CPU (`mixed-long`, 1,274 chars; `denominator-long`, 1,284 chars)**:
+  `C` finishes `mixed-long` in `10.14 ms` (`token`, 561 updates) / `23.36 ms`
+  (`1char`, 1,274 updates) on Node 26 and `8.70 ms` / `18.44 ms` on Node 22 —
+  **13.87x–18.98x faster** than `B` (`148.39–349.93 ms`). On `denominator-long`
+  (an open `\frac` denominator until the final chunk), `C` takes `16.53 ms` /
+  `35.46 ms` on Node 26 and `14.07 ms` / `26.30 ms` on Node 22 (**9.12x–12.93x
+  faster** than `B`), with `0` intermediate `<merror>` updates.
+- **Macro expansion workload (`macro-long`, 141 chars -> 4,087 MathML elements
+  and text leaves in the final batch output)**: on Node 26 `token` (63 updates),
+  `C`'s 6-repeat range lies strictly below `B`'s (`8.00..10.14 ms`, mean
+  `8.69 ms` vs `11.00..15.42 ms`, mean `13.88 ms`, no overlap). On Node 22
+  `token` (63 updates), the ranges touch at the boundary (`C` `8.86..11.00 ms`,
+  max `11.000 ms` vs `B` `11.00..14.80 ms`, min `10.999 ms`), and on `1char`
+  (141 updates) they overlap on both Node 26 (`C` `16.95..29.85 ms` vs `B`
+  `21.30..37.85 ms`) and Node 22 (`C` `15.00..33.62 ms` vs `B`
+  `20.97..33.77 ms`); in those three overlapping cells, the difference is not
+  reliably resolvable under Linux's 1 ms thread-CPU tick granularity. On
+  `macro-long / term` (9 updates), `C` is slower than `B` (`3.63 ms` vs `2.33 ms`
+  on Node 26; `6.39 ms` vs `4.60 ms` on Node 22).
+- **Extended `mixed-n / token` scaling (Node 26, wall-time median of 5 runs)**:
+  measured `C` vs `B` total stream times are `0.42 ms` vs `0.58 ms` (`n=4`,
+  `1.38x`), `1.65 ms` vs `9.08 ms` (`n=16`, `5.50x`), `11.39 ms` vs `149.11 ms`
+  (`n=64`, `13.09x`), `32.48 ms` vs `590.95 ms` (`n=128`, `18.19x`), and
+  `63.83 ms` vs `2,321.13 ms` (`n=256`, `36.37x`).
+- **Real browser (`mixed-long / token`, 561 steps in Chromium)**: `C` completes in
+  `234.1 ms` median (`[231.4–241.1]`, mean `0.417 ms/step`, `p50 0.400 ms`,
+  `p95 0.600 ms`, late steps 462–561 mean `0.369 ms/step`; `StreamingMath`
+  `241.2 ms`), **3.21x faster** overall and **5.66x faster** on the final 100
+  steps than `B` (`752.0 ms`, late mean `2.090 ms/step`), retaining `277,485` DOM
+  nodes across 561 updates with `543` provisional-placeholder replacements, `59`
+  removals, and `0` `<merror>` steps (`A` produces `407/561` `<merror>` steps and
+  replaces/removes `66,781` DOM nodes).
+- **Batch APIs within measured scope**: on the 15-round interleaved `corpus12`
+  and `mixedLong` suite on Node 26 and Node 22 (plus XML/HTML output parity
+  across 2,635 conformance fixtures, 222 native cases, and 9 benchmark cases),
+  the default batch APIs (`parseToMathMLString`, `parseToMathMLAst`,
+  `mathMLForOutput`, `mathMLAstToReact`, `parseToReact`) match pre-streaming
+  commit `831fff0` in output and match or beat it in median CPU
+  (`mathMLForOutput(native, raw)` `-19.9%` to `-51.9%`, `mathMLAstToReact`
+  `-12.4%` to `-41.7%`, `parseToReact(display)` `-8.2%` to `-18.3%`).
+
+Compact summaries, charts, and representative screenshots are recorded in
+[`bench/streaming/evidence-p4b/REPORT.md`](bench/streaming/evidence-p4b/REPORT.md);
+large raw measurement files (`raw.jsonl`, full `summary.json`, CPU profiles) are
+excluded from the repository and can be regenerated using the commands documented
+in [`bench/streaming/evidence-p4b/REPORT.md`](bench/streaming/evidence-p4b/REPORT.md)
+and [`bench/streaming/README.md`](bench/streaming/README.md).
 
 The integrated parser matches **2,635 / 2,683 captured MathJax 4.1.3 records
 (98.21%)**, including **every executable fixture (2,635 / 2,635)**. The other

@@ -1,0 +1,170 @@
+{
+  "ts": "2026-12-20T07:53:27.100Z",
+  "name": "batch-react",
+  "node": "v26.12.1",
+  "reactMode": "production",
+  "loadavgStart": [
+    2.56,
+    1.45,
+    1.87
+  ],
+  "loadavgEnd": [
+    2.56,
+    1.45,
+    1.87
+  ],
+  "rawProfile": "diag-cpuprof-batch-react.cpuprofile.gz",
+  "totalSamples": 467,
+  "topHotspots": [
+    {
+      "label": "mt @ react.js:1",
+      "samples": 175,
+      "pct": 37.47,
+      "snippet": "function mt(e,t={}){let i=[{node:Fe(e,t),visited:!1,key:0}],s=[];for(;i.length;){let o=i[i.length-1],d=o.node;if(!o.visited){let G=d.childre"
+    },
+    {
+      "label": "ke @ react.js:1",
+      "samples": 73,
+      "pct": 15.63,
+      "snippet": "function ke(e,t){let n={key:t},i=Object.keys(e);for(let s=0;s<i.length;s++){let o=i[s],d=e[o];o===\"href\"&&d===\"\"||(n[ce[o]??o]=o===\"style\"?V"
+    },
+    {
+      "label": "exports.createElement @ react.production.js:409",
+      "samples": 68,
+      "pct": 14.56,
+      "snippet": null
+    },
+    {
+      "label": "(anon) @ [eval1]:1",
+      "samples": 65,
+      "pct": 13.92,
+      "snippet": null
+    },
+    {
+      "label": "(garbage collector) @ native:0",
+      "samples": 29,
+      "pct": 6.21,
+      "snippet": null
+    },
+    {
+      "label": "compileSourceTextModule @ utils:338",
+      "samples": 12,
+      "pct": 2.57,
+      "snippet": null
+    },
+    {
+      "label": "ReactElement @ react.production.js:79",
+      "samples": 11,
+      "pct": 2.36,
+      "snippet": null
+    },
+    {
+      "label": "(anon) @ chunk-WZSFAGJH.js:1",
+      "samples": 3,
+      "pct": 0.64,
+      "snippet": null
+    },
+    {
+      "label": "(anon) @ chunk-OC42K3DI.js:1",
+      "samples": 3,
+      "pct": 0.64,
+      "snippet": null
+    },
+    {
+      "label": "(idle) @ native:0",
+      "samples": 2,
+      "pct": 0.43,
+      "snippet": null
+    },
+    {
+      "label": "(anon) @ loader:2217",
+      "samples": 1,
+      "pct": 0.21,
+      "snippet": null
+    },
+    {
+      "label": "readSync @ node:fs:958",
+      "samples": 1,
+      "pct": 0.21,
+      "snippet": null
+    },
+    {
+      "label": "decode @ encoding:481",
+      "samples": 1,
+      "pct": 0.21,
+      "snippet": null
+    },
+    {
+      "label": "syncLink @ module_job:261",
+      "samples": 1,
+      "pct": 0.21,
+      "snippet": null
+    },
+    {
+      "label": "requireBuiltin @ realm:462",
+      "samples": 1,
+      "pct": 0.21,
+      "snippet": null
+    },
+    {
+      "label": "getOrCreateModuleJob @ loader:603",
+      "samples": 1,
+      "pct": 0.21,
+      "snippet": null
+    },
+    {
+      "label": "#getOrCreateModuleJobAfterResolve @ loader:529",
+      "samples": 1,
+      "pct": 0.21,
+      "snippet": null
+    },
+    {
+      "label": "readlink @ native:0",
+      "samples": 1,
+      "pct": 0.21,
+      "snippet": null
+    },
+    {
+      "label": "parse @ native:0",
+      "samples": 1,
+      "pct": 0.21,
+      "snippet": null
+    },
+    {
+      "label": "getOptions @ utils:407",
+      "samples": 1,
+      "pct": 0.21,
+      "snippet": null
+    },
+    {
+      "label": "(anon) @ cases.mjs:1",
+      "samples": 1,
+      "pct": 0.21,
+      "snippet": null
+    },
+    {
+      "label": "I @ chunk-OC42K3DI.js:1",
+      "samples": 1,
+      "pct": 0.21,
+      "snippet": "function I(e,t){let n;return Object.defineProperties({name:e},Object.fromEntries([\"priority\",\"commands\",\"environments\",\"characters\",\"options"
+    },
+    {
+      "label": "yn @ chunk-OC42K3DI.js:1",
+      "samples": 1,
+      "pct": 0.21,
+      "snippet": "function yn(e){let t=e.map((l,c)=>{let[u,h]=typeof l==\"string\"?[l,void 0]:l,b=Se.find(C=>C.name===u);if(!b)throw new pe(`Unsupported TeX pac"
+    },
+    {
+      "label": "bo @ chunk-OC42K3DI.js:1",
+      "samples": 1,
+      "pct": 0.21,
+      "snippet": "function bo(){if(!Nn){Nn=!0;for(let e of yo())V[e.name]||(V[e.name]={...e,execute(t,n,a,r){let o=t.symbol(n,r,a);o.relation=o.kind===3&&ie(o"
+    },
+    {
+      "label": "wrapSafe @ loader:1858",
+      "samples": 1,
+      "pct": 0.21,
+      "snippet": null
+    }
+  ]
+}

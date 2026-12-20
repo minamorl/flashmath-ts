@@ -1,0 +1,281 @@
+{
+  "ts": "2026-12-20T07:53:25.672Z",
+  "node": "v26.12.1",
+  "reactMode": "production",
+  "loadavgStart": [
+    1.83,
+    1.18,
+    1.81
+  ],
+  "loadavgEnd": [
+    2.56,
+    1.45,
+    1.87
+  ],
+  "rows": [
+    {
+      "workload": "mixed-4/token",
+      "inputLength": 74,
+      "updates": 33,
+      "rootKids": 11,
+      "cAstMedianMs": 0.1869,
+      "cAstTimesMs": [
+        0.2035,
+        0.1869,
+        0.1811,
+        0.1787,
+        0.1892
+      ],
+      "cFullMedianMs": 0.4171,
+      "cFullTimesMs": [
+        0.4513,
+        0.3774,
+        0.4171,
+        0.5195,
+        0.3979
+      ],
+      "projMedianMs": 0.2302,
+      "projSharePct": 55.2,
+      "bAstMedianMs": 0.5047,
+      "bAstTimesMs": [
+        0.5552,
+        0.5047,
+        0.4766,
+        0.4631,
+        1.2339
+      ],
+      "bFullMedianMs": 0.5769,
+      "bFullTimesMs": [
+        0.5717,
+        0.5769,
+        0.5662,
+        1.8148,
+        0.7646
+      ],
+      "bOverCRatio": 1.38,
+      "rereadChars": 114,
+      "createdNodes": 117,
+      "reusedNodes": 188
+    },
+    {
+      "workload": "mixed-16/token",
+      "inputLength": 314,
+      "updates": 138,
+      "rootKids": 49,
+      "cAstMedianMs": 0.9308,
+      "cAstTimesMs": [
+        0.9308,
+        0.9764,
+        1.4519,
+        0.9241,
+        0.9247
+      ],
+      "cFullMedianMs": 1.6504,
+      "cFullTimesMs": [
+        2.5142,
+        1.5745,
+        1.6504,
+        1.6158,
+        3.2702
+      ],
+      "projMedianMs": 0.7196,
+      "projSharePct": 43.6,
+      "bAstMedianMs": 7.0961,
+      "bAstTimesMs": [
+        10.2724,
+        7.0961,
+        7.0826,
+        6.8202,
+        7.3123
+      ],
+      "bFullMedianMs": 9.0785,
+      "bFullTimesMs": [
+        8.8478,
+        9.7013,
+        9.2354,
+        9.0126,
+        9.0785
+      ],
+      "bOverCRatio": 5.5,
+      "rereadChars": 523,
+      "createdNodes": 472,
+      "reusedNodes": 3374
+    },
+    {
+      "workload": "mixed-64/token",
+      "inputLength": 1274,
+      "updates": 561,
+      "rootKids": 201,
+      "cAstMedianMs": 5.7148,
+      "cAstTimesMs": [
+        6.6286,
+        5.8169,
+        5.4058,
+        5.7148,
+        4.4253
+      ],
+      "cFullMedianMs": 11.3871,
+      "cFullTimesMs": [
+        7.5921,
+        11.3871,
+        16.2845,
+        6.8409,
+        11.8726
+      ],
+      "projMedianMs": 5.6723,
+      "projSharePct": 49.8,
+      "bAstMedianMs": 102.5447,
+      "bAstTimesMs": [
+        104.2363,
+        103.5089,
+        102.5447,
+        102.5037,
+        99.9355
+      ],
+      "bFullMedianMs": 149.1099,
+      "bFullTimesMs": [
+        126.5213,
+        149.1099,
+        140.6764,
+        149.9702,
+        188.5672
+      ],
+      "bOverCRatio": 13.09,
+      "rereadChars": 2174,
+      "createdNodes": 1863,
+      "reusedNodes": 56384
+    },
+    {
+      "workload": "mixed-128/token",
+      "inputLength": 2550,
+      "updates": 1122,
+      "rootKids": 402,
+      "cAstMedianMs": 14.816,
+      "cAstTimesMs": [
+        10.659,
+        21.7802,
+        17.8375,
+        12.5481,
+        14.816
+      ],
+      "cFullMedianMs": 32.4821,
+      "cFullTimesMs": [
+        32.8637,
+        35.0191,
+        32.4821,
+        18.3486,
+        31.5537
+      ],
+      "projMedianMs": 17.6661,
+      "projSharePct": 54.4,
+      "bAstMedianMs": 436.0199,
+      "bAstTimesMs": [
+        386.6904,
+        387.8236,
+        436.0199,
+        567.8283,
+        464.1277
+      ],
+      "bFullMedianMs": 590.953,
+      "bFullTimesMs": [
+        655.2204,
+        649.5686,
+        546.4194,
+        590.953,
+        547.076
+      ],
+      "bOverCRatio": 18.19,
+      "rereadChars": 4381,
+      "createdNodes": 3710,
+      "reusedNodes": 226003
+    },
+    {
+      "workload": "mixed-256/token",
+      "inputLength": 5114,
+      "updates": 2250,
+      "rootKids": 809,
+      "cAstMedianMs": 31.2526,
+      "cAstTimesMs": [
+        32.1558,
+        31.2526,
+        35.2245,
+        30.1223,
+        30.4847
+      ],
+      "cFullMedianMs": 63.8284,
+      "cFullTimesMs": [
+        63.8284,
+        86.443,
+        70.2163,
+        61.0334,
+        63.586
+      ],
+      "projMedianMs": 32.5758,
+      "projSharePct": 51,
+      "bAstMedianMs": 1623.3395,
+      "bAstTimesMs": [
+        1795.7909,
+        1590.8495,
+        1805.0738,
+        1623.3395,
+        1596.5573
+      ],
+      "bFullMedianMs": 2321.1312,
+      "bFullTimesMs": [
+        2295.0048,
+        2374.2117,
+        2321.1312,
+        2106.5618,
+        2351.7593
+      ],
+      "bOverCRatio": 36.37,
+      "rereadChars": 8763,
+      "createdNodes": 7456,
+      "reusedNodes": 909878
+    },
+    {
+      "workload": "macro-long/token",
+      "inputLength": 141,
+      "updates": 63,
+      "rootKids": 2043,
+      "cAstMedianMs": 7.9774,
+      "cAstTimesMs": [
+        11.0488,
+        7.5585,
+        7.3297,
+        7.9774,
+        12.1909
+      ],
+      "cFullMedianMs": 11.1513,
+      "cFullTimesMs": [
+        10.8405,
+        10.9356,
+        11.1983,
+        26.114,
+        11.1513
+      ],
+      "projMedianMs": 3.1739,
+      "projSharePct": 28.5,
+      "bAstMedianMs": 11.2332,
+      "bAstTimesMs": [
+        13.0281,
+        10.9087,
+        11.2332,
+        11.3341,
+        11.1275
+      ],
+      "bFullMedianMs": 13.4202,
+      "bFullTimesMs": [
+        13.4202,
+        14.213,
+        13.9945,
+        11.6821,
+        11.8235
+      ],
+      "bOverCRatio": 1.2,
+      "rereadChars": 605,
+      "createdNodes": 8465,
+      "reusedNodes": 8488
+    }
+  ]
+}

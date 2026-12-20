@@ -1,0 +1,170 @@
+{
+  "ts": "2026-12-20T07:53:26.549Z",
+  "name": "stream",
+  "node": "v26.12.1",
+  "reactMode": "production",
+  "loadavgStart": [
+    2.56,
+    1.45,
+    1.87
+  ],
+  "loadavgEnd": [
+    2.56,
+    1.45,
+    1.87
+  ],
+  "rawProfile": "diag-cpuprof-stream.cpuprofile.gz",
+  "totalSamples": 751,
+  "topHotspots": [
+    {
+      "label": "(garbage collector) @ native:0",
+      "samples": 142,
+      "pct": 18.91,
+      "snippet": null
+    },
+    {
+      "label": "d @ chunk-MRYMJ57J.js:1",
+      "samples": 37,
+      "pct": 4.93,
+      "snippet": "function d(l,g,b,p,y,f){let N=[o(null,0,null,l,!0,!1,0,b,f)],I=Q,A=0;for(;N.length;){let h=N[N.length-1],F=!1;for(;h.rawIdx<h.raw.length;){l"
+    },
+    {
+      "label": "unfinishedControl @ chunk-MRYMJ57J.js:1",
+      "samples": 34,
+      "pct": 4.53,
+      "snippet": null
+    },
+    {
+      "label": "k @ chunk-4NYDFDDV.js:1",
+      "samples": 33,
+      "pct": 4.39,
+      "snippet": "function k(u,d,p,c,t,h,m){let $=d.attributes[\"data-mjx-variant\"]??d.attributes.mathvariant??p;if(t){let P=i(t,$,c);if(P)return P}let y=S(d),"
+    },
+    {
+      "label": "je @ react.js:1",
+      "samples": 31,
+      "pct": 4.13,
+      "snippet": "function je(l,a,f,m){if(a.kind===\"#text\")return a.text;let p=it(a,f);if(p)return p;let g=a.children,r=g.length;if(!r){let I=ae(a,f);return f"
+    },
+    {
+      "label": "G @ chunk-MRYMJ57J.js:1",
+      "samples": 30,
+      "pct": 3.99,
+      "snippet": "function G(w,R){let v=m.length?m.charCodeAt(m.length-1):0,C=w&&v>=55296&&v<=56319?m.length-1:m.length,T=$(C,w);if(T){A=null,h=null;let j=n.l"
+    },
+    {
+      "label": "runTokens @ chunk-MRYMJ57J.js:1",
+      "samples": 23,
+      "pct": 3.06,
+      "snippet": null
+    },
+    {
+      "label": "E @ chunk-4NYDFDDV.js:1",
+      "samples": 22,
+      "pct": 2.93,
+      "snippet": "function E(u){if(!o(u))return u;let d=[],p=k(d,u,\"\",!1,u);for(;d.length;){let t=d[d.length-1],h=!1,m=t.sourceChildren;for(;t.nextIndex<t.chi"
+    },
+    {
+      "label": "o @ chunk-4NYDFDDV.js:1",
+      "samples": 22,
+      "pct": 2.93,
+      "snippet": "function o(u){let d=u.children;if(d.length>te){let t=l.get(d[0]);if(t!==void 0){let h=t.firstNeedsIdx;if(h<d.length&&d[h]===t.children[h])re"
+    },
+    {
+      "label": "(anon) @ [eval1]:1",
+      "samples": 22,
+      "pct": 2.93,
+      "snippet": null
+    },
+    {
+      "label": "s @ chunk-MRYMJ57J.js:1",
+      "samples": 17,
+      "pct": 2.26,
+      "snippet": "function s(l,g,b){let p=i.get(l);p||(p={byForm:[void 0,void 0,void 0]},i.set(l,p)),p.byForm[g]=b}function a(l,g){let b=i.get(l);if(b)for(let"
+    },
+    {
+      "label": "pe @ react.js:1",
+      "samples": 16,
+      "pct": 2.13,
+      "snippet": "function pe(l,a,f,m,p,g,r,C,A,P,I,u,E,h,w){let k=p.length,F=r!==null?dt(g,k,C,A,P,I):g;if(r!==null){if(r.children=p,r.topForest=F,r.lastGen="
+    },
+    {
+      "label": "s @ chunk-4NYDFDDV.js:1",
+      "samples": 16,
+      "pct": 2.13,
+      "snippet": "function s(u,d,p,c){let t=f.get(u);t||(t={},f.set(u,t)),!d&&!p?t.defaultEntry=c:(t.variants||(t.variants=new Map),t.variants.set(`${p?\"1\":\"0"
+    },
+    {
+      "label": "lt @ react.js:1",
+      "samples": 14,
+      "pct": 1.86,
+      "snippet": "function lt(l){b++,d=null,R.length=0,K=null;let a=t.lower(l),f=n.get(a),m=\"0\";if(f!==void 0)if(ee(f)){let r=Ne(f,a.children.length>0&&o!==nu"
+    },
+    {
+      "label": "ot @ react.js:1",
+      "samples": 14,
+      "pct": 1.86,
+      "snippet": "function ot(l,a,f,m){let p=a.length;if(p===1){let u=a[0];if(u.kind===\"#text\")return f[0]=\"\",m[0]=u.text,-1;let E=n.get(u);if(E!==void 0){let"
+    },
+    {
+      "label": "n @ chunk-MRYMJ57J.js:1",
+      "samples": 14,
+      "pct": 1.86,
+      "snippet": "function n(l,g,b,p){let y=i.get(l);if(!y)return;let f=y.byForm[g];if(f&&!(f.funcApps>0&&f.finalPos!==p)&&!(f.hasTokenCellSpacing&&f.depth!=="
+    },
+    {
+      "label": "Je @ react.js:1",
+      "samples": 12,
+      "pct": 1.6,
+      "snippet": "function Je(e,t){let n=t!==void 0?{children:t}:{},i=Object.keys(e);for(let s=0;s<i.length;s++){let o=i[s],d=e[o];o===\"href\"&&d===\"\"||(n[ce[o"
+    },
+    {
+      "label": "xt @ chunk-MRYMJ57J.js:1",
+      "samples": 11,
+      "pct": 1.46,
+      "snippet": "function xt(i,e){i.frames.length=e.frames.length;for(let t=0;t<e.frames.length;t++){let n=e.frames[t],s=n.frame;s.nodes=n.nodesRef,n.nodesRe"
+    },
+    {
+      "label": "compileSourceTextModule @ utils:338",
+      "samples": 10,
+      "pct": 1.33,
+      "snippet": null
+    },
+    {
+      "label": "_e @ react.js:1",
+      "samples": 10,
+      "pct": 1.33,
+      "snippet": "function _e(e,t){if(!e.children.length)return e.text.length>0?e.start:V;if(t){let s=t.get(e);if(s!==void 0)return s}let n=[{node:e,stage:0,a"
+    },
+    {
+      "label": "o @ chunk-MRYMJ57J.js:1",
+      "samples": 9,
+      "pct": 1.2,
+      "snippet": "function o(l,g,b,p,y,f,N,I,A,h=null,F=!0){let M=t.get(p)??0,k=M>=2?M-1:0,D=0,q=0,$=[],G=0,w=f,R=0,v=0,C=0,T=f,S=!f&&p.length>=2&&k>=1;if(S){"
+    },
+    {
+      "label": "jsxProd @ react-jsx-runtime.production.js:14",
+      "samples": 9,
+      "pct": 1.2,
+      "snippet": null
+    },
+    {
+      "label": "registerInputTokens @ chunk-OC42K3DI.js:1",
+      "samples": 8,
+      "pct": 1.07,
+      "snippet": null
+    },
+    {
+      "label": "Ge @ react.js:1",
+      "samples": 8,
+      "pct": 1.07,
+      "snippet": "function Ge(l,a,f,m,p,g,r,C,A,P){let I=l.length,u=0,E=!1,h=-1,w=!1,k=null;for(let c=r;c<C;c++){let x=l[c];if(x.kind===\"#text\"){a[c]=\"\",f[c]="
+    },
+    {
+      "label": "ge @ chunk-MRYMJ57J.js:1",
+      "samples": 8,
+      "pct": 1.07,
+      "snippet": "function ge(i,e,t){if(i.rawAttrs)return e;let n=t===1?\"prefix\":t===2?\"postfix\":\"infix\",s=i.kind===3?Y(i.text,n)?.[3]??{}:{};if(i.kind===3&&e"
+    }
+  ]
+}
