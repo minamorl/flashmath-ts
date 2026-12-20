@@ -1,0 +1,276 @@
+{
+  "ts": "2026-12-20T09:17:47.956Z",
+  "chromium": "159.0.8154.6",
+  "react": "19.2.4",
+  "reactMode": "production-profiling",
+  "viewport": {
+    "width": 900,
+    "height": 240
+  },
+  "epsPx": 0.05,
+  "results": {
+    "mixed-long-display": {
+      "caseId": "mixed-long",
+      "chunker": "token",
+      "steps": 561,
+      "options": {
+        "display": true
+      },
+      "B-batch-partial": {
+        "consoleErrors": 0,
+        "steps": 561,
+        "merrorSteps": 0,
+        "retainedPairs": 107796,
+        "replacedPairs": 56940,
+        "removedNodes": 63,
+        "breakdown": {
+          "retainedZeroMove": 107374,
+          "retainedPureCenteringX": 336,
+          "retainedUniformBaselineY": 17,
+          "retainedContainerGrow": 9,
+          "retainedNumeratorCenter": 0,
+          "retainedTrailingOpenShift": 58,
+          "retainedUnexpected": 2
+        },
+        "maxAbs": {
+          "dx": 29.11,
+          "dy": 39.25,
+          "dw": 20,
+          "dh": 62,
+          "relAnchorDx": 0,
+          "relAnchorDy": 0
+        },
+        "unexpectedSamples": [
+          {
+            "step": 124,
+            "chunk": " t",
+            "path": "/0/8",
+            "tag": "mi",
+            "delta": {
+              "dx": -18,
+              "dy": -3,
+              "dw": 7,
+              "dh": 3
+            },
+            "relAnchor": {
+              "dx": 0,
+              "dy": 0
+            },
+            "mathDelta": {
+              "dx": 0,
+              "dy": 0
+            }
+          },
+          {
+            "step": 456,
+            "chunk": "^2+\\m",
+            "path": "/0/27",
+            "tag": "mi",
+            "delta": {
+              "dx": -18,
+              "dy": -3,
+              "dw": 7,
+              "dh": 3
+            },
+            "relAnchor": {
+              "dx": 0,
+              "dy": 0
+            },
+            "mathDelta": {
+              "dx": 0,
+              "dy": 0
+            }
+          }
+        ]
+      },
+      "C-streaming": {
+        "consoleErrors": 0,
+        "steps": 561,
+        "merrorSteps": 0,
+        "retainedPairs": 164345,
+        "replacedPairs": 393,
+        "removedNodes": 59,
+        "breakdown": {
+          "retainedZeroMove": 163282,
+          "retainedPureCenteringX": 869,
+          "retainedUniformBaselineY": 34,
+          "retainedContainerGrow": 9,
+          "retainedNumeratorCenter": 0,
+          "retainedTrailingOpenShift": 151,
+          "retainedUnexpected": 0
+        },
+        "maxAbs": {
+          "dx": 30.25,
+          "dy": 39.25,
+          "dw": 60.48,
+          "dh": 62,
+          "relAnchorDx": 0,
+          "relAnchorDy": 0
+        },
+        "unexpectedSamples": []
+      }
+    },
+    "denominator-long-display": {
+      "caseId": "denominator-long",
+      "chunker": "token",
+      "steps": 566,
+      "options": {
+        "display": true
+      },
+      "B-batch-partial": {
+        "consoleErrors": 0,
+        "steps": 566,
+        "merrorSteps": 0,
+        "retainedPairs": 41485,
+        "replacedPairs": 125558,
+        "removedNodes": 66,
+        "breakdown": {
+          "retainedZeroMove": 41221,
+          "retainedPureCenteringX": 32,
+          "retainedUniformBaselineY": 28,
+          "retainedContainerGrow": 133,
+          "retainedNumeratorCenter": 49,
+          "retainedTrailingOpenShift": 21,
+          "retainedUnexpected": 1
+        },
+        "maxAbs": {
+          "dx": 20.38,
+          "dy": 35.75,
+          "dw": 40.75,
+          "dh": 55,
+          "relAnchorDx": 0,
+          "relAnchorDy": 0
+        },
+        "unexpectedSamples": [
+          {
+            "step": 152,
+            "chunk": "bf",
+            "path": "/0/0/1/8",
+            "tag": "mi",
+            "delta": {
+              "dx": -18,
+              "dy": -3,
+              "dw": 7,
+              "dh": 3
+            },
+            "relAnchor": {
+              "dx": 0,
+              "dy": 0
+            },
+            "mathDelta": {
+              "dx": 0,
+              "dy": 0
+            }
+          }
+        ]
+      },
+      "C-streaming": {
+        "consoleErrors": 0,
+        "steps": 566,
+        "merrorSteps": 0,
+        "retainedPairs": 166621,
+        "replacedPairs": 423,
+        "removedNodes": 64,
+        "breakdown": {
+          "retainedZeroMove": 164497,
+          "retainedPureCenteringX": 920,
+          "retainedUniformBaselineY": 75,
+          "retainedContainerGrow": 681,
+          "retainedNumeratorCenter": 295,
+          "retainedTrailingOpenShift": 153,
+          "retainedUnexpected": 0
+        },
+        "maxAbs": {
+          "dx": 35.78,
+          "dy": 35.75,
+          "dw": 71.56,
+          "dh": 55,
+          "relAnchorDx": 0,
+          "relAnchorDy": 0
+        },
+        "unexpectedSamples": []
+      }
+    },
+    "mixed-medium-inline": {
+      "caseId": "mixed-medium",
+      "chunker": "token",
+      "steps": 138,
+      "options": {
+        "display": false
+      },
+      "B-batch-partial": {
+        "consoleErrors": 0,
+        "steps": 138,
+        "merrorSteps": 0,
+        "retainedPairs": 6722,
+        "replacedPairs": 3439,
+        "removedNodes": 18,
+        "breakdown": {
+          "retainedZeroMove": 6591,
+          "retainedPureCenteringX": 0,
+          "retainedUniformBaselineY": 37,
+          "retainedContainerGrow": 82,
+          "retainedNumeratorCenter": 0,
+          "retainedTrailingOpenShift": 11,
+          "retainedUnexpected": 1
+        },
+        "maxAbs": {
+          "dx": 18,
+          "dy": 35.75,
+          "dw": 66.22,
+          "dh": 55,
+          "relAnchorDx": 0,
+          "relAnchorDy": 0
+        },
+        "unexpectedSamples": [
+          {
+            "step": 124,
+            "chunk": " t",
+            "path": "/0/8",
+            "tag": "mi",
+            "delta": {
+              "dx": -18,
+              "dy": -3,
+              "dw": 7,
+              "dh": 3
+            },
+            "relAnchor": {
+              "dx": 0,
+              "dy": 0
+            },
+            "mathDelta": {
+              "dx": 0,
+              "dy": 0
+            }
+          }
+        ]
+      },
+      "C-streaming": {
+        "consoleErrors": 0,
+        "steps": 138,
+        "merrorSteps": 0,
+        "retainedPairs": 10060,
+        "replacedPairs": 102,
+        "removedNodes": 16,
+        "breakdown": {
+          "retainedZeroMove": 9877,
+          "retainedPureCenteringX": 0,
+          "retainedUniformBaselineY": 65,
+          "retainedContainerGrow": 82,
+          "retainedNumeratorCenter": 0,
+          "retainedTrailingOpenShift": 36,
+          "retainedUnexpected": 0
+        },
+        "maxAbs": {
+          "dx": 8.88,
+          "dy": 35.75,
+          "dw": 66.22,
+          "dh": 55,
+          "relAnchorDx": 0,
+          "relAnchorDy": 0
+        },
+        "unexpectedSamples": []
+      }
+    }
+  }
+}

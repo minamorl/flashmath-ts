@@ -155,7 +155,12 @@ output to `finish()`.
 - **Open regions re-parsed while unclosed**: inside an unclosed `\text{...}`, an
   unclosed macro argument, or an unclosed environment, the checkpoint stays at
   the start of the open construct and that open region is re-parsed on each
-  update until its closing delimiter arrives.
+  update until its closing delimiter arrives. The same applies to an unclosed
+  `\frac` when `packages` includes `'ams'`: the `ams` package overrides `base`'s
+  `\frac` without inner checkpointing, so an open `\frac` is re-parsed from
+  `\frac` on each update until its closing `}` arrives while prefix/completion
+  parity and reuse of committed subtrees before `\frac` (and after it closes)
+  are preserved.
 - **Batch fallback with dynamic/prior configuration**: when `options.prior` is
   non-empty, or `packages` enables `require`, `autoload`, or `setoptions`, the
   stream parser falls back to batch re-parsing the full accumulated input on
@@ -205,6 +210,27 @@ production profiling build). Incremental streaming (`createReactStreamParser` /
   nodes across 561 updates with `543` provisional-placeholder replacements, `59`
   removals, and `0` `<merror>` steps (`A` produces `407/561` `<merror>` steps and
   replaces/removes `66,781` DOM nodes).
+- **Layout geometry stability (Chromium `159.0.8154.6`, React `19.2.4`
+  production profiling, `900×240` viewport, `0.05 px` tolerance)**: measured on
+  `token`-chunked `mixed-long` (`display: true`, 561 steps), `denominator-long`
+  (`display: true`, 566 steps), and `mixed-medium` (`display: false`, 138 steps)
+  (`1,265` updates total; `bench/streaming/browser-geometry.mjs`). A retained
+  DOM element's step-to-step `getBoundingClientRect()` delta above `0.05 px` is
+  classified as expected movement when it is whole-formula display centering, a
+  uniform vertical baseline shift from a taller construct, a growing container,
+  open-fraction numerator re-centering, or the trailing uncommitted construct,
+  and as unexplained movement otherwise. Across the three workloads, `C` had `0`
+  `<merror>` steps, `341,026` retained element pairs (`918` replaced, `139`
+  removed), `337,656` with zero movement (`<= 0.05 px`), `3,370` expected
+  movements (`1,789` display centering X, `174` uniform baseline Y, `772`
+  container growth, `295` numerator re-centering, `340` trailing construct), and
+  `0` unexplained movements (`mixed-medium` inline had `0` horizontal centering
+  shifts and `0` unexplained movements). On the same three workloads, `B` had
+  `0` `<merror>` steps, `156,003` retained pairs, `185,937` replaced pairs
+  (`147` removed), `155,186` with zero movement, `813` expected movements, and
+  `4` unexplained movements (`2` in `mixed-long`, `1` in `denominator-long`, `1`
+  in `mixed-medium`) where array-length-dependent batch keys reused a prior
+  `<mi>` DOM node for a different sibling.
 - **Batch APIs within measured scope**: on the 15-round interleaved `corpus12`
   and `mixedLong` suite on Node 26 and Node 22 (plus XML/HTML output parity
   across 2,635 conformance fixtures, 222 native cases, and 9 benchmark cases),

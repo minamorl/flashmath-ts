@@ -16,7 +16,7 @@
 - **Host & Hardware**: `Linux 7.0.0-44-generic x86_64 / AMD Ryzen 5 3600 6-Core Processor (12 threads) / 92 GiB RAM`
 - **Toolchains**: Node `v26.12.1`, Node `v22.23.3`, React `19.2.4` (`NODE_ENV=production`), Chromium `159.0.8154.6` (Playwright shell, React production profiling build)
 - **Memory & Isolation**: Every Node command ran sequentially inside `systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0` with no concurrent heavy jobs.
-- **Storage layout**: Git stores `REPORT.md`, `slopes.svg`, representative PNGs (`step-0100` A/C and `step-0561` C), compact JSON summaries (`summary-compact.json`, `batch-ab-*-summary.json`, `browser/summary.json`, `diag-*.json`). Large raw files (`raw.jsonl.gz`, full `summary.json`, full `batch-ab-node*.json` with `rawRuns`, `node22-tests.txt`, `browser/steps-r1.json`, `diag-cpuprof-*.cpuprofile.gz`, and duplicate screenshots) are NOT stored in the repository; they can be regenerated directly with the commands in Section 6.
+- **Storage layout**: Git stores `REPORT.md`, `slopes.svg`, representative PNGs (`step-0100` A/C and `step-0561` C), compact JSON summaries (`summary-compact.json`, `batch-ab-*-summary.json`, `browser/summary.json`, `geometry/summary.json`, `diag-*.json`). Large raw files (`raw.jsonl.gz`, full `summary.json`, full `batch-ab-node*.json` with `rawRuns`, `node22-tests.txt`, `browser/steps-r1.json`, `diag-cpuprof-*.cpuprofile.gz`, and duplicate screenshots) are NOT stored in the repository; they can be regenerated directly with the commands in Section 6.
 
 ---
 
@@ -211,6 +211,33 @@ Load average: `[2.13, 1.41, 1.85]` -> `[2.10, 2.33, 2.17]`.
 
 Screenshot verification: Step 100 (`A` shows `<merror>`, `B`/`C-stream`/`C-StreamingMath` are byte-identical `325190fb...`), Step 280 (`1b7fea33...`, all 4 byte-identical), Step 561 (`ff1180dd...`, all 4 byte-identical).
 
+### Real Browser Geometry Stability (`geometry/summary.json`, Chromium `159.0.8154.6` / React `19.2.4`, viewport `900×240`, `EPS = 0.05 px`)
+
+Measured with `bench/streaming/browser-geometry.mjs` (`NODE_ENV=production`, React production profiling build via `test/fixtures/streaming/replay.mjs`) across three `token`-chunked workloads (`mixed-long` display, `denominator-long` display, and `mixed-medium` inline; 1,265 steps total) comparing `B-batch-partial` (`parseToReact` with `partial: true`) against `C-streaming` (`createReactStreamParser`).
+
+**Movement classification rules for retained DOM elements after mount** (`getBoundingClientRect()` step-to-step deltas `dx, dy, dw, dh`, sub-pixel tolerance `EPS = 0.05 px`):
+- **Zero movement (`retainedZeroMove`)**: `|dx| <= 0.05`, `|dy| <= 0.05`, `|dw| <= 0.05`, and `|dh| <= 0.05`.
+- **Expected movement** (5 mutually exclusive categories evaluated in order):
+  1. **Container growth (`retainedContainerGrow`)**: root `<math>` (`/0`), the open `<mfrac>` (`/0/0`) and open denominator `<mrow>` (`/0/0/1`) in `denominator-*`, or any MathML container (`math`, `mfrac`, `mrow`, `msqrt`, `msup`, `msub`, `msubsup`, `munder`, `mover`, `munderover`) whose width or height grows as children are added.
+  2. **Numerator re-centering (`retainedNumeratorCenter`)**: in `denominator-*`, the numerator (`/0/0/0`) shifting horizontally above the widening denominator while preserving width, height, and vertical offset relative to `<math>`.
+  3. **Display horizontal centering (`retainedPureCenteringX`)**: a retained element with unchanged width/height moving rigidly with the earliest retained committed leaf anchor (`mi`/`mn`/`mo`, excluding `/0/0/0` in `denominator-*`) horizontally (`|dy| <= 0.05`) as display-mode `<math>` re-centers (`0` in inline mode).
+  4. **Uniform baseline shift (`retainedUniformBaselineY`)**: a retained element with unchanged width/height moving rigidly with the committed leaf anchor vertically (`|dy| > 0.05`) when a taller construct (e.g. `\frac` or `\sqrt`) changes overall formula ascent.
+  5. **Trailing uncommitted construct (`retainedTrailingOpenShift`)**: an element inside the still-growing trailing top-level item or its immediate predecessor boundary (`topIdx >= maxTopIdx - 1` within `/0/*`, or `/0/0/1/*` for `denominator-*`).
+- **Unexplained movement (`retainedUnexpected`)**: any retained element outside the categories above — i.e., a committed non-trailing element whose bounding box changes size or moves relative to the committed anchor without belonging to a growing container, centered numerator, or trailing open construct.
+
+| Workload (steps) | Engine | `merror` steps | Retained pairs | Replaced pairs | Removed nodes | Zero move (`<=0.05px`) | Expected (center X / base Y / grow / num / trail) | Unexplained |
+|---|---|---:|---:|---:|---:|---:|---|---:|
+| `mixed-long` `display:true` (561) | `B-batch-partial` | 0 | 107,796 | 56,940 | 63 | 107,374 | X:336 / Y:17 / grow:9 / num:0 / trail:58 | **2** (`step 124, 456`) |
+| `mixed-long` `display:true` (561) | **`C-streaming`** | 0 | **164,345** | **393** | 59 | 163,282 | X:869 / Y:34 / grow:9 / num:0 / trail:151 | **0** |
+| `denominator-long` `display:true` (566) | `B-batch-partial` | 0 | 41,485 | 125,558 | 66 | 41,221 | X:32 / Y:28 / grow:133 / num:49 / trail:21 | **1** (`step 152`) |
+| `denominator-long` `display:true` (566) | **`C-streaming`** | 0 | **166,621** | **423** | 64 | 164,497 | X:920 / Y:75 / grow:681 / num:295 / trail:153 | **0** |
+| `mixed-medium` `display:false` (138) | `B-batch-partial` | 0 | 6,722 | 3,439 | 18 | 6,591 | X:0 / Y:37 / grow:82 / num:0 / trail:11 | **1** (`step 124`) |
+| `mixed-medium` `display:false` (138) | **`C-streaming`** | 0 | **10,060** | **102** | 16 | 9,877 | X:0 / Y:65 / grow:82 / num:0 / trail:36 | **0** |
+| **Total (1,265 steps)** | `B-batch-partial` | 0 | 156,003 | 185,937 | 147 | 155,186 | X:368 / Y:82 / grow:224 / num:49 / trail:90 (813) | **4** |
+| **Total (1,265 steps)** | **`C-streaming`** | 0 | **341,026** | **918** | 139 | 337,656 | X:1,789 / Y:174 / grow:772 / num:295 / trail:340 (3,370) | **0** |
+
+All `4` unexplained movements in `B-batch-partial` (`dx=-18 px, dy=-3 px, dw=+7 px, dh=+3 px`) occur when sibling-array growth shifts `mathMLAstToReact`'s array-length-dependent integer key `start * (len + 1) + i` onto a different `<mi>` sibling, causing React to reuse and jump the prior DOM element. `C-streaming` recorded `0` unexplained movements across all `341,026` retained pairs (`0` console errors across both engines).
+
 ---
 
 ## 6. Reproducible Commands & SHA-256 Checksums
@@ -242,6 +269,10 @@ NODE_ENV=production node bench/streaming/diagnose-p4.mjs --out "$TMPDIR/diag"
 NODE_ENV=production node bench/streaming/browser-measure.mjs \
   --baseline "$TMPDIR/baseline-831fff0/dist/react.js" --out "$TMPDIR/browser" --repeats 3
 
+# Chromium DOM geometry stability measurement
+NODE_ENV=production node bench/streaming/browser-geometry.mjs \
+  --out bench/streaming/evidence-p4b/geometry
+
 # Node 22 full test suite (run with Node v22.23.3 binary)
 /usr/bin/time -f "maxrss_kb=%M" node --test \
   test/*.test.mjs test/packages/*.test.mjs scripts/ci-checks.test.mjs conformance/harness.test.mjs
@@ -257,6 +288,7 @@ d617c75b090a7d2ac60c8bc2543c421e19dd172eb89a561f2468d62bd3c93eb8  bench/streamin
 60e527e5911058dabd0d76aeb0f56812f78dcebf18c52f85a746796716314754  bench/streaming/evidence-p4b/batch-ab-node26-summary.json
 bf6465e0f617cabbfc36c60b9901b800b91c4f807e947f0c88c5d85553e15ec9  bench/streaming/evidence-p4b/batch-ab-node22-summary.json
 37bb5953631f4f119b33a34064c5ec597c553b3adfea26c7aacf0f087e909231  bench/streaming/evidence-p4b/browser/summary.json
+301a167087dcdd72ca4efbc00472912b9eb231aa09ac06cf82ecaf7f43abb3e0  bench/streaming/evidence-p4b/geometry/summary.json
 233ad1c234ebbdcd08158969637c4f5bdfdcb5fcdec9532aa061dd64a5800c43  bench/streaming/evidence-p4b/browser/A-831fff0-batch-step-0100.png
 325190fb9089f9ea95d267a48ee84ac4763b630b9034b3757f61fe3c6da0427b  bench/streaming/evidence-p4b/browser/C-p4b-fix2-stream-step-0100.png
 ff1180ddf8d93cf41567426797a458a0d9c2bd4562bd0139b27d311ddb28633c  bench/streaming/evidence-p4b/browser/C-p4b-fix2-stream-step-0561.png
