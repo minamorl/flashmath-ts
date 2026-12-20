@@ -1,6 +1,6 @@
 # @minamorl/flashmath
 
-TeX to MathML for React. Version 0.1.2.
+TeX to MathML for React. Version 0.2.0.
 
 ## Usage
 
