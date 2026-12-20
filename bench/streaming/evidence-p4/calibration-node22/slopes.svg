@@ -1,0 +1,314 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 702" width="1150" height="702" role="img" aria-labelledby="title desc">
+<title id="title">Streaming math CPU scaling</title>
+<desc id="desc">Log-log plots of CPU time per update and per stream against final input length and final output node count.</desc>
+<style>text{font:11px system-ui,sans-serif}.title{font-size:22px;font-weight:700}.group{font-size:16px;font-weight:700}.label{font-weight:600}.axis,.grid{fill:none;stroke:#a2acb4}.grid{stroke:#dbe1e6}</style>
+<path fill="#fff" d="M0 0h1150v702H0z"/>
+<text x="35" y="34" class="title">Streaming math CPU scaling</text>
+<text x="35" y="55">Log-log axes. Slopes use positive case means. One token-mode update is one simulated token arrival.</text>
+<g transform="translate(15,88)">
+<text class="group" x="20">mixed / token</text>
+<g transform="translate(0,24)">
+<text x="63" y="14" class="label">CPU µs / update</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Input length (UTF-16)</text>
+<text x="63.00" y="146" text-anchor="middle">74</text>
+<text x="160.50" y="146" text-anchor="middle">307</text>
+<text x="258.00" y="146" text-anchor="middle">1270</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">1.43</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">94.3</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">6230</text>
+<text x="63" y="183" fill="#175592">cal-noop · slope n/a (n=1)</text>
+<circle cx="258.00" cy="130.00" r="3.5" fill="#175592"><title>cal-noop mixed-long · Input length (UTF-16) 1274 · CPU µs / update 1.4256684491978608</title></circle>
+<text x="63" y="199" fill="#a74324">cal-const-small · slope -0.52 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,86.12 162.04,107.32 258.00,104.56"/>
+<circle cx="63.00" cy="86.12" r="3.5" fill="#a74324"><title>cal-const-small mixed-short · Input length (UTF-16) 74 · CPU µs / update 47.35757575757576</title></circle>
+<circle cx="162.04" cy="107.32" r="3.5" fill="#a74324"><title>cal-const-small mixed-medium · Input length (UTF-16) 314 · CPU µs / update 8.720289855072464</title></circle>
+<circle cx="258.00" cy="104.56" r="3.5" fill="#a74324"><title>cal-const-small mixed-long · Input length (UTF-16) 1274 · CPU µs / update 10.86595365418895</title></circle>
+<text x="63" y="215" fill="#217352">cal-const · slope -0.45 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="63.00,47.31 162.04,63.06 258.00,63.23"/>
+<circle cx="63.00" cy="47.31" r="3.5" fill="#217352"><title>cal-const mixed-short · Input length (UTF-16) 74 · CPU µs / update 1049.8121212121214</title></circle>
+<circle cx="162.04" cy="63.06" r="3.5" fill="#217352"><title>cal-const mixed-medium · Input length (UTF-16) 314 · CPU µs / update 298.5550724637681</title></circle>
+<circle cx="258.00" cy="63.23" r="3.5" fill="#217352"><title>cal-const mixed-long · Input length (UTF-16) 1274 · CPU µs / update 294.51194295900183</title></circle>
+<text x="63" y="231" fill="#7b3b84">cal-linear · slope 0.97 (n=3)</text>
+<polyline fill="none" stroke="#7b3b84" stroke-width="1.5" points="63.00,75.47 162.04,58.35 258.00,40.71"/>
+<circle cx="63.00" cy="75.47" r="3.5" fill="#7b3b84"><title>cal-linear mixed-short · Input length (UTF-16) 74 · CPU µs / update 110.85454545454544</title></circle>
+<circle cx="162.04" cy="58.35" r="3.5" fill="#7b3b84"><title>cal-linear mixed-medium · Input length (UTF-16) 314 · CPU µs / update 434.85797101449276</title></circle>
+<circle cx="258.00" cy="40.71" r="3.5" fill="#7b3b84"><title>cal-linear mixed-long · Input length (UTF-16) 1274 · CPU µs / update 1778.2057040998218</title></circle>
+<text x="63" y="247" fill="#76600b">cal-quad · slope 1.87 (n=3)</text>
+<polyline fill="none" stroke="#76600b" stroke-width="1.5" points="63.00,91.78 162.04,60.03 258.00,25.00"/>
+<circle cx="63.00" cy="91.78" r="3.5" fill="#76600b"><title>cal-quad mixed-short · Input length (UTF-16) 74 · CPU µs / update 30.13939393939394</title></circle>
+<circle cx="162.04" cy="60.03" r="3.5" fill="#76600b"><title>cal-quad mixed-medium · Input length (UTF-16) 314 · CPU µs / update 380.32463768115946</title></circle>
+<circle cx="258.00" cy="25.00" r="3.5" fill="#76600b"><title>cal-quad mixed-long · Input length (UTF-16) 1274 · CPU µs / update 6232.754367201426</title></circle>
+</g>
+<g transform="translate(280,24)">
+<text x="63" y="14" class="label">CPU µs / stream</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Input length (UTF-16)</text>
+<text x="63.00" y="146" text-anchor="middle">74</text>
+<text x="160.50" y="146" text-anchor="middle">307</text>
+<text x="258.00" y="146" text-anchor="middle">1270</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">800</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">52900</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">3500000</text>
+<text x="63" y="183" fill="#175592">cal-noop · slope n/a (n=1)</text>
+<circle cx="258.00" cy="130.00" r="3.5" fill="#175592"><title>cal-noop mixed-long · Input length (UTF-16) 1274 · CPU µs / stream 799.8</title></circle>
+<text x="63" y="199" fill="#a74324">cal-const-small · slope 0.47 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,121.61 162.04,124.88 258.00,104.56"/>
+<circle cx="63.00" cy="121.61" r="3.5" fill="#a74324"><title>cal-const-small mixed-short · Input length (UTF-16) 74 · CPU µs / stream 1562.8</title></circle>
+<circle cx="162.04" cy="124.88" r="3.5" fill="#a74324"><title>cal-const-small mixed-medium · Input length (UTF-16) 314 · CPU µs / stream 1203.4</title></circle>
+<circle cx="258.00" cy="104.56" r="3.5" fill="#a74324"><title>cal-const-small mixed-long · Input length (UTF-16) 1274 · CPU µs / stream 6095.8</title></circle>
+<text x="63" y="215" fill="#217352">cal-const · slope 0.55 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="63.00,82.80 162.04,80.63 258.00,63.23"/>
+<circle cx="63.00" cy="82.80" r="3.5" fill="#217352"><title>cal-const mixed-short · Input length (UTF-16) 74 · CPU µs / stream 34643.8</title></circle>
+<circle cx="162.04" cy="80.63" r="3.5" fill="#217352"><title>cal-const mixed-medium · Input length (UTF-16) 314 · CPU µs / stream 41200.6</title></circle>
+<circle cx="258.00" cy="63.23" r="3.5" fill="#217352"><title>cal-const mixed-long · Input length (UTF-16) 1274 · CPU µs / stream 165221.2</title></circle>
+<text x="63" y="231" fill="#7b3b84">cal-linear · slope 1.97 (n=3)</text>
+<polyline fill="none" stroke="#7b3b84" stroke-width="1.5" points="63.00,110.96 162.04,75.92 258.00,40.71"/>
+<circle cx="63.00" cy="110.96" r="3.5" fill="#7b3b84"><title>cal-linear mixed-short · Input length (UTF-16) 74 · CPU µs / stream 3658.2</title></circle>
+<circle cx="162.04" cy="75.92" r="3.5" fill="#7b3b84"><title>cal-linear mixed-medium · Input length (UTF-16) 314 · CPU µs / stream 60010.4</title></circle>
+<circle cx="258.00" cy="40.71" r="3.5" fill="#7b3b84"><title>cal-linear mixed-long · Input length (UTF-16) 1274 · CPU µs / stream 997573.4</title></circle>
+<text x="63" y="247" fill="#76600b">cal-quad · slope 2.87 (n=3)</text>
+<polyline fill="none" stroke="#76600b" stroke-width="1.5" points="63.00,127.27 162.04,77.59 258.00,25.00"/>
+<circle cx="63.00" cy="127.27" r="3.5" fill="#76600b"><title>cal-quad mixed-short · Input length (UTF-16) 74 · CPU µs / stream 994.6</title></circle>
+<circle cx="162.04" cy="77.59" r="3.5" fill="#76600b"><title>cal-quad mixed-medium · Input length (UTF-16) 314 · CPU µs / stream 52484.8</title></circle>
+<circle cx="258.00" cy="25.00" r="3.5" fill="#76600b"><title>cal-quad mixed-long · Input length (UTF-16) 1274 · CPU µs / stream 3496575.2</title></circle>
+</g>
+<g transform="translate(560,24)">
+<text x="63" y="14" class="label">CPU µs / update</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Final output nodes</text>
+<text x="63.00" y="146" text-anchor="middle">59</text>
+<text x="160.50" y="146" text-anchor="middle">238</text>
+<text x="258.00" y="146" text-anchor="middle">959</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">1.43</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">94.3</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">6230</text>
+<text x="63" y="183" fill="#175592">cal-noop · slope n/a (n=1)</text>
+<circle cx="258.00" cy="130.00" r="3.5" fill="#175592"><title>cal-noop mixed-long · Final output nodes 959 · CPU µs / update 1.4256684491978608</title></circle>
+<text x="63" y="199" fill="#a74324">cal-const-small · slope -0.53 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,86.12 160.83,107.32 258.00,104.56"/>
+<circle cx="63.00" cy="86.12" r="3.5" fill="#a74324"><title>cal-const-small mixed-short · Final output nodes 59 · CPU µs / update 47.35757575757576</title></circle>
+<circle cx="160.83" cy="107.32" r="3.5" fill="#a74324"><title>cal-const-small mixed-medium · Final output nodes 239 · CPU µs / update 8.720289855072464</title></circle>
+<circle cx="258.00" cy="104.56" r="3.5" fill="#a74324"><title>cal-const-small mixed-long · Final output nodes 959 · CPU µs / update 10.86595365418895</title></circle>
+<text x="63" y="215" fill="#217352">cal-const · slope -0.46 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="63.00,47.31 160.83,63.06 258.00,63.23"/>
+<circle cx="63.00" cy="47.31" r="3.5" fill="#217352"><title>cal-const mixed-short · Final output nodes 59 · CPU µs / update 1049.8121212121214</title></circle>
+<circle cx="160.83" cy="63.06" r="3.5" fill="#217352"><title>cal-const mixed-medium · Final output nodes 239 · CPU µs / update 298.5550724637681</title></circle>
+<circle cx="258.00" cy="63.23" r="3.5" fill="#217352"><title>cal-const mixed-long · Final output nodes 959 · CPU µs / update 294.51194295900183</title></circle>
+<text x="63" y="231" fill="#7b3b84">cal-linear · slope 1.00 (n=3)</text>
+<polyline fill="none" stroke="#7b3b84" stroke-width="1.5" points="63.00,75.47 160.83,58.35 258.00,40.71"/>
+<circle cx="63.00" cy="75.47" r="3.5" fill="#7b3b84"><title>cal-linear mixed-short · Final output nodes 59 · CPU µs / update 110.85454545454544</title></circle>
+<circle cx="160.83" cy="58.35" r="3.5" fill="#7b3b84"><title>cal-linear mixed-medium · Final output nodes 239 · CPU µs / update 434.85797101449276</title></circle>
+<circle cx="258.00" cy="40.71" r="3.5" fill="#7b3b84"><title>cal-linear mixed-long · Final output nodes 959 · CPU µs / update 1778.2057040998218</title></circle>
+<text x="63" y="247" fill="#76600b">cal-quad · slope 1.91 (n=3)</text>
+<polyline fill="none" stroke="#76600b" stroke-width="1.5" points="63.00,91.78 160.83,60.03 258.00,25.00"/>
+<circle cx="63.00" cy="91.78" r="3.5" fill="#76600b"><title>cal-quad mixed-short · Final output nodes 59 · CPU µs / update 30.13939393939394</title></circle>
+<circle cx="160.83" cy="60.03" r="3.5" fill="#76600b"><title>cal-quad mixed-medium · Final output nodes 239 · CPU µs / update 380.32463768115946</title></circle>
+<circle cx="258.00" cy="25.00" r="3.5" fill="#76600b"><title>cal-quad mixed-long · Final output nodes 959 · CPU µs / update 6232.754367201426</title></circle>
+</g>
+<g transform="translate(840,24)">
+<text x="63" y="14" class="label">CPU µs / stream</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Final output nodes</text>
+<text x="63.00" y="146" text-anchor="middle">59</text>
+<text x="160.50" y="146" text-anchor="middle">238</text>
+<text x="258.00" y="146" text-anchor="middle">959</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">800</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">52900</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">3500000</text>
+<text x="63" y="183" fill="#175592">cal-noop · slope n/a (n=1)</text>
+<circle cx="258.00" cy="130.00" r="3.5" fill="#175592"><title>cal-noop mixed-long · Final output nodes 959 · CPU µs / stream 799.8</title></circle>
+<text x="63" y="199" fill="#a74324">cal-const-small · slope 0.49 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,121.61 160.83,124.88 258.00,104.56"/>
+<circle cx="63.00" cy="121.61" r="3.5" fill="#a74324"><title>cal-const-small mixed-short · Final output nodes 59 · CPU µs / stream 1562.8</title></circle>
+<circle cx="160.83" cy="124.88" r="3.5" fill="#a74324"><title>cal-const-small mixed-medium · Final output nodes 239 · CPU µs / stream 1203.4</title></circle>
+<circle cx="258.00" cy="104.56" r="3.5" fill="#a74324"><title>cal-const-small mixed-long · Final output nodes 959 · CPU µs / stream 6095.8</title></circle>
+<text x="63" y="215" fill="#217352">cal-const · slope 0.56 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="63.00,82.80 160.83,80.63 258.00,63.23"/>
+<circle cx="63.00" cy="82.80" r="3.5" fill="#217352"><title>cal-const mixed-short · Final output nodes 59 · CPU µs / stream 34643.8</title></circle>
+<circle cx="160.83" cy="80.63" r="3.5" fill="#217352"><title>cal-const mixed-medium · Final output nodes 239 · CPU µs / stream 41200.6</title></circle>
+<circle cx="258.00" cy="63.23" r="3.5" fill="#217352"><title>cal-const mixed-long · Final output nodes 959 · CPU µs / stream 165221.2</title></circle>
+<text x="63" y="231" fill="#7b3b84">cal-linear · slope 2.01 (n=3)</text>
+<polyline fill="none" stroke="#7b3b84" stroke-width="1.5" points="63.00,110.96 160.83,75.92 258.00,40.71"/>
+<circle cx="63.00" cy="110.96" r="3.5" fill="#7b3b84"><title>cal-linear mixed-short · Final output nodes 59 · CPU µs / stream 3658.2</title></circle>
+<circle cx="160.83" cy="75.92" r="3.5" fill="#7b3b84"><title>cal-linear mixed-medium · Final output nodes 239 · CPU µs / stream 60010.4</title></circle>
+<circle cx="258.00" cy="40.71" r="3.5" fill="#7b3b84"><title>cal-linear mixed-long · Final output nodes 959 · CPU µs / stream 997573.4</title></circle>
+<text x="63" y="247" fill="#76600b">cal-quad · slope 2.93 (n=3)</text>
+<polyline fill="none" stroke="#76600b" stroke-width="1.5" points="63.00,127.27 160.83,77.59 258.00,25.00"/>
+<circle cx="63.00" cy="127.27" r="3.5" fill="#76600b"><title>cal-quad mixed-short · Final output nodes 59 · CPU µs / stream 994.6</title></circle>
+<circle cx="160.83" cy="77.59" r="3.5" fill="#76600b"><title>cal-quad mixed-medium · Final output nodes 239 · CPU µs / stream 52484.8</title></circle>
+<circle cx="258.00" cy="25.00" r="3.5" fill="#76600b"><title>cal-quad mixed-long · Final output nodes 959 · CPU µs / stream 3496575.2</title></circle>
+</g>
+</g>
+<g transform="translate(15,395)">
+<text class="group" x="20">mixed / 1char</text>
+<g transform="translate(0,24)">
+<text x="63" y="14" class="label">CPU µs / update</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Input length (UTF-16)</text>
+<text x="63.00" y="146" text-anchor="middle">74</text>
+<text x="160.50" y="146" text-anchor="middle">307</text>
+<text x="258.00" y="146" text-anchor="middle">1270</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">0.635</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">62.8</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">6210</text>
+<text x="63" y="183" fill="#175592">cal-noop · slope -0.51 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,113.42 162.04,115.99 258.00,130.00"/>
+<circle cx="63.00" cy="113.42" r="3.5" fill="#175592"><title>cal-noop mixed-short · Input length (UTF-16) 74 · CPU µs / update 2.708108108108108</title></circle>
+<circle cx="162.04" cy="115.99" r="3.5" fill="#175592"><title>cal-noop mixed-medium · Input length (UTF-16) 314 · CPU µs / update 2.164331210191083</title></circle>
+<circle cx="258.00" cy="130.00" r="3.5" fill="#175592"><title>cal-noop mixed-long · Input length (UTF-16) 1274 · CPU µs / update 0.6350078492935636</title></circle>
+<text x="63" y="199" fill="#a74324">cal-const-small · slope -0.02 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,92.98 162.04,93.62 258.00,93.55"/>
+<circle cx="63.00" cy="92.98" r="3.5" fill="#a74324"><title>cal-const-small mixed-short · Input length (UTF-16) 74 · CPU µs / update 16.2</title></circle>
+<circle cx="162.04" cy="93.62" r="3.5" fill="#a74324"><title>cal-const-small mixed-medium · Input length (UTF-16) 314 · CPU µs / update 15.322292993630573</title></circle>
+<circle cx="258.00" cy="93.55" r="3.5" fill="#a74324"><title>cal-const-small mixed-long · Input length (UTF-16) 1274 · CPU µs / update 15.420251177394036</title></circle>
+<text x="63" y="215" fill="#217352">cal-const · slope 0.01 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="63.00,60.22 162.04,59.76 258.00,59.78"/>
+<circle cx="63.00" cy="60.22" r="3.5" fill="#217352"><title>cal-const mixed-short · Input length (UTF-16) 74 · CPU µs / update 284.8081081081081</title></circle>
+<circle cx="162.04" cy="59.76" r="3.5" fill="#217352"><title>cal-const mixed-medium · Input length (UTF-16) 314 · CPU µs / update 296.5146496815287</title></circle>
+<circle cx="258.00" cy="59.78" r="3.5" fill="#217352"><title>cal-const mixed-long · Input length (UTF-16) 1274 · CPU µs / update 295.9551020408163</title></circle>
+<text x="63" y="231" fill="#7b3b84">cal-linear · slope 1.00 (n=3)</text>
+<polyline fill="none" stroke="#7b3b84" stroke-width="1.5" points="63.00,71.72 162.04,55.78 258.00,39.31"/>
+<circle cx="63.00" cy="71.72" r="3.5" fill="#7b3b84"><title>cal-linear mixed-short · Input length (UTF-16) 74 · CPU µs / update 104.12702702702703</title></circle>
+<circle cx="162.04" cy="55.78" r="3.5" fill="#7b3b84"><title>cal-linear mixed-medium · Input length (UTF-16) 314 · CPU µs / update 419.815923566879</title></circle>
+<circle cx="258.00" cy="39.31" r="3.5" fill="#7b3b84"><title>cal-linear mixed-long · Input length (UTF-16) 1274 · CPU µs / update 1775.1541601255885</title></circle>
+<text x="63" y="247" fill="#76600b">cal-quad · slope 2.00 (n=3)</text>
+<polyline fill="none" stroke="#76600b" stroke-width="1.5" points="63.00,89.91 162.04,56.93 258.00,25.00"/>
+<circle cx="63.00" cy="89.91" r="3.5" fill="#76600b"><title>cal-quad mixed-short · Input length (UTF-16) 74 · CPU µs / update 21.197297297297297</title></circle>
+<circle cx="162.04" cy="56.93" r="3.5" fill="#76600b"><title>cal-quad mixed-medium · Input length (UTF-16) 314 · CPU µs / update 379.7955414012739</title></circle>
+<circle cx="258.00" cy="25.00" r="3.5" fill="#76600b"><title>cal-quad mixed-long · Input length (UTF-16) 1274 · CPU µs / update 6206.65431711146</title></circle>
+</g>
+<g transform="translate(280,24)">
+<text x="63" y="14" class="label">CPU µs / stream</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Input length (UTF-16)</text>
+<text x="63.00" y="146" text-anchor="middle">74</text>
+<text x="160.50" y="146" text-anchor="middle">307</text>
+<text x="258.00" y="146" text-anchor="middle">1270</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">200</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">39800</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">7910000</text>
+<text x="63" y="183" fill="#175592">cal-noop · slope 0.49 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,130.00 162.04,117.88 258.00,116.15"/>
+<circle cx="63.00" cy="130.00" r="3.5" fill="#175592"><title>cal-noop mixed-short · Input length (UTF-16) 74 · CPU µs / stream 200.4</title></circle>
+<circle cx="162.04" cy="117.88" r="3.5" fill="#175592"><title>cal-noop mixed-medium · Input length (UTF-16) 314 · CPU µs / stream 679.6</title></circle>
+<circle cx="258.00" cy="116.15" r="3.5" fill="#175592"><title>cal-noop mixed-long · Input length (UTF-16) 1274 · CPU µs / stream 809</title></circle>
+<text x="63" y="199" fill="#a74324">cal-const-small · slope 0.98 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,112.25 162.04,98.47 258.00,84.51"/>
+<circle cx="63.00" cy="112.25" r="3.5" fill="#a74324"><title>cal-const-small mixed-short · Input length (UTF-16) 74 · CPU µs / stream 1198.8</title></circle>
+<circle cx="162.04" cy="98.47" r="3.5" fill="#a74324"><title>cal-const-small mixed-medium · Input length (UTF-16) 314 · CPU µs / stream 4811.2</title></circle>
+<circle cx="258.00" cy="84.51" r="3.5" fill="#a74324"><title>cal-const-small mixed-long · Input length (UTF-16) 1274 · CPU µs / stream 19645.4</title></circle>
+<text x="63" y="215" fill="#217352">cal-const · slope 1.01 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="63.00,83.81 162.04,69.07 258.00,55.19"/>
+<circle cx="63.00" cy="83.81" r="3.5" fill="#217352"><title>cal-const mixed-short · Input length (UTF-16) 74 · CPU µs / stream 21075.8</title></circle>
+<circle cx="162.04" cy="69.07" r="3.5" fill="#217352"><title>cal-const mixed-medium · Input length (UTF-16) 314 · CPU µs / stream 93105.6</title></circle>
+<circle cx="258.00" cy="55.19" r="3.5" fill="#217352"><title>cal-const mixed-long · Input length (UTF-16) 1274 · CPU µs / stream 377046.8</title></circle>
+<text x="63" y="231" fill="#7b3b84">cal-linear · slope 2.00 (n=3)</text>
+<polyline fill="none" stroke="#7b3b84" stroke-width="1.5" points="63.00,93.79 162.04,65.62 258.00,37.42"/>
+<circle cx="63.00" cy="93.79" r="3.5" fill="#7b3b84"><title>cal-linear mixed-short · Input length (UTF-16) 74 · CPU µs / stream 7705.4</title></circle>
+<circle cx="162.04" cy="65.62" r="3.5" fill="#7b3b84"><title>cal-linear mixed-medium · Input length (UTF-16) 314 · CPU µs / stream 131822.2</title></circle>
+<circle cx="258.00" cy="37.42" r="3.5" fill="#7b3b84"><title>cal-linear mixed-long · Input length (UTF-16) 1274 · CPU µs / stream 2261546.4</title></circle>
+<text x="63" y="247" fill="#76600b">cal-quad · slope 3.00 (n=3)</text>
+<polyline fill="none" stroke="#76600b" stroke-width="1.5" points="63.00,109.59 162.04,66.61 258.00,25.00"/>
+<circle cx="63.00" cy="109.59" r="3.5" fill="#76600b"><title>cal-quad mixed-short · Input length (UTF-16) 74 · CPU µs / stream 1568.6</title></circle>
+<circle cx="162.04" cy="66.61" r="3.5" fill="#76600b"><title>cal-quad mixed-medium · Input length (UTF-16) 314 · CPU µs / stream 119255.8</title></circle>
+<circle cx="258.00" cy="25.00" r="3.5" fill="#76600b"><title>cal-quad mixed-long · Input length (UTF-16) 1274 · CPU µs / stream 7907277.6</title></circle>
+</g>
+<g transform="translate(560,24)">
+<text x="63" y="14" class="label">CPU µs / update</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Final output nodes</text>
+<text x="63.00" y="146" text-anchor="middle">59</text>
+<text x="160.50" y="146" text-anchor="middle">238</text>
+<text x="258.00" y="146" text-anchor="middle">959</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">0.635</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">62.8</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">6210</text>
+<text x="63" y="183" fill="#175592">cal-noop · slope -0.52 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,113.42 160.83,115.99 258.00,130.00"/>
+<circle cx="63.00" cy="113.42" r="3.5" fill="#175592"><title>cal-noop mixed-short · Final output nodes 59 · CPU µs / update 2.708108108108108</title></circle>
+<circle cx="160.83" cy="115.99" r="3.5" fill="#175592"><title>cal-noop mixed-medium · Final output nodes 239 · CPU µs / update 2.164331210191083</title></circle>
+<circle cx="258.00" cy="130.00" r="3.5" fill="#175592"><title>cal-noop mixed-long · Final output nodes 959 · CPU µs / update 0.6350078492935636</title></circle>
+<text x="63" y="199" fill="#a74324">cal-const-small · slope -0.02 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,92.98 160.83,93.62 258.00,93.55"/>
+<circle cx="63.00" cy="92.98" r="3.5" fill="#a74324"><title>cal-const-small mixed-short · Final output nodes 59 · CPU µs / update 16.2</title></circle>
+<circle cx="160.83" cy="93.62" r="3.5" fill="#a74324"><title>cal-const-small mixed-medium · Final output nodes 239 · CPU µs / update 15.322292993630573</title></circle>
+<circle cx="258.00" cy="93.55" r="3.5" fill="#a74324"><title>cal-const-small mixed-long · Final output nodes 959 · CPU µs / update 15.420251177394036</title></circle>
+<text x="63" y="215" fill="#217352">cal-const · slope 0.01 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="63.00,60.22 160.83,59.76 258.00,59.78"/>
+<circle cx="63.00" cy="60.22" r="3.5" fill="#217352"><title>cal-const mixed-short · Final output nodes 59 · CPU µs / update 284.8081081081081</title></circle>
+<circle cx="160.83" cy="59.76" r="3.5" fill="#217352"><title>cal-const mixed-medium · Final output nodes 239 · CPU µs / update 296.5146496815287</title></circle>
+<circle cx="258.00" cy="59.78" r="3.5" fill="#217352"><title>cal-const mixed-long · Final output nodes 959 · CPU µs / update 295.9551020408163</title></circle>
+<text x="63" y="231" fill="#7b3b84">cal-linear · slope 1.02 (n=3)</text>
+<polyline fill="none" stroke="#7b3b84" stroke-width="1.5" points="63.00,71.72 160.83,55.78 258.00,39.31"/>
+<circle cx="63.00" cy="71.72" r="3.5" fill="#7b3b84"><title>cal-linear mixed-short · Final output nodes 59 · CPU µs / update 104.12702702702703</title></circle>
+<circle cx="160.83" cy="55.78" r="3.5" fill="#7b3b84"><title>cal-linear mixed-medium · Final output nodes 239 · CPU µs / update 419.815923566879</title></circle>
+<circle cx="258.00" cy="39.31" r="3.5" fill="#7b3b84"><title>cal-linear mixed-long · Final output nodes 959 · CPU µs / update 1775.1541601255885</title></circle>
+<text x="63" y="247" fill="#76600b">cal-quad · slope 2.04 (n=3)</text>
+<polyline fill="none" stroke="#76600b" stroke-width="1.5" points="63.00,89.91 160.83,56.93 258.00,25.00"/>
+<circle cx="63.00" cy="89.91" r="3.5" fill="#76600b"><title>cal-quad mixed-short · Final output nodes 59 · CPU µs / update 21.197297297297297</title></circle>
+<circle cx="160.83" cy="56.93" r="3.5" fill="#76600b"><title>cal-quad mixed-medium · Final output nodes 239 · CPU µs / update 379.7955414012739</title></circle>
+<circle cx="258.00" cy="25.00" r="3.5" fill="#76600b"><title>cal-quad mixed-long · Final output nodes 959 · CPU µs / update 6206.65431711146</title></circle>
+</g>
+<g transform="translate(840,24)">
+<text x="63" y="14" class="label">CPU µs / stream</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Final output nodes</text>
+<text x="63.00" y="146" text-anchor="middle">59</text>
+<text x="160.50" y="146" text-anchor="middle">238</text>
+<text x="258.00" y="146" text-anchor="middle">959</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">200</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">39800</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">7910000</text>
+<text x="63" y="183" fill="#175592">cal-noop · slope 0.50 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,130.00 160.83,117.88 258.00,116.15"/>
+<circle cx="63.00" cy="130.00" r="3.5" fill="#175592"><title>cal-noop mixed-short · Final output nodes 59 · CPU µs / stream 200.4</title></circle>
+<circle cx="160.83" cy="117.88" r="3.5" fill="#175592"><title>cal-noop mixed-medium · Final output nodes 239 · CPU µs / stream 679.6</title></circle>
+<circle cx="258.00" cy="116.15" r="3.5" fill="#175592"><title>cal-noop mixed-long · Final output nodes 959 · CPU µs / stream 809</title></circle>
+<text x="63" y="199" fill="#a74324">cal-const-small · slope 1.00 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,112.25 160.83,98.47 258.00,84.51"/>
+<circle cx="63.00" cy="112.25" r="3.5" fill="#a74324"><title>cal-const-small mixed-short · Final output nodes 59 · CPU µs / stream 1198.8</title></circle>
+<circle cx="160.83" cy="98.47" r="3.5" fill="#a74324"><title>cal-const-small mixed-medium · Final output nodes 239 · CPU µs / stream 4811.2</title></circle>
+<circle cx="258.00" cy="84.51" r="3.5" fill="#a74324"><title>cal-const-small mixed-long · Final output nodes 959 · CPU µs / stream 19645.4</title></circle>
+<text x="63" y="215" fill="#217352">cal-const · slope 1.03 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="63.00,83.81 160.83,69.07 258.00,55.19"/>
+<circle cx="63.00" cy="83.81" r="3.5" fill="#217352"><title>cal-const mixed-short · Final output nodes 59 · CPU µs / stream 21075.8</title></circle>
+<circle cx="160.83" cy="69.07" r="3.5" fill="#217352"><title>cal-const mixed-medium · Final output nodes 239 · CPU µs / stream 93105.6</title></circle>
+<circle cx="258.00" cy="55.19" r="3.5" fill="#217352"><title>cal-const mixed-long · Final output nodes 959 · CPU µs / stream 377046.8</title></circle>
+<text x="63" y="231" fill="#7b3b84">cal-linear · slope 2.04 (n=3)</text>
+<polyline fill="none" stroke="#7b3b84" stroke-width="1.5" points="63.00,93.79 160.83,65.62 258.00,37.42"/>
+<circle cx="63.00" cy="93.79" r="3.5" fill="#7b3b84"><title>cal-linear mixed-short · Final output nodes 59 · CPU µs / stream 7705.4</title></circle>
+<circle cx="160.83" cy="65.62" r="3.5" fill="#7b3b84"><title>cal-linear mixed-medium · Final output nodes 239 · CPU µs / stream 131822.2</title></circle>
+<circle cx="258.00" cy="37.42" r="3.5" fill="#7b3b84"><title>cal-linear mixed-long · Final output nodes 959 · CPU µs / stream 2261546.4</title></circle>
+<text x="63" y="247" fill="#76600b">cal-quad · slope 3.06 (n=3)</text>
+<polyline fill="none" stroke="#76600b" stroke-width="1.5" points="63.00,109.59 160.83,66.61 258.00,25.00"/>
+<circle cx="63.00" cy="109.59" r="3.5" fill="#76600b"><title>cal-quad mixed-short · Final output nodes 59 · CPU µs / stream 1568.6</title></circle>
+<circle cx="160.83" cy="66.61" r="3.5" fill="#76600b"><title>cal-quad mixed-medium · Final output nodes 239 · CPU µs / stream 119255.8</title></circle>
+<circle cx="258.00" cy="25.00" r="3.5" fill="#76600b"><title>cal-quad mixed-long · Final output nodes 959 · CPU µs / stream 7907277.6</title></circle>
+</g>
+</g>
+</svg>

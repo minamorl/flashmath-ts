@@ -3,8 +3,10 @@ import type { TexPackage, TexEnvironment } from "./types.js";
 import type { Token } from "../scanner.js";
 import type { Definition } from "../symbols.js";
 import { K } from "../ast.js";
+import type { Node } from "../ast.js";
+import { copyPackageMark } from "../package-mark.js";
 import { C, definitions } from "../symbols.js";
-import { scan, raw, spelling, builtin } from "../scanner.js";
+import { scan, raw, spelling, builtin, space } from "../scanner.js";
 import {
   em,
   operator,
@@ -34,7 +36,7 @@ function executeBase(parser: Parser, t: Token, d: Definition, id: number) {
             : [n],
         ),
       ),
-    );
+    false, "", true);
     parser.f.font = font;
     parser.f.multi = true;
     return;
@@ -55,7 +57,7 @@ function executeBase(parser: Parser, t: Token, d: Definition, id: number) {
       if (args[2] === f.level) delete attrs.scriptlevel;
       if (args[1] === f.display) delete attrs.displaystyle;
     }
-    parser.frame(f.stop, false, (n) => {
+    parser.frame(f.stop, false, (n, incomplete) => {
       parser.frames.push(f);
       f.nodes = [
         ...existing,
@@ -63,9 +65,10 @@ function executeBase(parser: Parser, t: Token, d: Definition, id: number) {
           ? [parser.node(K.mstyle, n, "", attrs)]
           : n),
       ];
-      parser.close();
+      parser.close(incomplete);
     });
     parser.frames.splice(parser.frames.length - 2, 1);
+    parser.f.snapshottable = Boolean(f.snapshottable && !f.table);
     parser.f.display = d.type === "SetStyle" ? Boolean(args[1]) : f.display;
     parser.f.level = d.type === "SetStyle" ? Number(args[2]) : f.level;
     return;
@@ -86,7 +89,7 @@ function executeBase(parser: Parser, t: Token, d: Definition, id: number) {
   }
   if (d.type === "HBox") {
     parser.renderText(
-      parser.argumentSpan(),
+      parser.argumentSpan(parser.currentCommand, "text"),
       String(args[1] ?? parser.f.font),
       args[0] === 0,
     );
@@ -113,7 +116,7 @@ function executeBase(parser: Parser, t: Token, d: Definition, id: number) {
       const mo = parser.node(K.mo, [], glyph, a);
       const mover = parser.node(K.mover, [n, mo]);
       parser.append(parser.atom([mover]));
-    });
+    }, false, "", true);
     return;
   }
   if (d.type === "UnderOver") {
@@ -134,7 +137,7 @@ function executeBase(parser: Parser, t: Token, d: Definition, id: number) {
         w.limits = 2;
         parser.append(w);
       } else parser.append(x);
-    });
+    }, false, "", true);
     return;
   }
   if (d.type === "MakeBig") {
@@ -162,10 +165,10 @@ function executeBase(parser: Parser, t: Token, d: Definition, id: number) {
     });
     return;
   }
-  baseCommand(parser, id, name);
+  baseCommand(parser, t, id, name);
   return;
 }
-function baseCommand(parser: Parser, id: number, name: string) {
+function baseCommand(parser: Parser, t: Token, id: number, name: string) {
   switch (id) {
     case C.newcolumntype: {
       const name = raw(parser.tokensArgument()),
@@ -210,6 +213,18 @@ function baseCommand(parser: Parser, id: number, name: string) {
     case C.buildrel: {
       const top = parser.tokensArgument();
       parser.stream.skip();
+      if (parser.options.partial) {
+        parser.waitForInput(parser.stream.peek());
+        const peek = parser.stream.peek()!;
+        if (
+          peek[0] === -1 &&
+          peek[3] === parser.source &&
+          peek[2] === parser.source.length &&
+          "over".startsWith(spelling(peek)) &&
+          spelling(peek) !== "over"
+        )
+          parser.waitForInput(undefined);
+      }
       if (builtin(parser.stream.next()!) !== C.over)
         parser.error("Missing \\over for \\buildrel");
       parser.argument((base) =>
@@ -308,43 +323,91 @@ function baseCommand(parser: Parser, id: number, name: string) {
       return;
     }
     case C.frac:
-      parser.args(2, (n) => parser.append(parser.node(K.mfrac, n)));
+      parser.args(2, (n) => parser.append(parser.node(K.mfrac, n)), "", true);
       return;
     case C.sqrt: {
-      let root = parser.optional();
-      const shift:Attrs={};
-      if(root) {
-        const input=raw(root), seen=new Set<string>();
-        root=scan(input.replace(/\\(leftroot|uproot)\s*(?:\{([^}]*)\}|([^\s{}]+))/g,(_,name,group,bare)=>{
-          if(seen.has(name))parser.error(`Multiple use of \\${name}`);seen.add(name);
-          const value=group??bare;if(!/^[+-]?\d+$/.test(value))parser.error(`The argument to \\${name} must be an integer`);
-          const em=Number(value)/15,amount=(em>=0?"+":"")+em+"em";
-          if(name==="leftroot")shift.width=amount;else {shift.voffset=amount;shift.height=amount;}
-          return "";
-        }));
+      let root = parser.optional("math");
+      const incomplete = root?.incomplete;
+      const shift: Attrs = {};
+      if (root) {
+        const filtered: Token[] = [], seen = new Set<string>();
+        for (let i = 0; i < root.length; ) {
+          const cmd = builtin(root[i]);
+          if (cmd === C.leftroot || cmd === C.uproot) {
+            const cmdName = spelling(root[i]);
+            let j = i + 1;
+            while (j < root.length && space(root[j][0])) j++;
+            if (j === root.length) {
+              if (incomplete) break;
+              filtered.push(root[i++]);
+              continue;
+            }
+            let value: string | undefined, nextIndex = j;
+            if (root[j][0] === 123) {
+              let k = j + 1;
+              while (k < root.length && root[k][0] !== 125) k++;
+              if (k === root.length) {
+                if (incomplete) break;
+                filtered.push(root[i++]);
+                continue;
+              }
+              value = raw(root.slice(j + 1, k));
+              nextIndex = k + 1;
+            } else if (root[j][0] !== 125) {
+              let k = j;
+              while (k < root.length && !space(root[k][0]) && root[k][0] !== 123 && root[k][0] !== 125) k++;
+              const bare = raw(root.slice(j, k));
+              if (incomplete && k === root.length && /^[+-]$/.test(bare)) break;
+              value = bare;
+              nextIndex = k;
+            }
+            if (value !== undefined) {
+              if (seen.has(cmdName)) parser.error(`Multiple use of \\${cmdName}`);
+              seen.add(cmdName);
+              if (!/^[+-]?\d+$/.test(value)) parser.error(`The argument to \\${cmdName} must be an integer`);
+              const em = Number(value) / 15, amount = (em >= 0 ? "+" : "") + em + "em";
+              if (cmdName === "leftroot") shift.width = amount;
+              else { shift.voffset = amount; shift.height = amount; }
+              i = nextIndex;
+              continue;
+            }
+          }
+          filtered.push(root[i++]);
+        }
+        root = filtered;
       }
       parser.argument((n) => {
         if (root)
           parser.parseTokens(root, (r) =>
             parser.append(parser.node(K.mroot, [n, Object.keys(shift).length ? parser.node(K.mpadded,[r],"",shift) : r])),
+            incomplete,
           );
         else
           parser.append(
             parser.node(K.msqrt, n.kind === K.mrow && n.inferred ? n.children : [n]),
           );
-      });
+      }, false, "", true);
       return;
     }
     case C.root: {
       const root: Token[] = [];
-      let depth=0;
-      while(parser.stream.peek()) {
-        const next=parser.stream.next()!;
+      let depth=0, foundOf=false;
+      for (;;) {
+        const next = parser.stream.peek();
+        if (!next || next[0] === 0) break;
+        parser.stream.next();
         if(next[0]===123)depth++;if(next[0]===125&&--depth<0)parser.error("Extra close brace while looking for \\of");
-        if(depth===0&&builtin(next)===C.of)break;
+        if (depth === 0 && builtin(next) === C.of) { foundOf = true; break; }
         root.push(next);
       }
-      if (!parser.stream.peek() || depth) parser.error("Could not find \\of for \\root");
+      if (!foundOf || !parser.stream.peek() || parser.stream.peek()![0] === 0) {
+        if (!parser.atPartialEnd(parser.stream.peek())) parser.error("Could not find \\of for \\root");
+        if (!foundOf) {
+          parser.parseTokens(root, index =>
+            parser.append(parser.node(K.mroot, [parser.row([]), index])), true);
+          return;
+        }
+      }
       parser.argument((n) =>
         parser.parseTokens(root, (r) =>
           parser.append(parser.node(K.mroot, [n, r])),
@@ -357,18 +420,24 @@ function baseCommand(parser: Parser, id: number, name: string) {
       parser.frame(
         -4,
         false,
-        (n) =>
+        (n, incomplete) =>
           parser.append(
             parser.atom(
-              [parser.delimiterNode(delim, "", "OPEN"), ...n],
+              [
+                parser.delimiterNode(delim, "", "OPEN"),
+                ...n,
+                ...(incomplete ? [parser.delimiterNode("", "", "CLOSE")] : []),
+              ],
               "INNER",
             ),
           ),
         "left",
       );
+      parser.f.snapshottable = true;
       return;
     }
     case C.right: {
+      if (parser.f.env !== "left" && parser.unfinishedControl(t, name)) return;
       const delim = parser.delimiter();
       if (parser.f.env !== "left") parser.error("Missing \\left or extra \\right");
       parser.f.nodes.push(parser.delimiterNode(delim, "", "CLOSE"));
@@ -431,7 +500,10 @@ function baseCommand(parser: Parser, id: number, name: string) {
     case C.atopwithdelims:
     case C.abovewithdelims: {
       const f = parser.f;
-      if (f.fraction) parser.error(`Ambiguous use of \\${name}`);
+      if (f.fraction) {
+        if (parser.unfinishedControl(t, name)) return;
+        parser.error(`Ambiguous use of \\${name}`);
+      }
       let left = "",
         right = "";
       if (name.includes("withdelims")) {
@@ -462,31 +534,33 @@ function baseCommand(parser: Parser, id: number, name: string) {
     case C.text:
     case C.mbox:
     case C.hbox:
-      parser.renderText(parser.argumentSpan(), parser.f.font, id !== C.text);
+      parser.renderText(parser.argumentSpan(parser.currentCommand, "text"), parser.f.font, id !== C.text);
       return;
     case C.limits:
     case C.nolimits:
     case C.displaylimits: {
-      const n = parser.f.nodes.at(-1);
-      if (!n) parser.error(`\\${name} is allowed only on operators`);
-      const b = [
+      const origN = parser.f.nodes.at(-1);
+      if (!origN) parser.error(`\\${name} is allowed only on operators`);
+      const isScript = [
         K.msub,
         K.msup,
         K.msubsup,
         K.munder,
         K.mover,
         K.munderover,
-      ].includes(n.kind)
-        ? n.children[0]
-        : n;
-      if (!b.limits && !b.op && !(b.kind === K.mo && operator(b.text)?.[3]?.largeop)) parser.error(`\\${name} is allowed only on operators`);
-      b.limits = id === C.nolimits ? -1 : id === C.limits ? 2 : 1;
-      if (id === C.limits && b.kind === K.mo)
-        b.attributes.movablelimits = "false";
-      if (id === C.nolimits && b.kind === K.mo) b.attributes.movablelimits = 'false';
-      n.limits = b.limits;
-      if (n !== b) {
-        const under = b.limits > 0;
+      ].includes(origN.kind);
+      const origB = isScript ? origN.children[0] : origN;
+      if (!origB.limits && !origB.op && !(origB.kind === K.mo && operator(origB.text)?.[3]?.largeop)) parser.error(`\\${name} is allowed only on operators`);
+      const nextLimits = id === C.nolimits ? -1 : id === C.limits ? 2 : 1;
+      const bAttrs =
+        (id === C.limits || id === C.nolimits) && origB.kind === K.mo
+          ? { ...origB.attributes, movablelimits: "false" }
+          : origB.attributes;
+      const b: Node = { ...origB, attributes: bAttrs, limits: nextLimits };
+      copyPackageMark(origB, b);
+      let n: Node;
+      if (isScript) {
+        const under = nextLimits > 0;
         const map: Partial<Record<K, K>> = under
           ? { [K.msub]: K.munder, [K.msup]: K.mover, [K.msubsup]: K.munderover }
           : {
@@ -494,8 +568,17 @@ function baseCommand(parser: Parser, id: number, name: string) {
               [K.mover]: K.msup,
               [K.munderover]: K.msubsup,
             };
-        n.kind = map[n.kind] ?? n.kind;
+        n = {
+          ...origN,
+          kind: map[origN.kind] ?? origN.kind,
+          limits: nextLimits,
+          children: [b, ...origN.children.slice(1)],
+        };
+        copyPackageMark(origN, n);
+      } else {
+        n = b;
       }
+      parser.f.nodes[parser.f.nodes.length - 1] = n;
       return;
     }
     case C.not:
@@ -643,7 +726,7 @@ function baseCommand(parser: Parser, id: number, name: string) {
             id === C.vphantom ? { width: "0" } : { height: "0", depth: "0" },
           );
         parser.append(parser.atom([result]));
-      });
+      }, false, "", true);
       return;
     case C.smash: {
       const opt = raw(parser.optional() ?? []);
@@ -662,7 +745,7 @@ function baseCommand(parser: Parser, id: number, name: string) {
             ),
           ]),
         ),
-      );
+      false, "", true);
       return;
     }
     case C.llap:
@@ -682,7 +765,7 @@ function baseCommand(parser: Parser, id: number, name: string) {
             ),
           ]),
         ),
-      );
+      false, "", true);
       return;
     case C.raise:
     case C.lower:
@@ -690,6 +773,7 @@ function baseCommand(parser: Parser, id: number, name: string) {
     case C.moveright: {
       let amount = parser.dimension();
       parser.stream.skip();
+      if (parser.options.partial) parser.waitForInput(parser.stream.peek());
       if (!parser.stream.peek()) parser.error(`Missing box for \\${name}`);
       if (id === C.lower || id === C.moveleft)
         amount = amount.startsWith("-") ? amount.slice(1) : "-" + amount;
@@ -782,7 +866,10 @@ function baseCommand(parser: Parser, id: number, name: string) {
             : "right";
       return;
     case C.cr:
-      if (!parser.f.table) parser.error("Misplaced \\cr");
+      if (!parser.f.table) {
+        if (parser.unfinishedControl(t, name)) return;
+        parser.error("Misplaced \\cr");
+      }
     case C.newline: {
       parser.linebreak();
       return;
@@ -800,7 +887,11 @@ function baseCommand(parser: Parser, id: number, name: string) {
       const after =
         previous?.kind === K.mo &&
         operator(previous.text)?.[3]?.linebreakstyle === "after";
-      if (after && value !== "auto") previous.attributes.linebreak = value;
+      if (after && value !== "auto" && previous) {
+        const cloned: Node = { ...previous, attributes: { ...previous.attributes, linebreak: value } };
+        copyPackageMark(previous, cloned);
+        parser.f.nodes[parser.f.nodes.length - 1] = cloned;
+      }
       parser.stream.skip();
       const t = parser.stream.peek();
       const d = t ? definitions[commandId(t)] : undefined;

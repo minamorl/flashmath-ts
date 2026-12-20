@@ -11,16 +11,16 @@ import {scan,spelling,space} from '../scanner.js';
 import type {Token} from '../scanner.js';
 import {environmentBody,sequence} from './ams.js';
 import {markPackageNode} from '../package-mark.js';
-const dimensions=new WeakMap<Parser,{width?:string;height?:string}>();
+function dimensions(p:Parser):{width?:string;height?:string}|undefined {return p.parserData?.get('amscd') as {width?:string;height?:string}|undefined;}
 function dimension(p:Parser,key:'width'|'height'){
   p.stream.skip();
   const value=p.stream.peek()?.[0]===123?p.tokensArgument():null;
   if(value)p.stream.push(value);
-  const d=p.dimension(),settings=dimensions.get(p)??{};settings[key]=d;dimensions.set(p,settings);
+  const d=p.dimension(),settings={...dimensions(p),[key]:d};(p.parserData??=new Map()).set('amscd',settings);
 }
 function begin(p:Parser,name:string){
   const body=environmentBody(p,name),options={colspace:'5pt',rowspace:'5pt',harrowsize:'2.75em',varrowsize:'1.75em',hideHorizontalLabels:false,...p.options.texOptions?.amscd as Record<string,unknown>};
-  const width=dimensions.get(p)?.width??String(options.harrowsize),height=dimensions.get(p)?.height??String(options.varrowsize);
+  const width=dimensions(p)?.width??String(options.harrowsize),height=dimensions(p)?.height??String(options.varrowsize);
   const rows:Node[]=[],cells:Node[]=[],nodes:Node[]=[];
   let i=0;
   const cell=(strut=true)=>{

@@ -26,12 +26,15 @@ function htmlTree(p:Parser,source:string):MathMLNode|null {
   if(!root.children.length)return null;if(root.children.length===1&&root.children[0].kind!=='#text')return root.children[0];if(root.children.every(n=>n.kind==='#text'))root.kind='span';return root;
 }
 export default {name:'texhtml',commands:{'<':{type:'character',execute(p,t){
-  const source=t[3];const start=t[1];
-  if(!p.options.texOptions?.allowTexHTML||!source.startsWith('<tex-html>',start)){p.append(p.character(t));return;}
+  const source=p.stream.resolveSource(t,p.source);const start=t[1];
+  if(!p.options.texOptions?.allowTexHTML||!source.startsWith('<tex-html>',start)){
+    if(p.options.texOptions?.allowTexHTML&&'<tex-html>'.startsWith(source.slice(start)))p.stream.markTouchedEOF();
+    p.append(p.character(t));return;
+  }
   let depth=1,end=-1,close=-1;const tags=/<\/?tex-html\b[^>]*>/g;tags.lastIndex=start+10;
   for(let m;(m=tags.exec(source));){depth+=m[0][1]==='/'?-1:1;if(depth===0){close=m.index;end=tags.lastIndex;break;}}
-  if(end<0)p.error('Could not find </tex-html> for <tex-html>');
-  while(p.stream.peek()&&p.stream.peek()![3]===source&&p.stream.peek()![1]<end)p.stream.next();
+  if(end<0){p.stream.markTouchedEOF();p.error('Could not find </tex-html> for <tex-html>');}
+  while(p.stream.peek()&&p.stream.sameSource(p.stream.peek()!,source,p.source)&&p.stream.peek()![1]<end)p.stream.next();
   const html=htmlTree(p,source.slice(start+10,close).trim());
   if(html){const child=p.node(K.html);child.html=html;p.append(p.node(K.mtext,[child]));}
 }}},environments:{},options:['allowTexHTML'],configurationModules:['input/tex/texhtml/TexHtmlConfiguration.js']} satisfies TexPackage;

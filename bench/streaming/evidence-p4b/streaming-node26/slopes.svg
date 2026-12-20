@@ -1,0 +1,1059 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 2563" width="1150" height="2563" role="img" aria-labelledby="title desc">
+<title id="title">Streaming math CPU scaling</title>
+<desc id="desc">Log-log plots of CPU time per update and per stream against final input length and final output node count.</desc>
+<style>text{font:11px system-ui,sans-serif}.title{font-size:22px;font-weight:700}.group{font-size:16px;font-weight:700}.label{font-weight:600}.axis,.grid{fill:none;stroke:#a2acb4}.grid{stroke:#dbe1e6}</style>
+<path fill="#fff" d="M0 0h1150v2563H0z"/>
+<text x="35" y="34" class="title">Streaming math CPU scaling</text>
+<text x="35" y="55">Log-log axes. Slopes use positive case means. One token-mode update is one simulated token arrival.</text>
+<g transform="translate(15,88)">
+<text class="group" x="20">mixed / token</text>
+<g transform="translate(0,24)">
+<text x="63" y="14" class="label">CPU µs / update</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Input length (UTF-16)</text>
+<text x="63.00" y="146" text-anchor="middle">74</text>
+<text x="160.50" y="146" text-anchor="middle">307</text>
+<text x="258.00" y="146" text-anchor="middle">1270</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">18.1</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">69.2</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">265</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 0.36 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,88.25 162.04,87.26 258.00,47.53"/>
+<circle cx="63.00" cy="88.25" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-short · Input length (UTF-16) 74 · CPU µs / update 52.55050505050505</title></circle>
+<circle cx="162.04" cy="87.26" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-medium · Input length (UTF-16) 314 · CPU µs / update 53.89613526570049</title></circle>
+<circle cx="258.00" cy="47.53" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-long · Input length (UTF-16) 1274 · CPU µs / update 148.7293523469994</title></circle>
+<text x="63" y="199" fill="#a74324">B-p4b-fix2-partial · slope 0.55 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,86.72 162.04,67.36 258.00,25.00"/>
+<circle cx="63.00" cy="86.72" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial mixed-short · Input length (UTF-16) 74 · CPU µs / update 54.641414141414145</title></circle>
+<circle cx="162.04" cy="67.36" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial mixed-medium · Input length (UTF-16) 314 · CPU µs / update 89.60265700483092</title></circle>
+<circle cx="258.00" cy="25.00" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial mixed-long · Input length (UTF-16) 1274 · CPU µs / update 264.5011883541295</title></circle>
+<text x="63" y="215" fill="#217352">C-p4b-fix2-stream · slope -0.28 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="63.00,99.32 162.04,120.72 258.00,130.00"/>
+<circle cx="63.00" cy="99.32" r="3.5" fill="#217352"><title>C-p4b-fix2-stream mixed-short · Input length (UTF-16) 74 · CPU µs / update 39.6010101010101</title></circle>
+<circle cx="162.04" cy="120.72" r="3.5" fill="#217352"><title>C-p4b-fix2-stream mixed-medium · Input length (UTF-16) 314 · CPU µs / update 22.92270531400966</title></circle>
+<circle cx="258.00" cy="130.00" r="3.5" fill="#217352"><title>C-p4b-fix2-stream mixed-long · Input length (UTF-16) 1274 · CPU µs / update 18.08199643493761</title></circle>
+</g>
+<g transform="translate(280,24)">
+<text x="63" y="14" class="label">CPU µs / stream</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Input length (UTF-16)</text>
+<text x="63.00" y="146" text-anchor="middle">74</text>
+<text x="160.50" y="146" text-anchor="middle">307</text>
+<text x="258.00" y="146" text-anchor="middle">1270</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">1310</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">13900</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">148000</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 1.36 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,123.72 162.04,91.42 258.00,37.77"/>
+<circle cx="63.00" cy="123.72" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-short · Input length (UTF-16) 74 · CPU µs / stream 1734.1666666666667</title></circle>
+<circle cx="162.04" cy="91.42" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-medium · Input length (UTF-16) 314 · CPU µs / stream 7437.666666666667</title></circle>
+<circle cx="258.00" cy="37.77" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-long · Input length (UTF-16) 1274 · CPU µs / stream 83437.16666666667</title></circle>
+<text x="63" y="199" fill="#a74324">B-p4b-fix2-partial · slope 1.55 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,122.86 162.04,80.14 258.00,25.00"/>
+<circle cx="63.00" cy="122.86" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial mixed-short · Input length (UTF-16) 74 · CPU µs / stream 1803.1666666666667</title></circle>
+<circle cx="162.04" cy="80.14" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial mixed-medium · Input length (UTF-16) 314 · CPU µs / stream 12365.166666666666</title></circle>
+<circle cx="258.00" cy="25.00" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial mixed-long · Input length (UTF-16) 1274 · CPU µs / stream 148385.16666666666</title></circle>
+<text x="63" y="215" fill="#217352">C-p4b-fix2-stream · slope 0.72 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="63.00,130.00 162.04,110.39 258.00,84.53"/>
+<circle cx="63.00" cy="130.00" r="3.5" fill="#217352"><title>C-p4b-fix2-stream mixed-short · Input length (UTF-16) 74 · CPU µs / stream 1306.8333333333333</title></circle>
+<circle cx="162.04" cy="110.39" r="3.5" fill="#217352"><title>C-p4b-fix2-stream mixed-medium · Input length (UTF-16) 314 · CPU µs / stream 3163.3333333333335</title></circle>
+<circle cx="258.00" cy="84.53" r="3.5" fill="#217352"><title>C-p4b-fix2-stream mixed-long · Input length (UTF-16) 1274 · CPU µs / stream 10144</title></circle>
+</g>
+<g transform="translate(560,24)">
+<text x="63" y="14" class="label">CPU µs / update</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Final output nodes</text>
+<text x="63.00" y="146" text-anchor="middle">62</text>
+<text x="160.50" y="146" text-anchor="middle">251</text>
+<text x="258.00" y="146" text-anchor="middle">1020</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">18.1</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">69.2</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">265</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 0.38 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,88.25 159.53,87.26 256.06,47.53"/>
+<circle cx="63.00" cy="88.25" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-short · Final output nodes 62 · CPU µs / update 52.55050505050505</title></circle>
+<circle cx="159.53" cy="87.26" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-medium · Final output nodes 248 · CPU µs / update 53.89613526570049</title></circle>
+<circle cx="256.06" cy="47.53" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-long · Final output nodes 992 · CPU µs / update 148.7293523469994</title></circle>
+<text x="63" y="199" fill="#a74324">B-p4b-fix2-partial · slope 0.57 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,86.72 159.53,67.36 256.06,25.00"/>
+<circle cx="63.00" cy="86.72" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial mixed-short · Final output nodes 62 · CPU µs / update 54.641414141414145</title></circle>
+<circle cx="159.53" cy="67.36" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial mixed-medium · Final output nodes 248 · CPU µs / update 89.60265700483092</title></circle>
+<circle cx="256.06" cy="25.00" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial mixed-long · Final output nodes 992 · CPU µs / update 264.5011883541295</title></circle>
+<text x="63" y="215" fill="#217352">C-p4b-fix2-stream · slope -0.28 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="64.11,99.32 161.20,120.72 258.00,130.00"/>
+<circle cx="64.11" cy="99.32" r="3.5" fill="#217352"><title>C-p4b-fix2-stream mixed-short · Final output nodes 63 · CPU µs / update 39.6010101010101</title></circle>
+<circle cx="161.20" cy="120.72" r="3.5" fill="#217352"><title>C-p4b-fix2-stream mixed-medium · Final output nodes 254 · CPU µs / update 22.92270531400966</title></circle>
+<circle cx="258.00" cy="130.00" r="3.5" fill="#217352"><title>C-p4b-fix2-stream mixed-long · Final output nodes 1020 · CPU µs / update 18.08199643493761</title></circle>
+</g>
+<g transform="translate(840,24)">
+<text x="63" y="14" class="label">CPU µs / stream</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Final output nodes</text>
+<text x="63.00" y="146" text-anchor="middle">62</text>
+<text x="160.50" y="146" text-anchor="middle">251</text>
+<text x="258.00" y="146" text-anchor="middle">1020</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">1310</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">13900</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">148000</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 1.40 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,123.72 159.53,91.42 256.06,37.77"/>
+<circle cx="63.00" cy="123.72" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-short · Final output nodes 62 · CPU µs / stream 1734.1666666666667</title></circle>
+<circle cx="159.53" cy="91.42" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-medium · Final output nodes 248 · CPU µs / stream 7437.666666666667</title></circle>
+<circle cx="256.06" cy="37.77" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-long · Final output nodes 992 · CPU µs / stream 83437.16666666667</title></circle>
+<text x="63" y="199" fill="#a74324">B-p4b-fix2-partial · slope 1.59 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,122.86 159.53,80.14 256.06,25.00"/>
+<circle cx="63.00" cy="122.86" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial mixed-short · Final output nodes 62 · CPU µs / stream 1803.1666666666667</title></circle>
+<circle cx="159.53" cy="80.14" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial mixed-medium · Final output nodes 248 · CPU µs / stream 12365.166666666666</title></circle>
+<circle cx="256.06" cy="25.00" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial mixed-long · Final output nodes 992 · CPU µs / stream 148385.16666666666</title></circle>
+<text x="63" y="215" fill="#217352">C-p4b-fix2-stream · slope 0.74 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="64.11,130.00 161.20,110.39 258.00,84.53"/>
+<circle cx="64.11" cy="130.00" r="3.5" fill="#217352"><title>C-p4b-fix2-stream mixed-short · Final output nodes 63 · CPU µs / stream 1306.8333333333333</title></circle>
+<circle cx="161.20" cy="110.39" r="3.5" fill="#217352"><title>C-p4b-fix2-stream mixed-medium · Final output nodes 254 · CPU µs / stream 3163.3333333333335</title></circle>
+<circle cx="258.00" cy="84.53" r="3.5" fill="#217352"><title>C-p4b-fix2-stream mixed-long · Final output nodes 1020 · CPU µs / stream 10144</title></circle>
+</g>
+</g>
+<g transform="translate(15,363)">
+<text class="group" x="20">mixed / 1char</text>
+<g transform="translate(0,24)">
+<text x="63" y="14" class="label">CPU µs / update</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Input length (UTF-16)</text>
+<text x="63.00" y="146" text-anchor="middle">74</text>
+<text x="160.50" y="146" text-anchor="middle">307</text>
+<text x="258.00" y="146" text-anchor="middle">1270</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">14.9</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">61.5</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">254</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 0.42 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,91.09 162.04,88.91 258.00,46.56"/>
+<circle cx="63.00" cy="91.09" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-short · Input length (UTF-16) 74 · CPU µs / update 42.560810810810814</title></circle>
+<circle cx="162.04" cy="88.91" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-medium · Input length (UTF-16) 314 · CPU µs / update 45.15074309978769</title></circle>
+<circle cx="258.00" cy="46.56" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-long · Input length (UTF-16) 1274 · CPU µs / update 141.91941391941393</title></circle>
+<text x="63" y="199" fill="#a74324">B-p4b-fix2-partial · slope 0.59 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,87.18 162.04,72.09 258.00,25.00"/>
+<circle cx="63.00" cy="87.18" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial mixed-short · Input length (UTF-16) 74 · CPU µs / update 47.30855855855856</title></circle>
+<circle cx="162.04" cy="72.09" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial mixed-medium · Input length (UTF-16) 314 · CPU µs / update 71.15976645435245</title></circle>
+<circle cx="258.00" cy="25.00" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial mixed-long · Input length (UTF-16) 1274 · CPU µs / update 254.26805337519625</title></circle>
+<text x="63" y="215" fill="#217352">C-p4b-fix2-stream · slope -0.03 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="63.00,118.88 162.04,130.00 258.00,122.23"/>
+<circle cx="63.00" cy="118.88" r="3.5" fill="#217352"><title>C-p4b-fix2-stream mixed-short · Input length (UTF-16) 74 · CPU µs / update 20.074324324324323</title></circle>
+<circle cx="162.04" cy="130.00" r="3.5" fill="#217352"><title>C-p4b-fix2-stream mixed-medium · Input length (UTF-16) 314 · CPU µs / update 14.860934182590233</title></circle>
+<circle cx="258.00" cy="122.23" r="3.5" fill="#217352"><title>C-p4b-fix2-stream mixed-long · Input length (UTF-16) 1274 · CPU µs / update 18.336734693877553</title></circle>
+</g>
+<g transform="translate(280,24)">
+<text x="63" y="14" class="label">CPU µs / stream</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Input length (UTF-16)</text>
+<text x="63.00" y="146" text-anchor="middle">74</text>
+<text x="160.50" y="146" text-anchor="middle">307</text>
+<text x="258.00" y="146" text-anchor="middle">1270</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">1490</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">21900</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">324000</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 1.42 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,115.35 162.04,86.01 258.00,36.37"/>
+<circle cx="63.00" cy="115.35" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-short · Input length (UTF-16) 74 · CPU µs / stream 3149.5</title></circle>
+<circle cx="162.04" cy="86.01" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-medium · Input length (UTF-16) 314 · CPU µs / stream 14177.333333333334</title></circle>
+<circle cx="258.00" cy="36.37" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-long · Input length (UTF-16) 1274 · CPU µs / stream 180805.33333333334</title></circle>
+<text x="63" y="199" fill="#a74324">B-p4b-fix2-partial · slope 1.59 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,113.28 162.04,77.14 258.00,25.00"/>
+<circle cx="63.00" cy="113.28" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial mixed-short · Input length (UTF-16) 74 · CPU µs / stream 3500.8333333333335</title></circle>
+<circle cx="162.04" cy="77.14" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial mixed-medium · Input length (UTF-16) 314 · CPU µs / stream 22344.166666666668</title></circle>
+<circle cx="258.00" cy="25.00" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial mixed-long · Input length (UTF-16) 1274 · CPU µs / stream 323937.5</title></circle>
+<text x="63" y="215" fill="#217352">C-p4b-fix2-stream · slope 0.97 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="63.00,130.00 162.04,107.68 258.00,76.27"/>
+<circle cx="63.00" cy="130.00" r="3.5" fill="#217352"><title>C-p4b-fix2-stream mixed-short · Input length (UTF-16) 74 · CPU µs / stream 1485.5</title></circle>
+<circle cx="162.04" cy="107.68" r="3.5" fill="#217352"><title>C-p4b-fix2-stream mixed-medium · Input length (UTF-16) 314 · CPU µs / stream 4666.333333333333</title></circle>
+<circle cx="258.00" cy="76.27" r="3.5" fill="#217352"><title>C-p4b-fix2-stream mixed-long · Input length (UTF-16) 1274 · CPU µs / stream 23361</title></circle>
+</g>
+<g transform="translate(560,24)">
+<text x="63" y="14" class="label">CPU µs / update</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Final output nodes</text>
+<text x="63.00" y="146" text-anchor="middle">62</text>
+<text x="160.50" y="146" text-anchor="middle">251</text>
+<text x="258.00" y="146" text-anchor="middle">1020</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">14.9</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">61.5</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">254</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 0.43 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,91.09 159.53,88.91 256.06,46.56"/>
+<circle cx="63.00" cy="91.09" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-short · Final output nodes 62 · CPU µs / update 42.560810810810814</title></circle>
+<circle cx="159.53" cy="88.91" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-medium · Final output nodes 248 · CPU µs / update 45.15074309978769</title></circle>
+<circle cx="256.06" cy="46.56" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-long · Final output nodes 992 · CPU µs / update 141.91941391941393</title></circle>
+<text x="63" y="199" fill="#a74324">B-p4b-fix2-partial · slope 0.61 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,87.18 159.53,72.09 256.06,25.00"/>
+<circle cx="63.00" cy="87.18" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial mixed-short · Final output nodes 62 · CPU µs / update 47.30855855855856</title></circle>
+<circle cx="159.53" cy="72.09" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial mixed-medium · Final output nodes 248 · CPU µs / update 71.15976645435245</title></circle>
+<circle cx="256.06" cy="25.00" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial mixed-long · Final output nodes 992 · CPU µs / update 254.26805337519625</title></circle>
+<text x="63" y="215" fill="#217352">C-p4b-fix2-stream · slope -0.03 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="64.11,118.88 161.20,130.00 258.00,122.23"/>
+<circle cx="64.11" cy="118.88" r="3.5" fill="#217352"><title>C-p4b-fix2-stream mixed-short · Final output nodes 63 · CPU µs / update 20.074324324324323</title></circle>
+<circle cx="161.20" cy="130.00" r="3.5" fill="#217352"><title>C-p4b-fix2-stream mixed-medium · Final output nodes 254 · CPU µs / update 14.860934182590233</title></circle>
+<circle cx="258.00" cy="122.23" r="3.5" fill="#217352"><title>C-p4b-fix2-stream mixed-long · Final output nodes 1020 · CPU µs / update 18.336734693877553</title></circle>
+</g>
+<g transform="translate(840,24)">
+<text x="63" y="14" class="label">CPU µs / stream</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Final output nodes</text>
+<text x="63.00" y="146" text-anchor="middle">62</text>
+<text x="160.50" y="146" text-anchor="middle">251</text>
+<text x="258.00" y="146" text-anchor="middle">1020</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">1490</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">21900</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">324000</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 1.46 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,115.35 159.53,86.01 256.06,36.37"/>
+<circle cx="63.00" cy="115.35" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-short · Final output nodes 62 · CPU µs / stream 3149.5</title></circle>
+<circle cx="159.53" cy="86.01" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-medium · Final output nodes 248 · CPU µs / stream 14177.333333333334</title></circle>
+<circle cx="256.06" cy="36.37" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-long · Final output nodes 992 · CPU µs / stream 180805.33333333334</title></circle>
+<text x="63" y="199" fill="#a74324">B-p4b-fix2-partial · slope 1.63 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,113.28 159.53,77.14 256.06,25.00"/>
+<circle cx="63.00" cy="113.28" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial mixed-short · Final output nodes 62 · CPU µs / stream 3500.8333333333335</title></circle>
+<circle cx="159.53" cy="77.14" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial mixed-medium · Final output nodes 248 · CPU µs / stream 22344.166666666668</title></circle>
+<circle cx="256.06" cy="25.00" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial mixed-long · Final output nodes 992 · CPU µs / stream 323937.5</title></circle>
+<text x="63" y="215" fill="#217352">C-p4b-fix2-stream · slope 0.99 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="64.11,130.00 161.20,107.68 258.00,76.27"/>
+<circle cx="64.11" cy="130.00" r="3.5" fill="#217352"><title>C-p4b-fix2-stream mixed-short · Final output nodes 63 · CPU µs / stream 1485.5</title></circle>
+<circle cx="161.20" cy="107.68" r="3.5" fill="#217352"><title>C-p4b-fix2-stream mixed-medium · Final output nodes 254 · CPU µs / stream 4666.333333333333</title></circle>
+<circle cx="258.00" cy="76.27" r="3.5" fill="#217352"><title>C-p4b-fix2-stream mixed-long · Final output nodes 1020 · CPU µs / stream 23361</title></circle>
+</g>
+</g>
+<g transform="translate(15,638)">
+<text class="group" x="20">mixed / term</text>
+<g transform="translate(0,24)">
+<text x="63" y="14" class="label">CPU µs / update</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Input length (UTF-16)</text>
+<text x="63.00" y="146" text-anchor="middle">74</text>
+<text x="160.50" y="146" text-anchor="middle">307</text>
+<text x="258.00" y="146" text-anchor="middle">1270</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">27.4</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">84.2</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">259</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 0.64 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,110.39 162.04,77.98 258.00,25.00"/>
+<circle cx="63.00" cy="110.39" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-short · Input length (UTF-16) 74 · CPU µs / update 41.666666666666664</title></circle>
+<circle cx="162.04" cy="77.98" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-medium · Input length (UTF-16) 314 · CPU µs / update 83.34375</title></circle>
+<circle cx="258.00" cy="25.00" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-long · Input length (UTF-16) 1274 · CPU µs / update 258.8072916666667</title></circle>
+<text x="63" y="199" fill="#a74324">B-p4b-fix2-partial · slope 0.71 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,120.24 162.04,91.45 258.00,25.50"/>
+<circle cx="63.00" cy="120.24" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial mixed-short · Input length (UTF-16) 74 · CPU µs / update 33.75</title></circle>
+<circle cx="162.04" cy="91.45" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial mixed-medium · Input length (UTF-16) 314 · CPU µs / update 62.46875</title></circle>
+<circle cx="258.00" cy="25.50" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial mixed-long · Input length (UTF-16) 1274 · CPU µs / update 256.0286458333333</title></circle>
+<text x="63" y="215" fill="#217352">C-p4b-fix2-stream · slope -0.02 (n=2)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="162.04,128.71 258.00,130.00"/>
+<circle cx="162.04" cy="128.71" r="3.5" fill="#217352"><title>C-p4b-fix2-stream mixed-medium · Input length (UTF-16) 314 · CPU µs / update 28.15625</title></circle>
+<circle cx="258.00" cy="130.00" r="3.5" fill="#217352"><title>C-p4b-fix2-stream mixed-long · Input length (UTF-16) 1274 · CPU µs / update 27.390625</title></circle>
+</g>
+<g transform="translate(280,24)">
+<text x="63" y="14" class="label">CPU µs / stream</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Input length (UTF-16)</text>
+<text x="63.00" y="146" text-anchor="middle">74</text>
+<text x="160.50" y="146" text-anchor="middle">307</text>
+<text x="258.00" y="146" text-anchor="middle">1270</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">135</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">1500</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">16600</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 1.62 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,125.40 162.04,80.00 258.00,25.00"/>
+<circle cx="63.00" cy="125.40" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-short · Input length (UTF-16) 74 · CPU µs / stream 166.66666666666666</title></circle>
+<circle cx="162.04" cy="80.00" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-medium · Input length (UTF-16) 314 · CPU µs / stream 1333.5</title></circle>
+<circle cx="258.00" cy="25.00" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-long · Input length (UTF-16) 1274 · CPU µs / stream 16563.666666666668</title></circle>
+<text x="63" y="199" fill="#a74324">B-p4b-fix2-partial · slope 1.68 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,130.00 162.04,86.29 258.00,25.24"/>
+<circle cx="63.00" cy="130.00" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial mixed-short · Input length (UTF-16) 74 · CPU µs / stream 135</title></circle>
+<circle cx="162.04" cy="86.29" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial mixed-medium · Input length (UTF-16) 314 · CPU µs / stream 999.5</title></circle>
+<circle cx="258.00" cy="25.24" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial mixed-long · Input length (UTF-16) 1274 · CPU µs / stream 16385.833333333332</title></circle>
+<text x="63" y="215" fill="#217352">C-p4b-fix2-stream · slope 0.97 (n=2)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="162.04,103.69 258.00,74.03"/>
+<circle cx="162.04" cy="103.69" r="3.5" fill="#217352"><title>C-p4b-fix2-stream mixed-medium · Input length (UTF-16) 314 · CPU µs / stream 450.5</title></circle>
+<circle cx="258.00" cy="74.03" r="3.5" fill="#217352"><title>C-p4b-fix2-stream mixed-long · Input length (UTF-16) 1274 · CPU µs / stream 1753</title></circle>
+</g>
+<g transform="translate(560,24)">
+<text x="63" y="14" class="label">CPU µs / update</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Final output nodes</text>
+<text x="63.00" y="146" text-anchor="middle">62</text>
+<text x="160.50" y="146" text-anchor="middle">251</text>
+<text x="258.00" y="146" text-anchor="middle">1020</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">27.4</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">84.2</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">259</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 0.66 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,110.39 159.53,77.98 256.06,25.00"/>
+<circle cx="63.00" cy="110.39" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-short · Final output nodes 62 · CPU µs / update 41.666666666666664</title></circle>
+<circle cx="159.53" cy="77.98" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-medium · Final output nodes 248 · CPU µs / update 83.34375</title></circle>
+<circle cx="256.06" cy="25.00" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-long · Final output nodes 992 · CPU µs / update 258.8072916666667</title></circle>
+<text x="63" y="199" fill="#a74324">B-p4b-fix2-partial · slope 0.73 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,120.24 159.53,91.45 256.06,25.50"/>
+<circle cx="63.00" cy="120.24" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial mixed-short · Final output nodes 62 · CPU µs / update 33.75</title></circle>
+<circle cx="159.53" cy="91.45" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial mixed-medium · Final output nodes 248 · CPU µs / update 62.46875</title></circle>
+<circle cx="256.06" cy="25.50" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial mixed-long · Final output nodes 992 · CPU µs / update 256.0286458333333</title></circle>
+<text x="63" y="215" fill="#217352">C-p4b-fix2-stream · slope -0.02 (n=2)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="161.20,128.71 258.00,130.00"/>
+<circle cx="161.20" cy="128.71" r="3.5" fill="#217352"><title>C-p4b-fix2-stream mixed-medium · Final output nodes 254 · CPU µs / update 28.15625</title></circle>
+<circle cx="258.00" cy="130.00" r="3.5" fill="#217352"><title>C-p4b-fix2-stream mixed-long · Final output nodes 1020 · CPU µs / update 27.390625</title></circle>
+</g>
+<g transform="translate(840,24)">
+<text x="63" y="14" class="label">CPU µs / stream</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Final output nodes</text>
+<text x="63.00" y="146" text-anchor="middle">62</text>
+<text x="160.50" y="146" text-anchor="middle">251</text>
+<text x="258.00" y="146" text-anchor="middle">1020</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">135</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">1500</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">16600</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 1.66 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,125.40 159.53,80.00 256.06,25.00"/>
+<circle cx="63.00" cy="125.40" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-short · Final output nodes 62 · CPU µs / stream 166.66666666666666</title></circle>
+<circle cx="159.53" cy="80.00" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-medium · Final output nodes 248 · CPU µs / stream 1333.5</title></circle>
+<circle cx="256.06" cy="25.00" r="3.5" fill="#175592"><title>A-831fff0-batch mixed-long · Final output nodes 992 · CPU µs / stream 16563.666666666668</title></circle>
+<text x="63" y="199" fill="#a74324">B-p4b-fix2-partial · slope 1.73 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,130.00 159.53,86.29 256.06,25.24"/>
+<circle cx="63.00" cy="130.00" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial mixed-short · Final output nodes 62 · CPU µs / stream 135</title></circle>
+<circle cx="159.53" cy="86.29" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial mixed-medium · Final output nodes 248 · CPU µs / stream 999.5</title></circle>
+<circle cx="256.06" cy="25.24" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial mixed-long · Final output nodes 992 · CPU µs / stream 16385.833333333332</title></circle>
+<text x="63" y="215" fill="#217352">C-p4b-fix2-stream · slope 0.98 (n=2)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="161.20,103.69 258.00,74.03"/>
+<circle cx="161.20" cy="103.69" r="3.5" fill="#217352"><title>C-p4b-fix2-stream mixed-medium · Final output nodes 254 · CPU µs / stream 450.5</title></circle>
+<circle cx="258.00" cy="74.03" r="3.5" fill="#217352"><title>C-p4b-fix2-stream mixed-long · Final output nodes 1020 · CPU µs / stream 1753</title></circle>
+</g>
+</g>
+<g transform="translate(15,913)">
+<text class="group" x="20">denominator / token</text>
+<g transform="translate(0,24)">
+<text x="63" y="14" class="label">CPU µs / update</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Input length (UTF-16)</text>
+<text x="63.00" y="146" text-anchor="middle">84</text>
+<text x="160.50" y="146" text-anchor="middle">328</text>
+<text x="258.00" y="146" text-anchor="middle">1280</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">12.8</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">58.5</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">267</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 0.46 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,99.73 159.53,92.07 258.00,56.42"/>
+<circle cx="63.00" cy="99.73" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-short · Input length (UTF-16) 84 · CPU µs / update 30.767543859649123</title></circle>
+<circle cx="159.53" cy="92.07" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-medium · Input length (UTF-16) 324 · CPU µs / update 38.4032634032634</title></circle>
+<circle cx="258.00" cy="56.42" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-long · Input length (UTF-16) 1284 · CPU µs / update 107.71436984687868</title></circle>
+<text x="63" y="199" fill="#a74324">B-p4b-fix2-partial · slope 0.74 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,94.92 159.53,67.74 258.00,25.00"/>
+<circle cx="63.00" cy="94.92" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial denominator-short · Input length (UTF-16) 84 · CPU µs / update 35.35964912280702</title></circle>
+<circle cx="159.53" cy="67.74" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial denominator-medium · Input length (UTF-16) 324 · CPU µs / update 77.63053613053613</title></circle>
+<circle cx="258.00" cy="25.00" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial denominator-long · Input length (UTF-16) 1284 · CPU µs / update 267.2770906949352</title></circle>
+<text x="63" y="215" fill="#217352">C-p4b-fix2-stream · slope 0.06 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="63.00,107.09 159.53,130.00 258.00,101.53"/>
+<circle cx="63.00" cy="107.09" r="3.5" fill="#217352"><title>C-p4b-fix2-stream denominator-short · Input length (UTF-16) 84 · CPU µs / update 24.87280701754386</title></circle>
+<circle cx="159.53" cy="130.00" r="3.5" fill="#217352"><title>C-p4b-fix2-stream denominator-medium · Input length (UTF-16) 324 · CPU µs / update 12.81934731934732</title></circle>
+<circle cx="258.00" cy="101.53" r="3.5" fill="#217352"><title>C-p4b-fix2-stream denominator-long · Input length (UTF-16) 1284 · CPU µs / update 29.210247349823323</title></circle>
+</g>
+<g transform="translate(280,24)">
+<text x="63" y="14" class="label">CPU µs / stream</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Input length (UTF-16)</text>
+<text x="63.00" y="146" text-anchor="middle">84</text>
+<text x="160.50" y="146" text-anchor="middle">328</text>
+<text x="258.00" y="146" text-anchor="middle">1280</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">945</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">12000</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">151000</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 1.45 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,125.60 159.53,93.60 258.00,43.80"/>
+<circle cx="63.00" cy="125.60" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-short · Input length (UTF-16) 84 · CPU µs / stream 1169.1666666666667</title></circle>
+<circle cx="159.53" cy="93.60" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-medium · Input length (UTF-16) 324 · CPU µs / stream 5491.666666666667</title></circle>
+<circle cx="258.00" cy="43.80" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-long · Input length (UTF-16) 1284 · CPU µs / stream 60966.333333333336</title></circle>
+<text x="63" y="199" fill="#a74324">B-p4b-fix2-partial · slope 1.73 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,122.72 159.53,79.04 258.00,25.00"/>
+<circle cx="63.00" cy="122.72" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial denominator-short · Input length (UTF-16) 84 · CPU µs / stream 1343.6666666666667</title></circle>
+<circle cx="159.53" cy="79.04" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial denominator-medium · Input length (UTF-16) 324 · CPU µs / stream 11101.166666666666</title></circle>
+<circle cx="258.00" cy="25.00" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial denominator-long · Input length (UTF-16) 1284 · CPU µs / stream 151278.83333333334</title></circle>
+<text x="63" y="215" fill="#217352">C-p4b-fix2-stream · slope 1.05 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="63.00,130.00 159.53,116.30 258.00,70.80"/>
+<circle cx="63.00" cy="130.00" r="3.5" fill="#217352"><title>C-p4b-fix2-stream denominator-short · Input length (UTF-16) 84 · CPU µs / stream 945.1666666666666</title></circle>
+<circle cx="159.53" cy="116.30" r="3.5" fill="#217352"><title>C-p4b-fix2-stream denominator-medium · Input length (UTF-16) 324 · CPU µs / stream 1833.1666666666667</title></circle>
+<circle cx="258.00" cy="70.80" r="3.5" fill="#217352"><title>C-p4b-fix2-stream denominator-long · Input length (UTF-16) 1284 · CPU µs / stream 16533</title></circle>
+</g>
+<g transform="translate(560,24)">
+<text x="63" y="14" class="label">CPU µs / update</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Final output nodes</text>
+<text x="63.00" y="146" text-anchor="middle">66</text>
+<text x="160.50" y="146" text-anchor="middle">260</text>
+<text x="258.00" y="146" text-anchor="middle">1020</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">12.8</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">58.5</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">267</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 0.46 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,99.73 158.29,92.07 256.03,56.42"/>
+<circle cx="63.00" cy="99.73" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-short · Final output nodes 66 · CPU µs / update 30.767543859649123</title></circle>
+<circle cx="158.29" cy="92.07" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-medium · Final output nodes 252 · CPU µs / update 38.4032634032634</title></circle>
+<circle cx="256.03" cy="56.42" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-long · Final output nodes 996 · CPU µs / update 107.71436984687868</title></circle>
+<text x="63" y="199" fill="#a74324">B-p4b-fix2-partial · slope 0.75 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,94.92 158.29,67.74 256.03,25.00"/>
+<circle cx="63.00" cy="94.92" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial denominator-short · Final output nodes 66 · CPU µs / update 35.35964912280702</title></circle>
+<circle cx="158.29" cy="67.74" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial denominator-medium · Final output nodes 252 · CPU µs / update 77.63053613053613</title></circle>
+<circle cx="256.03" cy="25.00" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial denominator-long · Final output nodes 996 · CPU µs / update 267.2770906949352</title></circle>
+<text x="63" y="215" fill="#217352">C-p4b-fix2-stream · slope 0.06 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="64.07,107.09 159.96,130.00 258.00,101.53"/>
+<circle cx="64.07" cy="107.09" r="3.5" fill="#217352"><title>C-p4b-fix2-stream denominator-short · Final output nodes 67 · CPU µs / update 24.87280701754386</title></circle>
+<circle cx="159.96" cy="130.00" r="3.5" fill="#217352"><title>C-p4b-fix2-stream denominator-medium · Final output nodes 258 · CPU µs / update 12.81934731934732</title></circle>
+<circle cx="258.00" cy="101.53" r="3.5" fill="#217352"><title>C-p4b-fix2-stream denominator-long · Final output nodes 1024 · CPU µs / update 29.210247349823323</title></circle>
+</g>
+<g transform="translate(840,24)">
+<text x="63" y="14" class="label">CPU µs / stream</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Final output nodes</text>
+<text x="63.00" y="146" text-anchor="middle">66</text>
+<text x="160.50" y="146" text-anchor="middle">260</text>
+<text x="258.00" y="146" text-anchor="middle">1020</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">945</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">12000</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">151000</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 1.46 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,125.60 158.29,93.60 256.03,43.80"/>
+<circle cx="63.00" cy="125.60" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-short · Final output nodes 66 · CPU µs / stream 1169.1666666666667</title></circle>
+<circle cx="158.29" cy="93.60" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-medium · Final output nodes 252 · CPU µs / stream 5491.666666666667</title></circle>
+<circle cx="256.03" cy="43.80" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-long · Final output nodes 996 · CPU µs / stream 60966.333333333336</title></circle>
+<text x="63" y="199" fill="#a74324">B-p4b-fix2-partial · slope 1.74 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,122.72 158.29,79.04 256.03,25.00"/>
+<circle cx="63.00" cy="122.72" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial denominator-short · Final output nodes 66 · CPU µs / stream 1343.6666666666667</title></circle>
+<circle cx="158.29" cy="79.04" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial denominator-medium · Final output nodes 252 · CPU µs / stream 11101.166666666666</title></circle>
+<circle cx="256.03" cy="25.00" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial denominator-long · Final output nodes 996 · CPU µs / stream 151278.83333333334</title></circle>
+<text x="63" y="215" fill="#217352">C-p4b-fix2-stream · slope 1.05 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="64.07,130.00 159.96,116.30 258.00,70.80"/>
+<circle cx="64.07" cy="130.00" r="3.5" fill="#217352"><title>C-p4b-fix2-stream denominator-short · Final output nodes 67 · CPU µs / stream 945.1666666666666</title></circle>
+<circle cx="159.96" cy="116.30" r="3.5" fill="#217352"><title>C-p4b-fix2-stream denominator-medium · Final output nodes 258 · CPU µs / stream 1833.1666666666667</title></circle>
+<circle cx="258.00" cy="70.80" r="3.5" fill="#217352"><title>C-p4b-fix2-stream denominator-long · Final output nodes 1024 · CPU µs / stream 16533</title></circle>
+</g>
+</g>
+<g transform="translate(15,1188)">
+<text class="group" x="20">denominator / 1char</text>
+<g transform="translate(0,24)">
+<text x="63" y="14" class="label">CPU µs / update</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Input length (UTF-16)</text>
+<text x="63.00" y="146" text-anchor="middle">84</text>
+<text x="160.50" y="146" text-anchor="middle">328</text>
+<text x="258.00" y="146" text-anchor="middle">1280</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">15.4</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">62.3</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">252</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 0.41 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,101.57 159.53,97.08 258.00,59.82"/>
+<circle cx="63.00" cy="101.57" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-short · Input length (UTF-16) 84 · CPU µs / update 32.86309523809524</title></circle>
+<circle cx="159.53" cy="97.08" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-medium · Input length (UTF-16) 324 · CPU µs / update 37.025720164609055</title></circle>
+<circle cx="258.00" cy="59.82" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-long · Input length (UTF-16) 1284 · CPU µs / update 99.71261682242991</title></circle>
+<text x="63" y="199" fill="#a74324">B-p4b-fix2-partial · slope 0.69 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,95.70 159.53,72.84 258.00,25.00"/>
+<circle cx="63.00" cy="95.70" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial denominator-short · Input length (UTF-16) 84 · CPU µs / update 38.41269841269841</title></circle>
+<circle cx="159.53" cy="72.84" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial denominator-medium · Input length (UTF-16) 324 · CPU µs / update 70.54938271604938</title></circle>
+<circle cx="258.00" cy="25.00" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial denominator-long · Input length (UTF-16) 1284 · CPU µs / update 251.69522326064384</title></circle>
+<text x="63" y="215" fill="#217352">C-p4b-fix2-stream · slope 0.11 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="63.00,119.55 159.53,130.00 258.00,108.11"/>
+<circle cx="63.00" cy="119.55" r="3.5" fill="#217352"><title>C-p4b-fix2-stream denominator-short · Input length (UTF-16) 84 · CPU µs / update 20.371031746031747</title></circle>
+<circle cx="159.53" cy="130.00" r="3.5" fill="#217352"><title>C-p4b-fix2-stream denominator-medium · Input length (UTF-16) 324 · CPU µs / update 15.431069958847738</title></circle>
+<circle cx="258.00" cy="108.11" r="3.5" fill="#217352"><title>C-p4b-fix2-stream denominator-long · Input length (UTF-16) 1284 · CPU µs / update 27.61305815160955</title></circle>
+</g>
+<g transform="translate(280,24)">
+<text x="63" y="14" class="label">CPU µs / stream</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Input length (UTF-16)</text>
+<text x="63.00" y="146" text-anchor="middle">84</text>
+<text x="160.50" y="146" text-anchor="middle">328</text>
+<text x="258.00" y="146" text-anchor="middle">1280</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">1710</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">23500</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">323000</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 1.41 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,120.42 159.53,90.98 258.00,43.55"/>
+<circle cx="63.00" cy="120.42" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-short · Input length (UTF-16) 84 · CPU µs / stream 2760.5</title></circle>
+<circle cx="159.53" cy="90.98" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-medium · Input length (UTF-16) 324 · CPU µs / stream 11996.333333333334</title></circle>
+<circle cx="258.00" cy="43.55" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-long · Input length (UTF-16) 1284 · CPU µs / stream 128031</title></circle>
+<text x="63" y="199" fill="#a74324">B-p4b-fix2-partial · slope 1.69 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,117.29 159.53,78.07 258.00,25.00"/>
+<circle cx="63.00" cy="117.29" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial denominator-short · Input length (UTF-16) 84 · CPU µs / stream 3226.6666666666665</title></circle>
+<circle cx="159.53" cy="78.07" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial denominator-medium · Input length (UTF-16) 324 · CPU µs / stream 22858</title></circle>
+<circle cx="258.00" cy="25.00" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial denominator-long · Input length (UTF-16) 1284 · CPU µs / stream 323176.6666666667</title></circle>
+<text x="63" y="215" fill="#217352">C-p4b-fix2-stream · slope 1.11 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="63.00,130.00 159.53,108.52 258.00,69.27"/>
+<circle cx="63.00" cy="130.00" r="3.5" fill="#217352"><title>C-p4b-fix2-stream denominator-short · Input length (UTF-16) 84 · CPU µs / stream 1711.1666666666667</title></circle>
+<circle cx="159.53" cy="108.52" r="3.5" fill="#217352"><title>C-p4b-fix2-stream denominator-medium · Input length (UTF-16) 324 · CPU µs / stream 4999.666666666667</title></circle>
+<circle cx="258.00" cy="69.27" r="3.5" fill="#217352"><title>C-p4b-fix2-stream denominator-long · Input length (UTF-16) 1284 · CPU µs / stream 35455.166666666664</title></circle>
+</g>
+<g transform="translate(560,24)">
+<text x="63" y="14" class="label">CPU µs / update</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Final output nodes</text>
+<text x="63.00" y="146" text-anchor="middle">66</text>
+<text x="160.50" y="146" text-anchor="middle">260</text>
+<text x="258.00" y="146" text-anchor="middle">1020</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">15.4</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">62.3</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">252</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 0.41 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,101.57 158.29,97.08 256.03,59.82"/>
+<circle cx="63.00" cy="101.57" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-short · Final output nodes 66 · CPU µs / update 32.86309523809524</title></circle>
+<circle cx="158.29" cy="97.08" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-medium · Final output nodes 252 · CPU µs / update 37.025720164609055</title></circle>
+<circle cx="256.03" cy="59.82" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-long · Final output nodes 996 · CPU µs / update 99.71261682242991</title></circle>
+<text x="63" y="199" fill="#a74324">B-p4b-fix2-partial · slope 0.69 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,95.70 158.29,72.84 256.03,25.00"/>
+<circle cx="63.00" cy="95.70" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial denominator-short · Final output nodes 66 · CPU µs / update 38.41269841269841</title></circle>
+<circle cx="158.29" cy="72.84" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial denominator-medium · Final output nodes 252 · CPU µs / update 70.54938271604938</title></circle>
+<circle cx="256.03" cy="25.00" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial denominator-long · Final output nodes 996 · CPU µs / update 251.69522326064384</title></circle>
+<text x="63" y="215" fill="#217352">C-p4b-fix2-stream · slope 0.11 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="64.07,119.55 159.96,130.00 258.00,108.11"/>
+<circle cx="64.07" cy="119.55" r="3.5" fill="#217352"><title>C-p4b-fix2-stream denominator-short · Final output nodes 67 · CPU µs / update 20.371031746031747</title></circle>
+<circle cx="159.96" cy="130.00" r="3.5" fill="#217352"><title>C-p4b-fix2-stream denominator-medium · Final output nodes 258 · CPU µs / update 15.431069958847738</title></circle>
+<circle cx="258.00" cy="108.11" r="3.5" fill="#217352"><title>C-p4b-fix2-stream denominator-long · Final output nodes 1024 · CPU µs / update 27.61305815160955</title></circle>
+</g>
+<g transform="translate(840,24)">
+<text x="63" y="14" class="label">CPU µs / stream</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Final output nodes</text>
+<text x="63.00" y="146" text-anchor="middle">66</text>
+<text x="160.50" y="146" text-anchor="middle">260</text>
+<text x="258.00" y="146" text-anchor="middle">1020</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">1710</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">23500</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">323000</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 1.42 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,120.42 158.29,90.98 256.03,43.55"/>
+<circle cx="63.00" cy="120.42" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-short · Final output nodes 66 · CPU µs / stream 2760.5</title></circle>
+<circle cx="158.29" cy="90.98" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-medium · Final output nodes 252 · CPU µs / stream 11996.333333333334</title></circle>
+<circle cx="256.03" cy="43.55" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-long · Final output nodes 996 · CPU µs / stream 128031</title></circle>
+<text x="63" y="199" fill="#a74324">B-p4b-fix2-partial · slope 1.70 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,117.29 158.29,78.07 256.03,25.00"/>
+<circle cx="63.00" cy="117.29" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial denominator-short · Final output nodes 66 · CPU µs / stream 3226.6666666666665</title></circle>
+<circle cx="158.29" cy="78.07" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial denominator-medium · Final output nodes 252 · CPU µs / stream 22858</title></circle>
+<circle cx="256.03" cy="25.00" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial denominator-long · Final output nodes 996 · CPU µs / stream 323176.6666666667</title></circle>
+<text x="63" y="215" fill="#217352">C-p4b-fix2-stream · slope 1.11 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="64.07,130.00 159.96,108.52 258.00,69.27"/>
+<circle cx="64.07" cy="130.00" r="3.5" fill="#217352"><title>C-p4b-fix2-stream denominator-short · Final output nodes 67 · CPU µs / stream 1711.1666666666667</title></circle>
+<circle cx="159.96" cy="108.52" r="3.5" fill="#217352"><title>C-p4b-fix2-stream denominator-medium · Final output nodes 258 · CPU µs / stream 4999.666666666667</title></circle>
+<circle cx="258.00" cy="69.27" r="3.5" fill="#217352"><title>C-p4b-fix2-stream denominator-long · Final output nodes 1024 · CPU µs / stream 35455.166666666664</title></circle>
+</g>
+</g>
+<g transform="translate(15,1463)">
+<text class="group" x="20">denominator / term</text>
+<g transform="translate(0,24)">
+<text x="63" y="14" class="label">CPU µs / update</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Input length (UTF-16)</text>
+<text x="63.00" y="146" text-anchor="middle">84</text>
+<text x="160.50" y="146" text-anchor="middle">328</text>
+<text x="258.00" y="146" text-anchor="middle">1280</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">29.4</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">83.5</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">237</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 0.48 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,123.74 159.53,130.00 258.00,58.40"/>
+<circle cx="63.00" cy="123.74" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-short · Input length (UTF-16) 84 · CPU µs / update 33.33333333333333</title></circle>
+<circle cx="159.53" cy="130.00" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-medium · Input length (UTF-16) 324 · CPU µs / update 29.431372549019606</title></circle>
+<circle cx="258.00" cy="58.40" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-long · Input length (UTF-16) 1284 · CPU µs / update 122.1128205128205</title></circle>
+<text x="63" y="199" fill="#a74324">B-p4b-fix2-partial · slope 0.72 (n=2)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="159.53,74.75 258.00,25.00"/>
+<circle cx="159.53" cy="74.75" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial denominator-medium · Input length (UTF-16) 324 · CPU µs / update 88.24509803921569</title></circle>
+<circle cx="258.00" cy="25.00" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial denominator-long · Input length (UTF-16) 1284 · CPU µs / update 237.1820512820513</title></circle>
+<text x="63" y="215" fill="#217352">C-p4b-fix2-stream · slope -0.18 (n=2)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="159.53,115.58 258.00,127.99"/>
+<circle cx="159.53" cy="115.58" r="3.5" fill="#217352"><title>C-p4b-fix2-stream denominator-medium · Input length (UTF-16) 324 · CPU µs / update 39.19607843137255</title></circle>
+<circle cx="258.00" cy="127.99" r="3.5" fill="#217352"><title>C-p4b-fix2-stream denominator-long · Input length (UTF-16) 1284 · CPU µs / update 30.628205128205128</title></circle>
+</g>
+<g transform="translate(280,24)">
+<text x="63" y="14" class="label">CPU µs / stream</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Input length (UTF-16)</text>
+<text x="63.00" y="146" text-anchor="middle">84</text>
+<text x="160.50" y="146" text-anchor="middle">328</text>
+<text x="258.00" y="146" text-anchor="middle">1280</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">167</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">1600</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">15400</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 1.42 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,130.00 159.53,104.50 258.00,40.40"/>
+<circle cx="63.00" cy="130.00" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-short · Input length (UTF-16) 84 · CPU µs / stream 166.66666666666666</title></circle>
+<circle cx="159.53" cy="104.50" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-medium · Input length (UTF-16) 324 · CPU µs / stream 500.3333333333333</title></circle>
+<circle cx="258.00" cy="40.40" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-long · Input length (UTF-16) 1284 · CPU µs / stream 7937.333333333333</title></circle>
+<text x="63" y="199" fill="#a74324">B-p4b-fix2-partial · slope 1.69 (n=2)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="159.53,79.04 258.00,25.00"/>
+<circle cx="159.53" cy="79.04" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial denominator-medium · Input length (UTF-16) 324 · CPU µs / stream 1500.1666666666667</title></circle>
+<circle cx="258.00" cy="25.00" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial denominator-long · Input length (UTF-16) 1284 · CPU µs / stream 15416.833333333334</title></circle>
+<text x="63" y="215" fill="#217352">C-p4b-fix2-stream · slope 0.79 (n=2)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="159.53,97.86 258.00,72.47"/>
+<circle cx="159.53" cy="97.86" r="3.5" fill="#217352"><title>C-p4b-fix2-stream denominator-medium · Input length (UTF-16) 324 · CPU µs / stream 666.3333333333334</title></circle>
+<circle cx="258.00" cy="72.47" r="3.5" fill="#217352"><title>C-p4b-fix2-stream denominator-long · Input length (UTF-16) 1284 · CPU µs / stream 1990.8333333333333</title></circle>
+</g>
+<g transform="translate(560,24)">
+<text x="63" y="14" class="label">CPU µs / update</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Final output nodes</text>
+<text x="63.00" y="146" text-anchor="middle">66</text>
+<text x="160.50" y="146" text-anchor="middle">260</text>
+<text x="258.00" y="146" text-anchor="middle">1020</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">29.4</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">83.5</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">237</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 0.48 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,123.74 158.29,130.00 256.03,58.40"/>
+<circle cx="63.00" cy="123.74" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-short · Final output nodes 66 · CPU µs / update 33.33333333333333</title></circle>
+<circle cx="158.29" cy="130.00" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-medium · Final output nodes 252 · CPU µs / update 29.431372549019606</title></circle>
+<circle cx="256.03" cy="58.40" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-long · Final output nodes 996 · CPU µs / update 122.1128205128205</title></circle>
+<text x="63" y="199" fill="#a74324">B-p4b-fix2-partial · slope 0.72 (n=2)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="158.29,74.75 256.03,25.00"/>
+<circle cx="158.29" cy="74.75" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial denominator-medium · Final output nodes 252 · CPU µs / update 88.24509803921569</title></circle>
+<circle cx="256.03" cy="25.00" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial denominator-long · Final output nodes 996 · CPU µs / update 237.1820512820513</title></circle>
+<text x="63" y="215" fill="#217352">C-p4b-fix2-stream · slope -0.18 (n=2)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="159.96,115.58 258.00,127.99"/>
+<circle cx="159.96" cy="115.58" r="3.5" fill="#217352"><title>C-p4b-fix2-stream denominator-medium · Final output nodes 258 · CPU µs / update 39.19607843137255</title></circle>
+<circle cx="258.00" cy="127.99" r="3.5" fill="#217352"><title>C-p4b-fix2-stream denominator-long · Final output nodes 1024 · CPU µs / update 30.628205128205128</title></circle>
+</g>
+<g transform="translate(840,24)">
+<text x="63" y="14" class="label">CPU µs / stream</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Final output nodes</text>
+<text x="63.00" y="146" text-anchor="middle">66</text>
+<text x="160.50" y="146" text-anchor="middle">260</text>
+<text x="258.00" y="146" text-anchor="middle">1020</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">167</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">1600</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">15400</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 1.43 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,130.00 158.29,104.50 256.03,40.40"/>
+<circle cx="63.00" cy="130.00" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-short · Final output nodes 66 · CPU µs / stream 166.66666666666666</title></circle>
+<circle cx="158.29" cy="104.50" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-medium · Final output nodes 252 · CPU µs / stream 500.3333333333333</title></circle>
+<circle cx="256.03" cy="40.40" r="3.5" fill="#175592"><title>A-831fff0-batch denominator-long · Final output nodes 996 · CPU µs / stream 7937.333333333333</title></circle>
+<text x="63" y="199" fill="#a74324">B-p4b-fix2-partial · slope 1.70 (n=2)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="158.29,79.04 256.03,25.00"/>
+<circle cx="158.29" cy="79.04" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial denominator-medium · Final output nodes 252 · CPU µs / stream 1500.1666666666667</title></circle>
+<circle cx="256.03" cy="25.00" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial denominator-long · Final output nodes 996 · CPU µs / stream 15416.833333333334</title></circle>
+<text x="63" y="215" fill="#217352">C-p4b-fix2-stream · slope 0.79 (n=2)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="159.96,97.86 258.00,72.47"/>
+<circle cx="159.96" cy="97.86" r="3.5" fill="#217352"><title>C-p4b-fix2-stream denominator-medium · Final output nodes 258 · CPU µs / stream 666.3333333333334</title></circle>
+<circle cx="258.00" cy="72.47" r="3.5" fill="#217352"><title>C-p4b-fix2-stream denominator-long · Final output nodes 1024 · CPU µs / stream 1990.8333333333333</title></circle>
+</g>
+</g>
+<g transform="translate(15,1738)">
+<text class="group" x="20">macro / token</text>
+<g transform="translate(0,24)">
+<text x="63" y="14" class="label">CPU µs / update</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Input length (UTF-16)</text>
+<text x="63.00" y="146" text-anchor="middle">45</text>
+<text x="160.50" y="146" text-anchor="middle">79.7</text>
+<text x="258.00" y="146" text-anchor="middle">141</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">7.86</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">41.6</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">220</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 0.69 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,67.92 186.95,75.36 258.00,38.43"/>
+<circle cx="63.00" cy="67.92" r="3.5" fill="#175592"><title>A-831fff0-batch macro-short · Input length (UTF-16) 45 · CPU µs / update 56.38333333333334</title></circle>
+<circle cx="186.95" cy="75.36" r="3.5" fill="#175592"><title>A-831fff0-batch macro-medium · Input length (UTF-16) 93 · CPU µs / update 44.52439024390244</title></circle>
+<circle cx="258.00" cy="38.43" r="3.5" fill="#175592"><title>A-831fff0-batch macro-long · Input length (UTF-16) 141 · CPU µs / update 143.7989417989418</title></circle>
+<text x="63" y="199" fill="#a74324">B-p4b-fix2-partial · slope 2.86 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,130.00 186.95,75.24 258.00,25.00"/>
+<circle cx="63.00" cy="130.00" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial macro-short · Input length (UTF-16) 45 · CPU µs / update 7.8583333333333325</title></circle>
+<circle cx="186.95" cy="75.24" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial macro-medium · Input length (UTF-16) 93 · CPU µs / update 44.69512195121951</title></circle>
+<circle cx="258.00" cy="25.00" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial macro-long · Input length (UTF-16) 141 · CPU µs / update 220.24867724867724</title></circle>
+<text x="63" y="215" fill="#217352">C-p4b-fix2-stream · slope 1.09 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="63.00,83.52 186.95,81.54 258.00,39.74"/>
+<circle cx="63.00" cy="83.52" r="3.5" fill="#217352"><title>C-p4b-fix2-stream macro-short · Input length (UTF-16) 45 · CPU µs / update 34.36666666666667</title></circle>
+<circle cx="186.95" cy="81.54" r="3.5" fill="#217352"><title>C-p4b-fix2-stream macro-medium · Input length (UTF-16) 93 · CPU µs / update 36.59349593495935</title></circle>
+<circle cx="258.00" cy="39.74" r="3.5" fill="#217352"><title>C-p4b-fix2-stream macro-long · Input length (UTF-16) 141 · CPU µs / update 137.95502645502646</title></circle>
+</g>
+<g transform="translate(280,24)">
+<text x="63" y="14" class="label">CPU µs / stream</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Input length (UTF-16)</text>
+<text x="63.00" y="146" text-anchor="middle">45</text>
+<text x="160.50" y="146" text-anchor="middle">79.7</text>
+<text x="258.00" y="146" text-anchor="middle">141</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">157</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">1480</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">13900</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 1.69 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,83.82 186.95,72.53 258.00,34.99"/>
+<circle cx="63.00" cy="83.82" r="3.5" fill="#175592"><title>A-831fff0-batch macro-short · Input length (UTF-16) 45 · CPU µs / stream 1127.6666666666667</title></circle>
+<circle cx="186.95" cy="72.53" r="3.5" fill="#175592"><title>A-831fff0-batch macro-medium · Input length (UTF-16) 93 · CPU µs / stream 1825.5</title></circle>
+<circle cx="258.00" cy="34.99" r="3.5" fill="#175592"><title>A-831fff0-batch macro-long · Input length (UTF-16) 141 · CPU µs / stream 9059.333333333334</title></circle>
+<text x="63" y="199" fill="#a74324">B-p4b-fix2-partial · slope 3.86 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,130.00 186.95,72.44 258.00,25.00"/>
+<circle cx="63.00" cy="130.00" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial macro-short · Input length (UTF-16) 45 · CPU µs / stream 157.16666666666666</title></circle>
+<circle cx="186.95" cy="72.44" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial macro-medium · Input length (UTF-16) 93 · CPU µs / stream 1832.5</title></circle>
+<circle cx="258.00" cy="25.00" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial macro-long · Input length (UTF-16) 141 · CPU µs / stream 13875.666666666666</title></circle>
+<text x="63" y="215" fill="#217352">C-p4b-fix2-stream · slope 2.09 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="63.00,95.42 186.95,77.13 258.00,35.96"/>
+<circle cx="63.00" cy="95.42" r="3.5" fill="#217352"><title>C-p4b-fix2-stream macro-short · Input length (UTF-16) 45 · CPU µs / stream 687.3333333333334</title></circle>
+<circle cx="186.95" cy="77.13" r="3.5" fill="#217352"><title>C-p4b-fix2-stream macro-medium · Input length (UTF-16) 93 · CPU µs / stream 1500.3333333333333</title></circle>
+<circle cx="258.00" cy="35.96" r="3.5" fill="#217352"><title>C-p4b-fix2-stream macro-long · Input length (UTF-16) 141 · CPU µs / stream 8691.166666666666</title></circle>
+</g>
+<g transform="translate(560,24)">
+<text x="63" y="14" class="label">CPU µs / update</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Final output nodes</text>
+<text x="63.00" y="146" text-anchor="middle">55</text>
+<text x="160.50" y="146" text-anchor="middle">491</text>
+<text x="258.00" y="146" text-anchor="middle">4380</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">7.86</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">41.6</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">220</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 0.21 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,67.92 161.61,75.36 254.96,38.43"/>
+<circle cx="63.00" cy="67.92" r="3.5" fill="#175592"><title>A-831fff0-batch macro-short · Final output nodes 55 · CPU µs / update 56.38333333333334</title></circle>
+<circle cx="161.61" cy="75.36" r="3.5" fill="#175592"><title>A-831fff0-batch macro-medium · Final output nodes 503 · CPU µs / update 44.52439024390244</title></circle>
+<circle cx="254.96" cy="38.43" r="3.5" fill="#175592"><title>A-831fff0-batch macro-long · Final output nodes 4087 · CPU µs / update 143.7989417989418</title></circle>
+<text x="63" y="199" fill="#a74324">B-p4b-fix2-partial · slope 0.77 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,130.00 161.61,75.24 254.96,25.00"/>
+<circle cx="63.00" cy="130.00" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial macro-short · Final output nodes 55 · CPU µs / update 7.8583333333333325</title></circle>
+<circle cx="161.61" cy="75.24" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial macro-medium · Final output nodes 503 · CPU µs / update 44.69512195121951</title></circle>
+<circle cx="254.96" cy="25.00" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial macro-long · Final output nodes 4087 · CPU µs / update 220.24867724867724</title></circle>
+<text x="63" y="215" fill="#217352">C-p4b-fix2-stream · slope 0.32 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="65.37,83.52 164.53,81.54 258.00,39.74"/>
+<circle cx="65.37" cy="83.52" r="3.5" fill="#217352"><title>C-p4b-fix2-stream macro-short · Final output nodes 58 · CPU µs / update 34.36666666666667</title></circle>
+<circle cx="164.53" cy="81.54" r="3.5" fill="#217352"><title>C-p4b-fix2-stream macro-medium · Final output nodes 537 · CPU µs / update 36.59349593495935</title></circle>
+<circle cx="258.00" cy="39.74" r="3.5" fill="#217352"><title>C-p4b-fix2-stream macro-long · Final output nodes 4376 · CPU µs / update 137.95502645502646</title></circle>
+</g>
+<g transform="translate(840,24)">
+<text x="63" y="14" class="label">CPU µs / stream</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Final output nodes</text>
+<text x="63.00" y="146" text-anchor="middle">55</text>
+<text x="160.50" y="146" text-anchor="middle">491</text>
+<text x="258.00" y="146" text-anchor="middle">4380</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">157</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">1480</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">13900</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 0.48 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,83.82 161.61,72.53 254.96,34.99"/>
+<circle cx="63.00" cy="83.82" r="3.5" fill="#175592"><title>A-831fff0-batch macro-short · Final output nodes 55 · CPU µs / stream 1127.6666666666667</title></circle>
+<circle cx="161.61" cy="72.53" r="3.5" fill="#175592"><title>A-831fff0-batch macro-medium · Final output nodes 503 · CPU µs / stream 1825.5</title></circle>
+<circle cx="254.96" cy="34.99" r="3.5" fill="#175592"><title>A-831fff0-batch macro-long · Final output nodes 4087 · CPU µs / stream 9059.333333333334</title></circle>
+<text x="63" y="199" fill="#a74324">B-p4b-fix2-partial · slope 1.04 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,130.00 161.61,72.44 254.96,25.00"/>
+<circle cx="63.00" cy="130.00" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial macro-short · Final output nodes 55 · CPU µs / stream 157.16666666666666</title></circle>
+<circle cx="161.61" cy="72.44" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial macro-medium · Final output nodes 503 · CPU µs / stream 1832.5</title></circle>
+<circle cx="254.96" cy="25.00" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial macro-long · Final output nodes 4087 · CPU µs / stream 13875.666666666666</title></circle>
+<text x="63" y="215" fill="#217352">C-p4b-fix2-stream · slope 0.58 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="65.37,95.42 164.53,77.13 258.00,35.96"/>
+<circle cx="65.37" cy="95.42" r="3.5" fill="#217352"><title>C-p4b-fix2-stream macro-short · Final output nodes 58 · CPU µs / stream 687.3333333333334</title></circle>
+<circle cx="164.53" cy="77.13" r="3.5" fill="#217352"><title>C-p4b-fix2-stream macro-medium · Final output nodes 537 · CPU µs / stream 1500.3333333333333</title></circle>
+<circle cx="258.00" cy="35.96" r="3.5" fill="#217352"><title>C-p4b-fix2-stream macro-long · Final output nodes 4376 · CPU µs / stream 8691.166666666666</title></circle>
+</g>
+</g>
+<g transform="translate(15,2013)">
+<text class="group" x="20">macro / 1char</text>
+<g transform="translate(0,24)">
+<text x="63" y="14" class="label">CPU µs / update</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Input length (UTF-16)</text>
+<text x="63.00" y="146" text-anchor="middle">45</text>
+<text x="160.50" y="146" text-anchor="middle">79.7</text>
+<text x="258.00" y="146" text-anchor="middle">141</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">18.5</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">59.8</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">193</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 1.40 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,116.59 186.95,105.28 258.00,38.33"/>
+<circle cx="63.00" cy="116.59" r="3.5" fill="#175592"><title>A-831fff0-batch macro-short · Input length (UTF-16) 45 · CPU µs / update 24.996296296296293</title></circle>
+<circle cx="186.95" cy="105.28" r="3.5" fill="#175592"><title>A-831fff0-batch macro-medium · Input length (UTF-16) 93 · CPU µs / update 32.166666666666664</title></circle>
+<circle cx="258.00" cy="38.33" r="3.5" fill="#175592"><title>A-831fff0-batch macro-long · Input length (UTF-16) 141 · CPU µs / update 143.33451536643028</title></circle>
+<text x="63" y="199" fill="#a74324">B-p4b-fix2-partial · slope 1.60 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,114.96 186.95,102.73 258.00,25.00"/>
+<circle cx="63.00" cy="114.96" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial macro-short · Input length (UTF-16) 45 · CPU µs / update 25.92222222222222</title></circle>
+<circle cx="186.95" cy="102.73" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial macro-medium · Input length (UTF-16) 93 · CPU µs / update 34.051971326164875</title></circle>
+<circle cx="258.00" cy="25.00" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial macro-long · Input length (UTF-16) 141 · CPU µs / update 192.9775413711584</title></circle>
+<text x="63" y="215" fill="#217352">C-p4b-fix2-stream · slope 1.76 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="63.00,130.00 186.95,92.35 258.00,36.20"/>
+<circle cx="63.00" cy="130.00" r="3.5" fill="#217352"><title>C-p4b-fix2-stream macro-short · Input length (UTF-16) 45 · CPU µs / update 18.529629629629632</title></circle>
+<circle cx="186.95" cy="92.35" r="3.5" fill="#217352"><title>C-p4b-fix2-stream macro-medium · Input length (UTF-16) 93 · CPU µs / update 42.93189964157706</title></circle>
+<circle cx="258.00" cy="36.20" r="3.5" fill="#217352"><title>C-p4b-fix2-stream macro-long · Input length (UTF-16) 141 · CPU µs / update 150.2836879432624</title></circle>
+</g>
+<g transform="translate(280,24)">
+<text x="63" y="14" class="label">CPU µs / stream</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Input length (UTF-16)</text>
+<text x="63.00" y="146" text-anchor="middle">45</text>
+<text x="160.50" y="146" text-anchor="middle">79.7</text>
+<text x="258.00" y="146" text-anchor="middle">141</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">834</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">4760</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">27200</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 2.40 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,120.98 186.95,91.51 258.00,33.96"/>
+<circle cx="63.00" cy="120.98" r="3.5" fill="#175592"><title>A-831fff0-batch macro-short · Input length (UTF-16) 45 · CPU µs / stream 1124.8333333333333</title></circle>
+<circle cx="186.95" cy="91.51" r="3.5" fill="#175592"><title>A-831fff0-batch macro-medium · Input length (UTF-16) 93 · CPU µs / stream 2991.5</title></circle>
+<circle cx="258.00" cy="33.96" r="3.5" fill="#175592"><title>A-831fff0-batch macro-long · Input length (UTF-16) 141 · CPU µs / stream 20210.166666666668</title></circle>
+<text x="63" y="199" fill="#a74324">B-p4b-fix2-partial · slope 2.60 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,119.89 186.95,89.80 258.00,25.00"/>
+<circle cx="63.00" cy="119.89" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial macro-short · Input length (UTF-16) 45 · CPU µs / stream 1166.5</title></circle>
+<circle cx="186.95" cy="89.80" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial macro-medium · Input length (UTF-16) 93 · CPU µs / stream 3166.8333333333335</title></circle>
+<circle cx="258.00" cy="25.00" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial macro-long · Input length (UTF-16) 141 · CPU µs / stream 27209.833333333332</title></circle>
+<text x="63" y="215" fill="#217352">C-p4b-fix2-stream · slope 2.76 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="63.00,130.00 186.95,82.82 258.00,32.53"/>
+<circle cx="63.00" cy="130.00" r="3.5" fill="#217352"><title>C-p4b-fix2-stream macro-short · Input length (UTF-16) 45 · CPU µs / stream 833.8333333333334</title></circle>
+<circle cx="186.95" cy="82.82" r="3.5" fill="#217352"><title>C-p4b-fix2-stream macro-medium · Input length (UTF-16) 93 · CPU µs / stream 3992.6666666666665</title></circle>
+<circle cx="258.00" cy="32.53" r="3.5" fill="#217352"><title>C-p4b-fix2-stream macro-long · Input length (UTF-16) 141 · CPU µs / stream 21190</title></circle>
+</g>
+<g transform="translate(560,24)">
+<text x="63" y="14" class="label">CPU µs / update</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Final output nodes</text>
+<text x="63.00" y="146" text-anchor="middle">55</text>
+<text x="160.50" y="146" text-anchor="middle">491</text>
+<text x="258.00" y="146" text-anchor="middle">4380</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">18.5</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">59.8</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">193</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 0.40 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,116.59 161.61,105.28 254.96,38.33"/>
+<circle cx="63.00" cy="116.59" r="3.5" fill="#175592"><title>A-831fff0-batch macro-short · Final output nodes 55 · CPU µs / update 24.996296296296293</title></circle>
+<circle cx="161.61" cy="105.28" r="3.5" fill="#175592"><title>A-831fff0-batch macro-medium · Final output nodes 503 · CPU µs / update 32.166666666666664</title></circle>
+<circle cx="254.96" cy="38.33" r="3.5" fill="#175592"><title>A-831fff0-batch macro-long · Final output nodes 4087 · CPU µs / update 143.33451536643028</title></circle>
+<text x="63" y="199" fill="#a74324">B-p4b-fix2-partial · slope 0.46 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,114.96 161.61,102.73 254.96,25.00"/>
+<circle cx="63.00" cy="114.96" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial macro-short · Final output nodes 55 · CPU µs / update 25.92222222222222</title></circle>
+<circle cx="161.61" cy="102.73" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial macro-medium · Final output nodes 503 · CPU µs / update 34.051971326164875</title></circle>
+<circle cx="254.96" cy="25.00" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial macro-long · Final output nodes 4087 · CPU µs / update 192.9775413711584</title></circle>
+<text x="63" y="215" fill="#217352">C-p4b-fix2-stream · slope 0.48 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="65.37,130.00 164.53,92.35 258.00,36.20"/>
+<circle cx="65.37" cy="130.00" r="3.5" fill="#217352"><title>C-p4b-fix2-stream macro-short · Final output nodes 58 · CPU µs / update 18.529629629629632</title></circle>
+<circle cx="164.53" cy="92.35" r="3.5" fill="#217352"><title>C-p4b-fix2-stream macro-medium · Final output nodes 537 · CPU µs / update 42.93189964157706</title></circle>
+<circle cx="258.00" cy="36.20" r="3.5" fill="#217352"><title>C-p4b-fix2-stream macro-long · Final output nodes 4376 · CPU µs / update 150.2836879432624</title></circle>
+</g>
+<g transform="translate(840,24)">
+<text x="63" y="14" class="label">CPU µs / stream</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Final output nodes</text>
+<text x="63.00" y="146" text-anchor="middle">55</text>
+<text x="160.50" y="146" text-anchor="middle">491</text>
+<text x="258.00" y="146" text-anchor="middle">4380</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">834</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">4760</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">27200</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 0.67 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,120.98 161.61,91.51 254.96,33.96"/>
+<circle cx="63.00" cy="120.98" r="3.5" fill="#175592"><title>A-831fff0-batch macro-short · Final output nodes 55 · CPU µs / stream 1124.8333333333333</title></circle>
+<circle cx="161.61" cy="91.51" r="3.5" fill="#175592"><title>A-831fff0-batch macro-medium · Final output nodes 503 · CPU µs / stream 2991.5</title></circle>
+<circle cx="254.96" cy="33.96" r="3.5" fill="#175592"><title>A-831fff0-batch macro-long · Final output nodes 4087 · CPU µs / stream 20210.166666666668</title></circle>
+<text x="63" y="199" fill="#a74324">B-p4b-fix2-partial · slope 0.73 (n=3)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,119.89 161.61,89.80 254.96,25.00"/>
+<circle cx="63.00" cy="119.89" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial macro-short · Final output nodes 55 · CPU µs / stream 1166.5</title></circle>
+<circle cx="161.61" cy="89.80" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial macro-medium · Final output nodes 503 · CPU µs / stream 3166.8333333333335</title></circle>
+<circle cx="254.96" cy="25.00" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial macro-long · Final output nodes 4087 · CPU µs / stream 27209.833333333332</title></circle>
+<text x="63" y="215" fill="#217352">C-p4b-fix2-stream · slope 0.75 (n=3)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="65.37,130.00 164.53,82.82 258.00,32.53"/>
+<circle cx="65.37" cy="130.00" r="3.5" fill="#217352"><title>C-p4b-fix2-stream macro-short · Final output nodes 58 · CPU µs / stream 833.8333333333334</title></circle>
+<circle cx="164.53" cy="82.82" r="3.5" fill="#217352"><title>C-p4b-fix2-stream macro-medium · Final output nodes 537 · CPU µs / stream 3992.6666666666665</title></circle>
+<circle cx="258.00" cy="32.53" r="3.5" fill="#217352"><title>C-p4b-fix2-stream macro-long · Final output nodes 4376 · CPU µs / stream 21190</title></circle>
+</g>
+</g>
+<g transform="translate(15,2288)">
+<text class="group" x="20">macro / term</text>
+<g transform="translate(0,24)">
+<text x="63" y="14" class="label">CPU µs / update</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Input length (UTF-16)</text>
+<text x="63.00" y="146" text-anchor="middle">45</text>
+<text x="160.50" y="146" text-anchor="middle">79.7</text>
+<text x="258.00" y="146" text-anchor="middle">141</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">22.4</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">95.1</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">403</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 2.27 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,130.00 186.95,100.44 258.00,29.96"/>
+<circle cx="63.00" cy="130.00" r="3.5" fill="#175592"><title>A-831fff0-batch macro-short · Input length (UTF-16) 45 · CPU µs / update 22.444444444444443</title></circle>
+<circle cx="186.95" cy="100.44" r="3.5" fill="#175592"><title>A-831fff0-batch macro-medium · Input length (UTF-16) 93 · CPU µs / update 50.611111111111114</title></circle>
+<circle cx="258.00" cy="29.96" r="3.5" fill="#175592"><title>A-831fff0-batch macro-long · Input length (UTF-16) 141 · CPU µs / update 351.8703703703704</title></circle>
+<text x="63" y="199" fill="#a74324">B-p4b-fix2-partial · slope 1.82 (n=2)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,116.48 258.00,41.06"/>
+<circle cx="63.00" cy="116.48" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial macro-short · Input length (UTF-16) 45 · CPU µs / update 32.55555555555556</title></circle>
+<circle cx="258.00" cy="41.06" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial macro-long · Input length (UTF-16) 141 · CPU µs / update 259.27777777777777</title></circle>
+<text x="63" y="215" fill="#217352">C-p4b-fix2-stream · slope 2.04 (n=2)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="186.95,55.90 258.00,25.00"/>
+<circle cx="186.95" cy="55.90" r="3.5" fill="#217352"><title>C-p4b-fix2-stream macro-medium · Input length (UTF-16) 93 · CPU µs / update 172.36111111111111</title></circle>
+<circle cx="258.00" cy="25.00" r="3.5" fill="#217352"><title>C-p4b-fix2-stream macro-long · Input length (UTF-16) 141 · CPU µs / update 403.2962962962963</title></circle>
+</g>
+<g transform="translate(280,24)">
+<text x="63" y="14" class="label">CPU µs / stream</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Input length (UTF-16)</text>
+<text x="63.00" y="146" text-anchor="middle">45</text>
+<text x="160.50" y="146" text-anchor="middle">79.7</text>
+<text x="258.00" y="146" text-anchor="middle">141</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">67.3</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">494</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">3630</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 3.23 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,130.00 186.95,90.33 258.00,28.59"/>
+<circle cx="63.00" cy="130.00" r="3.5" fill="#175592"><title>A-831fff0-batch macro-short · Input length (UTF-16) 45 · CPU µs / stream 67.33333333333333</title></circle>
+<circle cx="186.95" cy="90.33" r="3.5" fill="#175592"><title>A-831fff0-batch macro-medium · Input length (UTF-16) 93 · CPU µs / stream 303.6666666666667</title></circle>
+<circle cx="258.00" cy="28.59" r="3.5" fill="#175592"><title>A-831fff0-batch macro-long · Input length (UTF-16) 141 · CPU µs / stream 3166.8333333333335</title></circle>
+<text x="63" y="199" fill="#a74324">B-p4b-fix2-partial · slope 2.78 (n=2)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,120.21 258.00,36.63"/>
+<circle cx="63.00" cy="120.21" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial macro-short · Input length (UTF-16) 45 · CPU µs / stream 97.66666666666667</title></circle>
+<circle cx="258.00" cy="36.63" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial macro-long · Input length (UTF-16) 141 · CPU µs / stream 2333.5</title></circle>
+<text x="63" y="215" fill="#217352">C-p4b-fix2-stream · slope 3.02 (n=2)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="186.95,58.06 258.00,25.00"/>
+<circle cx="186.95" cy="58.06" r="3.5" fill="#217352"><title>C-p4b-fix2-stream macro-medium · Input length (UTF-16) 93 · CPU µs / stream 1034.1666666666667</title></circle>
+<circle cx="258.00" cy="25.00" r="3.5" fill="#217352"><title>C-p4b-fix2-stream macro-long · Input length (UTF-16) 141 · CPU µs / stream 3629.6666666666665</title></circle>
+</g>
+<g transform="translate(560,24)">
+<text x="63" y="14" class="label">CPU µs / update</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Final output nodes</text>
+<text x="63.00" y="146" text-anchor="middle">55</text>
+<text x="160.50" y="146" text-anchor="middle">491</text>
+<text x="258.00" y="146" text-anchor="middle">4380</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">22.4</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">95.1</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">403</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 0.64 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,130.00 161.61,100.44 254.96,29.96"/>
+<circle cx="63.00" cy="130.00" r="3.5" fill="#175592"><title>A-831fff0-batch macro-short · Final output nodes 55 · CPU µs / update 22.444444444444443</title></circle>
+<circle cx="161.61" cy="100.44" r="3.5" fill="#175592"><title>A-831fff0-batch macro-medium · Final output nodes 503 · CPU µs / update 50.611111111111114</title></circle>
+<circle cx="254.96" cy="29.96" r="3.5" fill="#175592"><title>A-831fff0-batch macro-long · Final output nodes 4087 · CPU µs / update 351.8703703703704</title></circle>
+<text x="63" y="199" fill="#a74324">B-p4b-fix2-partial · slope 0.48 (n=2)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,116.48 254.96,41.06"/>
+<circle cx="63.00" cy="116.48" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial macro-short · Final output nodes 55 · CPU µs / update 32.55555555555556</title></circle>
+<circle cx="254.96" cy="41.06" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial macro-long · Final output nodes 4087 · CPU µs / update 259.27777777777777</title></circle>
+<text x="63" y="215" fill="#217352">C-p4b-fix2-stream · slope 0.41 (n=2)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="164.53,55.90 258.00,25.00"/>
+<circle cx="164.53" cy="55.90" r="3.5" fill="#217352"><title>C-p4b-fix2-stream macro-medium · Final output nodes 537 · CPU µs / update 172.36111111111111</title></circle>
+<circle cx="258.00" cy="25.00" r="3.5" fill="#217352"><title>C-p4b-fix2-stream macro-long · Final output nodes 4376 · CPU µs / update 403.2962962962963</title></circle>
+</g>
+<g transform="translate(840,24)">
+<text x="63" y="14" class="label">CPU µs / stream</text>
+<path class="axis" d="M63 25v105h195"/>
+<text x="160.5" y="163" text-anchor="middle" class="label">Final output nodes</text>
+<text x="63.00" y="146" text-anchor="middle">55</text>
+<text x="160.50" y="146" text-anchor="middle">491</text>
+<text x="258.00" y="146" text-anchor="middle">4380</text>
+<path class="grid" d="M63 130.00h195"/>
+<text x="57" y="130.00" dominant-baseline="middle" text-anchor="end">67.3</text>
+<path class="grid" d="M63 77.50h195"/>
+<text x="57" y="77.50" dominant-baseline="middle" text-anchor="end">494</text>
+<path class="grid" d="M63 25.00h195"/>
+<text x="57" y="25.00" dominant-baseline="middle" text-anchor="end">3630</text>
+<text x="63" y="183" fill="#175592">A-831fff0-batch · slope 0.89 (n=3)</text>
+<polyline fill="none" stroke="#175592" stroke-width="1.5" points="63.00,130.00 161.61,90.33 254.96,28.59"/>
+<circle cx="63.00" cy="130.00" r="3.5" fill="#175592"><title>A-831fff0-batch macro-short · Final output nodes 55 · CPU µs / stream 67.33333333333333</title></circle>
+<circle cx="161.61" cy="90.33" r="3.5" fill="#175592"><title>A-831fff0-batch macro-medium · Final output nodes 503 · CPU µs / stream 303.6666666666667</title></circle>
+<circle cx="254.96" cy="28.59" r="3.5" fill="#175592"><title>A-831fff0-batch macro-long · Final output nodes 4087 · CPU µs / stream 3166.8333333333335</title></circle>
+<text x="63" y="199" fill="#a74324">B-p4b-fix2-partial · slope 0.74 (n=2)</text>
+<polyline fill="none" stroke="#a74324" stroke-width="1.5" points="63.00,120.21 254.96,36.63"/>
+<circle cx="63.00" cy="120.21" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial macro-short · Final output nodes 55 · CPU µs / stream 97.66666666666667</title></circle>
+<circle cx="254.96" cy="36.63" r="3.5" fill="#a74324"><title>B-p4b-fix2-partial macro-long · Final output nodes 4087 · CPU µs / stream 2333.5</title></circle>
+<text x="63" y="215" fill="#217352">C-p4b-fix2-stream · slope 0.60 (n=2)</text>
+<polyline fill="none" stroke="#217352" stroke-width="1.5" points="164.53,58.06 258.00,25.00"/>
+<circle cx="164.53" cy="58.06" r="3.5" fill="#217352"><title>C-p4b-fix2-stream macro-medium · Final output nodes 537 · CPU µs / stream 1034.1666666666667</title></circle>
+<circle cx="258.00" cy="25.00" r="3.5" fill="#217352"><title>C-p4b-fix2-stream macro-long · Final output nodes 4376 · CPU µs / stream 3629.6666666666665</title></circle>
+</g>
+</g>
+</svg>

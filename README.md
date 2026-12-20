@@ -1,6 +1,6 @@
 # @minamorl/flashmath
 
-TeX to MathML for React. Version 0.1.2.
+TeX to MathML for React. Version 0.2.0.
 
 ## Usage
 
@@ -71,6 +71,181 @@ string or `[replacement, arity, optionalDefault]`. `decimalSeparator` accepts
 `'.'` or `','`; `numberPattern` accepts a RegExp/string and `identifierPattern`
 accepts a RegExp. MathJax's supported configuration aliases are also accepted
 under `texOptions`, including `digits`, `macros`, and the implemented tag options.
+
+## Streaming
+
+Incremental streaming sessions parse incoming TeX chunks without breaking on
+unclosed trailing syntax and reuse unchanged subtrees across updates.
+
+Imperative AST and React sessions:
+
+```ts
+import {createStreamParser, toMathMLString} from '@minamorl/flashmath';
+
+const stream = createStreamParser({display: true});
+const preview = toMathMLString(stream.append(String.raw`\frac{a+b}{`));
+const final = toMathMLString((stream.append(String.raw`c}`), stream.finish()));
+```
+
+```tsx
+import {createReactStreamParser} from '@minamorl/flashmath/react';
+
+const stream = createReactStreamParser({display: true});
+const step1 = stream.append(String.raw`x+\frac{a}{`);
+const step2 = stream.append(String.raw`b}`);
+const done = stream.finish();
+```
+
+For React apps holding a growing TeX string, use `StreamingMath` or
+`useStreamingMath`:
+
+```tsx
+import {StreamingMath, useStreamingMath} from '@minamorl/flashmath/react';
+
+export function LiveFormula({tex, done}: {tex: string; done: boolean}) {
+  return <StreamingMath tex={tex} done={done} options={{display: true}} />;
+}
+
+export function CustomFormula({tex, done}: {tex: string; done: boolean}) {
+  return useStreamingMath(tex, {display: true, done});
+}
+```
+
+When the next `tex` string starts with the previous `tex` string and options are
+unchanged, `StreamingMath` and `useStreamingMath` append only the new suffix to
+the existing session. When `tex` is rewritten, truncated, or regenerated, or
+when options change, a fresh session is created. Setting `done` switches the
+output to `finish()`.
+
+### Guarantees and limits
+
+- **Prefix parity**: every `append(chunk)` result matches a batch partial parse
+  of the accumulated prefix (`parseToMathMLAst(prefix, {...options, partial: true})`
+  or `parseToReact(prefix, {...options, partial: true})`).
+- **Completion parity**: `finish()` (and `done: true`) matches a normal batch
+  parse of the full string (`parseToMathMLAst(full, {...options})` or
+  `parseToReact(full, {...options})`).
+- **Options handling**: streaming APIs read only own enumerable properties of
+  `options` (like `{...options}`) and never mutate the caller's object. Nested
+  plain objects, arrays, and `RegExp` values are copied and compared by value;
+  other non-plain values (class instances, `Map`, `Set`, `Date`, functions) are
+  compared by reference—pass a new reference after changing their contents.
+- **Subtree identity reuse**: unchanged committed subtrees return the exact same
+  `MathMLNode` and React element references (`===`) across updates, keeping
+  their rendered DOM nodes intact. Only when a parent's children contain
+  previous-step live nodes that cannot all be assigned distinct keys from their
+  previous-step keys (because React requires unique sibling keys) may the
+  minimal unmatched occurrences receive new keys and elements; whenever a
+  conflict-free assignment exists, every live occurrence keeps its previous
+  element and key.
+- **What `partial` provisionally closes**: `partial: true` (used automatically
+  on every `append`) provisionally closes open `{...}` groups, incomplete
+  command and macro arguments and fixed-arity forms (`\frac{a}`, `\frac{a}{`,
+  `\sqrt[3`, `a^`, `a_`, infix `\over` — filling missing slots with empty
+  `<mrow>` placeholders), open `\left...` delimiters (with an empty
+  `<mo fence="true">`), open environments (`\begin{aligned}...`,
+  `\begin{array}...`, `\begin{cases}...`, custom environments), and unclosed
+  `\text{...}` (including embedded `$...$` math). Trailing incomplete
+  control-word prefixes (`\`, `\fr`), incomplete definitions (`\newcommand`,
+  `\def`, `\let`, `\DeclareMathOperator`), and a trailing lone UTF-16 high
+  surrogate wait until more input arrives. Strict syntax errors before the end
+  of input (such as stray `}`, `&`, or an already-terminated unknown command)
+  and resource limits (`maxDepth`, `maxNodes`, `maxTokens`, `maxExpansions`)
+  are still reported.
+- **Open regions re-parsed while unclosed**: inside an unclosed `\text{...}`, an
+  unclosed macro argument, or an unclosed environment, the checkpoint stays at
+  the start of the open construct and that open region is re-parsed on each
+  update until its closing delimiter arrives. The same applies to an unclosed
+  `\frac` when `packages` includes `'ams'`: the `ams` package overrides `base`'s
+  `\frac` without inner checkpointing, so an open `\frac` is re-parsed from
+  `\frac` on each update until its closing `}` arrives while prefix/completion
+  parity and reuse of committed subtrees before `\frac` (and after it closes)
+  are preserved.
+- **Batch fallback with dynamic/prior configuration**: when `options.prior` is
+  non-empty, or `packages` enables `require`, `autoload`, or `setoptions`, the
+  stream parser falls back to batch re-parsing the full accumulated input on
+  each update and reconciles the new tree against the previous one. This keeps
+  `===` node and React element reuse for unchanged subtrees, but does not parse
+  only the newly arrived suffix.
+
+### Streaming performance
+
+Measured on AMD Ryzen 5 3600 (linux/x64), React `19.2.4` (`NODE_ENV=production`),
+Node `v26.12.1` and `v22.23.3` (`process.threadCpuUsage()`, 6 repeats after 3
+warmups), and headless Chromium `159.0.8154.6` (3 interleaved repeats, React
+production profiling build). Incremental streaming (`createReactStreamParser` /
+`StreamingMath`, `C`) is compared against batch partial re-parsing
+(`parseToReact(prefix, {partial: true})`, `B`) and pre-streaming batch parsing
+(`A`, which emits `<merror>` on incomplete prefixes):
+
+- **Node thread CPU (`mixed-long`, 1,274 chars; `denominator-long`, 1,284 chars)**:
+  `C` finishes `mixed-long` in `10.14 ms` (`token`, 561 updates) / `23.36 ms`
+  (`1char`, 1,274 updates) on Node 26 and `8.70 ms` / `18.44 ms` on Node 22 —
+  **13.87x–18.98x faster** than `B` (`148.39–349.93 ms`). On `denominator-long`
+  (an open `\frac` denominator until the final chunk), `C` takes `16.53 ms` /
+  `35.46 ms` on Node 26 and `14.07 ms` / `26.30 ms` on Node 22 (**9.12x–12.93x
+  faster** than `B`), with `0` intermediate `<merror>` updates.
+- **Macro expansion workload (`macro-long`, 141 chars -> 4,087 MathML elements
+  and text leaves in the final batch output)**: on Node 26 `token` (63 updates),
+  `C`'s 6-repeat range lies strictly below `B`'s (`8.00..10.14 ms`, mean
+  `8.69 ms` vs `11.00..15.42 ms`, mean `13.88 ms`, no overlap). On Node 22
+  `token` (63 updates), the ranges touch at the boundary (`C` `8.86..11.00 ms`,
+  max `11.000 ms` vs `B` `11.00..14.80 ms`, min `10.999 ms`), and on `1char`
+  (141 updates) they overlap on both Node 26 (`C` `16.95..29.85 ms` vs `B`
+  `21.30..37.85 ms`) and Node 22 (`C` `15.00..33.62 ms` vs `B`
+  `20.97..33.77 ms`); in those three overlapping cells, the difference is not
+  reliably resolvable under Linux's 1 ms thread-CPU tick granularity. On
+  `macro-long / term` (9 updates), `C` is slower than `B` (`3.63 ms` vs `2.33 ms`
+  on Node 26; `6.39 ms` vs `4.60 ms` on Node 22).
+- **Extended `mixed-n / token` scaling (Node 26, wall-time median of 5 runs)**:
+  measured `C` vs `B` total stream times are `0.42 ms` vs `0.58 ms` (`n=4`,
+  `1.38x`), `1.65 ms` vs `9.08 ms` (`n=16`, `5.50x`), `11.39 ms` vs `149.11 ms`
+  (`n=64`, `13.09x`), `32.48 ms` vs `590.95 ms` (`n=128`, `18.19x`), and
+  `63.83 ms` vs `2,321.13 ms` (`n=256`, `36.37x`).
+- **Real browser (`mixed-long / token`, 561 steps in Chromium)**: `C` completes in
+  `234.1 ms` median (`[231.4–241.1]`, mean `0.417 ms/step`, `p50 0.400 ms`,
+  `p95 0.600 ms`, late steps 462–561 mean `0.369 ms/step`; `StreamingMath`
+  `241.2 ms`), **3.21x faster** overall and **5.66x faster** on the final 100
+  steps than `B` (`752.0 ms`, late mean `2.090 ms/step`), retaining `277,485` DOM
+  nodes across 561 updates with `543` provisional-placeholder replacements, `59`
+  removals, and `0` `<merror>` steps (`A` produces `407/561` `<merror>` steps and
+  replaces/removes `66,781` DOM nodes).
+- **Layout geometry stability (Chromium `159.0.8154.6`, React `19.2.4`
+  production profiling, `900×240` viewport, `0.05 px` tolerance)**: measured on
+  `token`-chunked `mixed-long` (`display: true`, 561 steps), `denominator-long`
+  (`display: true`, 566 steps), and `mixed-medium` (`display: false`, 138 steps)
+  (`1,265` updates total; `bench/streaming/browser-geometry.mjs`). A retained
+  DOM element's step-to-step `getBoundingClientRect()` delta above `0.05 px` is
+  classified as expected movement when it is whole-formula display centering, a
+  uniform vertical baseline shift from a taller construct, a growing container,
+  open-fraction numerator re-centering, or the trailing uncommitted construct,
+  and as unexplained movement otherwise. Across the three workloads, `C` had `0`
+  `<merror>` steps, `341,026` retained element pairs (`918` replaced, `139`
+  removed), `337,656` with zero movement (`<= 0.05 px`), `3,370` expected
+  movements (`1,789` display centering X, `174` uniform baseline Y, `772`
+  container growth, `295` numerator re-centering, `340` trailing construct), and
+  `0` unexplained movements (`mixed-medium` inline had `0` horizontal centering
+  shifts and `0` unexplained movements). On the same three workloads, `B` had
+  `0` `<merror>` steps, `156,003` retained pairs, `185,937` replaced pairs
+  (`147` removed), `155,186` with zero movement, `813` expected movements, and
+  `4` unexplained movements (`2` in `mixed-long`, `1` in `denominator-long`, `1`
+  in `mixed-medium`) where array-length-dependent batch keys reused a prior
+  `<mi>` DOM node for a different sibling.
+- **Batch APIs within measured scope**: on the 15-round interleaved `corpus12`
+  and `mixedLong` suite on Node 26 and Node 22 (plus XML/HTML output parity
+  across 2,635 conformance fixtures, 222 native cases, and 9 benchmark cases),
+  the default batch APIs (`parseToMathMLString`, `parseToMathMLAst`,
+  `mathMLForOutput`, `mathMLAstToReact`, `parseToReact`) match pre-streaming
+  commit `831fff0` in output and match or beat it in median CPU
+  (`mathMLForOutput(native, raw)` `-19.9%` to `-51.9%`, `mathMLAstToReact`
+  `-12.4%` to `-41.7%`, `parseToReact(display)` `-8.2%` to `-18.3%`).
+
+Compact summaries, charts, and representative screenshots are recorded in
+[`bench/streaming/evidence-p4b/REPORT.md`](bench/streaming/evidence-p4b/REPORT.md);
+large raw measurement files (`raw.jsonl`, full `summary.json`, CPU profiles) are
+excluded from the repository and can be regenerated using the commands documented
+in [`bench/streaming/evidence-p4b/REPORT.md`](bench/streaming/evidence-p4b/REPORT.md)
+and [`bench/streaming/README.md`](bench/streaming/README.md).
 
 The integrated parser matches **2,635 / 2,683 captured MathJax 4.1.3 records
 (98.21%)**, including **every executable fixture (2,635 / 2,635)**. The other

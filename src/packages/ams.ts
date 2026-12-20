@@ -279,7 +279,7 @@ export function expand(p:Parser,body:string,count=0) {
 /** Consume an environment body without rescanning source or recursive parsing. */
 export function environmentBody(p:Parser,name:string):Token[] {
   const body:Token[]=[];let depth=0;
-  while(p.stream.peek()){
+  while(p.stream.peek()&&p.stream.peek()![0]!==0){
     const t=p.stream.next()!;
     if((t[0]===-1||t[0]===-3)&&['begin','end'].includes(spelling(t))){
       const command=spelling(t),arg=p.tokensArgument(),env=raw(arg).trim();
@@ -288,6 +288,7 @@ export function environmentBody(p:Parser,name:string):Token[] {
       body.push(t,...scan('{'),...arg,...scan('}'));
     }else body.push(t);
   }
+  if(p.options.partial)p.waitForInput(p.stream.peek());
   p.error(`Missing \\end{${name}}`);
 }
 function star(p:Parser){p.stream.skip();if(p.stream.peek()?.[0]!==42)return false;p.stream.next();return true;}
@@ -318,17 +319,17 @@ function fraction(p:Parser,name:string){
 for(const name of ['frac','tfrac','dfrac','binom','tbinom','dbinom','genfrac'])commands[name]={execute(p){fraction(p,name);}};
 commands.cfrac={execute(p){
   const align=raw(p.optional()??[]).trim();if(!['','l','r'].includes(align))p.error('Illegal alignment specified in \\cfrac');
-  const values=[p.tokensArgument(),p.tokensArgument()],nodes:Node[]=[],level=p.f.level;
-  const next=()=>{if(nodes.length===2){p.append(p.node(K.mfrac,nodes,'',align?{numalign:align==='l'?'left':'right',denomalign:align==='l'?'left':'right'}:{}));return;}
-    p.parseTokens(values[nodes.length],n=>{const atom=p.atom(sequence(n));nodes.push(p.row([p.node(K.mpadded,[p.row([],true)],'',{height:'8.6pt',depth:'3pt',width:'0'}),level?p.node(K.mstyle,[atom],'',{scriptlevel:'0'}):atom],true));next();});p.f.display=false;p.f.level=1;};next();
+  const nodes:Node[]=[],level=p.f.level,command=p.currentCommand;
+  const next=()=>{p.currentCommand=command;if(nodes.length===2){p.append(p.node(K.mfrac,nodes,'',align?{numalign:align==='l'?'left':'right',denomalign:align==='l'?'left':'right'}:{}));return;}
+    p.argument(n=>{const atom=p.atom(sequence(n));nodes.push(p.row([p.node(K.mpadded,[p.row([],true)],'',{height:'8.6pt',depth:'3pt',width:'0'}),level?p.node(K.mstyle,[atom],'',{scriptlevel:'0'}):atom],true));next();});p.f.display=false;p.f.level=1;};next();
 }};
 for(const [name,glyph,l]of [['xrightarrow','→',5],['xleftarrow','←',10]] as const)commands[name]={execute(p){
-  const bottom=p.optional();
+  const bottom=p.optional('math');
   p.argument(top=>{
     const pad=(n:Node,under:boolean)=>markPackageNode(p.node(K.mpadded,[...sequence(n),p.node(K.mspace,[],'',under?{height:'.75em'}:{depth:'.2em'})],'',{width:'+0.833em',lspace:em(l/18),voffset:under?'.15em':'-.2em',...(under?{depth:'-.15em'}:{height:'-.2em'})}),'xarrow-label');
     const arrow=p.node(K.mo,[],glyph,{'data-mjx-texclass':'ORD'});
     const finish=(under?:Node)=>p.append(p.atom([p.atom([],'NONE'),p.node(under?K.munderover:K.mover,[arrow,...(under?[pad(under,true)]:[]),pad(top,false)])],'REL'));
-    if(bottom)p.parseTokens(bottom,n=>finish(n));else finish();
+    if(bottom)p.parseTokens(bottom,n=>finish(n),bottom.incomplete);else finish();
   });
 }};
 for(const [name,body,count]of [
@@ -380,7 +381,6 @@ export function clone(p:Parser,n:Node,stripIds=false):Node {
   while(stack.length){const [source,target]=stack.pop()!;for(const child of source.children){const c=copy(child);target.children.push(c);stack.push([child,c]);}}
   return result;
 }
-const explicitTags=new WeakMap<Parser,boolean>();
 const equationTags=new WeakMap<object,{tag:string;starred:boolean}>();
 const unnumberedEquations=new WeakSet<object>();
 export function tagCell(p:Parser,tag:string,label='',starred=false):Node {
@@ -391,8 +391,8 @@ commands.tag={execute(p){const starred=star(p),tag=raw(p.tokensArgument()).trim(
   if(t){const row=t.rows.length;if(t.tagCells.has(row))p.error('Multiple \\tag');t.tagCells.set(row,tagCell(p,tag,t.labels[row],starred));(t.explicitTags??=new Map()).set(row,tag);t.noNumbers.delete(row);return;}
   const equation=[...p.frames].reverse().find(f=>f.env==='equation'||f.env==='equation*');
   if(equation){if(equationTags.has(equation))p.error('Multiple \\tag');equationTags.set(equation,{tag,starred});return;}
-  if(explicitTags.has(p))p.error('Multiple \\tag');explicitTags.set(p,true);p.hasTaggableEnvironment=true;
-  const f=p.frames[0],done=f.done;f.done=nodes=>done([p.node(K.mtable,[p.node(K.mlabeledtr,[tagCell(p,tag,p.label,starred),p.node(K.mtd,nodes)])],'',{displaystyle:'true',...(p.options.tagSide&&p.options.tagSide!=='right'?{side:p.options.tagSide}:{}),...(p.options.tagIndent&&p.options.tagIndent!=='0.8em'?{minlabelspacing:p.options.tagIndent}:{})})]);
+  if(p.hasExplicitTag)p.error('Multiple \\tag');p.hasExplicitTag=true;p.hasTaggableEnvironment=true;
+  const f=p.frames[0],done=f.done;f.snapshottable=false;f.done=(nodes,incomplete)=>done([p.node(K.mtable,[p.node(K.mlabeledtr,[tagCell(p,tag,p.label,starred),p.node(K.mtd,nodes)])],'',{displaystyle:'true',...(p.options.tagSide&&p.options.tagSide!=='right'?{side:p.options.tagSide}:{}),...(p.options.tagIndent&&p.options.tagIndent!=='0.8em'?{minlabelspacing:p.options.tagIndent}:{})})],incomplete);
 }};
 commands.notag={execute(p){const t=p.tagTable();if(t){t.noNumbers.add(t.rows.length);t.tagCells.delete(t.rows.length);t.explicitTags?.delete(t.rows.length);}else{const equation=[...p.frames].reverse().find(f=>f.env==='equation'||f.env==='equation*');if(equation)unnumberedEquations.add(equation);else p.numbered=false;}}};
 commands.nonumber=commands.notag;
@@ -483,5 +483,28 @@ function adjustFlalign(p:Parser,n:Node,bare:string,count:number){
 const environments:Record<string,TexEnvironment>={};
 for(const name of ['equation','equation*','eqnarray','eqnarray*','align','align*','multline','multline*','split','gather','gather*','alignat','alignat*','alignedat','aligned','gathered','xalignat','xalignat*','xxalignat','flalign','flalign*','subarray','smallmatrix','matrix','pmatrix','bmatrix','Bmatrix','vmatrix','Vmatrix','cases'])environments[name]={begin:beginAms};
 commands.mmlToken={...base.commands.mmlToken,execute(p,t,d,id){base.commands.mmlToken.execute(p,t,d,id);const n=p.f.nodes.at(-1)!;n.text=n.text.replace(/\\U\{([0-9a-fA-F]+)\}/g,(_,hex)=>String.fromCodePoint(parseInt(hex,16)));}};
-commands.mbox={execute(p){const tokens=p.tokensArgument(),text=raw(tokens).replace(/\\eqref\{([^}]+)\}/g,(_,label)=>'$\\eqref{'+label+'}$');p.renderText(scan(text),'',true);}};
+commands.mbox={execute(p){
+  const span=p.argumentSpan(p.currentCommand,'text');
+  let hasEqref=false;
+  for(let i=span.start;i<span.end;i++)if(span.tokens[i][0]===-1&&spelling(span.tokens[i])==='eqref'){hasEqref=true;break;}
+  if(!hasEqref){p.renderText(span,'',true);return;}
+  const dollar:Token=[36,0,1,'$'],out:Token[]=[];
+  for(let i=span.start;i<span.end;){
+    const t=span.tokens[i];
+    if(t[0]===-1&&spelling(t)==='eqref'&&span.tokens[i+1]?.[0]===123){
+      let close=i+2;
+      while(close<span.end&&span.tokens[close][0]!==125)close++;
+      if(close<span.end&&close>i+2){
+        out.push(dollar);
+        for(let j=i;j<=close;j++)out.push(span.tokens[j]);
+        out.push(dollar);
+        i=close+1;
+        continue;
+      }
+      if(span.incomplete&&close===span.end)break;
+    }
+    out.push(t);i++;
+  }
+  p.renderText({tokens:out,start:0,end:out.length,incomplete:span.incomplete},'',true);
+}};
 export default {name:'ams',get commands(){return packageCommands();},environments,configurationModules:['input/tex/ams/AmsConfiguration.js'],options:['ams']} satisfies TexPackage;
